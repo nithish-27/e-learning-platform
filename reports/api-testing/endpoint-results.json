@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T17:25:13.173Z",
+  "generated": "2026-12-04T17:40:12.059Z",
   "environment": {
     "node": "v24.22.3",
     "platform": "Linux 6.18.44-fc-v1252",
@@ -17,7 +17,7 @@
     "failed": 0,
     "skipped": 0,
     "calls": 686,
-    "durationMs": 16182.997802734375,
+    "durationMs": 13193.66162109375,
     "passRate": 100
   },
   "endpoints": [
@@ -1785,6 +1785,7 @@
         "validation"
       ],
       "documentedStatuses": [
+        200,
         201,
         400,
         401,
@@ -1809,9 +1810,7 @@
         429,
         500
       ],
-      "observedButNotDocumented": [
-        200
-      ],
+      "observedButNotDocumented": [],
       "errors": [
         {
           "status": 400,
@@ -2081,6 +2080,7 @@
       ],
       "documentedStatuses": [
         200,
+        429,
         503
       ],
       "observedStatuses": [
@@ -2090,9 +2090,7 @@
       "documentedButNotObserved": [
         503
       ],
-      "observedButNotDocumented": [
-        429
-      ],
+      "observedButNotDocumented": [],
       "errors": [
         {
           "status": 429,

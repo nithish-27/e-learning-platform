@@ -1,13 +1,13 @@
 # Test summary
 
-Generated 2026-12-04T17:25:13.211Z by `npm run test:report`. Every number below comes from that run.
+Generated 2026-12-04T17:40:12.097Z by `npm run test:report`. Every number below comes from that run.
 
 | Suite | Total | Passed | Failed | Skipped | Duration | Statements | Branches | Functions | Lines |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frontend | 136 | 136 | 0 | 0 | 17.29 s | 92.57% | 87.76% | 93.40% | 93.61% |
-| Backend | 208 | 208 | 0 | 0 | 13.64 s | 95.27% | 87.66% | 99.09% | 96.33% |
-| API (HTTP) | 206 | 206 | 0 | 0 | 16.18 s | n/a | n/a | n/a | n/a |
-| **All** | **550** | **550** | **0** | **0** | **47.12 s** | | | | |
+| Frontend | 136 | 136 | 0 | 0 | 16.06 s | 92.57% | 87.76% | 93.40% | 93.61% |
+| Backend | 241 | 241 | 0 | 0 | 14.85 s | 95.49% | 88.65% | 99.12% | 96.51% |
+| API (HTTP) | 206 | 206 | 0 | 0 | 13.19 s | n/a | n/a | n/a | n/a |
+| **All** | **583** | **583** | **0** | **0** | **44.10 s** | | | | |
 
 ## Results by module
 
@@ -41,6 +41,7 @@ Generated 2026-12-04T17:25:13.211Z by `npm run test:report`. Every number below 
 | lib | 16 | 16 | 0 | 0 |
 | lib/password | 1 | 1 | 0 | 0 |
 | models | 17 | 17 | 0 | 0 |
+| openapi | 33 | 33 | 0 | 0 |
 | progress | 6 | 6 | 0 | 0 |
 | scoring | 6 | 6 | 0 | 0 |
 | security | 82 | 82 | 0 | 0 |

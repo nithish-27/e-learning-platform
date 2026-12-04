@@ -1,449 +1,517 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="208" failures="0" errors="0" time="6.823435008">
-    <testsuite name="src/lib/password.test.js" timestamp="2026-12-04T17:24:55.859Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.156330034">
-        <testcase classname="src/lib/password.test.js" name="password hashing &gt; verifies the right password only" time="0.15487256">
+<testsuites name="vitest tests" tests="241" failures="0" errors="0" time="7.766496338">
+    <testsuite name="src/lib/password.test.js" timestamp="2026-12-04T17:39:57.878Z" hostname="vm" tests="1" failures="0" errors="0" skipped="0" time="0.125180152">
+        <testcase classname="src/lib/password.test.js" name="password hashing &gt; verifies the right password only" time="0.123824463">
         </testcase>
     </testsuite>
-    <testsuite name="src/modules/attempts/scoring.test.js" timestamp="2026-12-04T17:24:55.860Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.005205475">
-        <testcase classname="src/modules/attempts/scoring.test.js" name="scoreAnswers &gt; scores all right, all wrong, partial and none" time="0.001913221">
+    <testsuite name="src/modules/attempts/scoring.test.js" timestamp="2026-12-04T17:39:57.880Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.004594319">
+        <testcase classname="src/modules/attempts/scoring.test.js" name="scoreAnswers &gt; scores all right, all wrong, partial and none" time="0.001692033">
         </testcase>
-        <testcase classname="src/modules/attempts/scoring.test.js" name="scoreAnswers &gt; rejects options of another question and unknown ids" time="0.000255292">
+        <testcase classname="src/modules/attempts/scoring.test.js" name="scoreAnswers &gt; rejects options of another question and unknown ids" time="0.000204929">
         </testcase>
-        <testcase classname="src/modules/attempts/scoring.test.js" name="scoreAnswers &gt; computes a rounded percentage" time="0.000651245">
+        <testcase classname="src/modules/attempts/scoring.test.js" name="scoreAnswers &gt; computes a rounded percentage" time="0.000616516">
         </testcase>
-        <testcase classname="src/modules/attempts/scoring.test.js" name="deadline rules &gt; adds the duration to the start" time="0.000384451">
+        <testcase classname="src/modules/attempts/scoring.test.js" name="deadline rules &gt; adds the duration to the start" time="0.000297478">
         </testcase>
-        <testcase classname="src/modules/attempts/scoring.test.js" name="deadline rules &gt; accepts until 30 s after the deadline" time="0.000239586">
+        <testcase classname="src/modules/attempts/scoring.test.js" name="deadline rules &gt; accepts until 30 s after the deadline" time="0.000256272">
         </testcase>
-        <testcase classname="src/modules/attempts/scoring.test.js" name="deadline rules &gt; marks attempts overdue only after the grace period" time="0.000129839">
-        </testcase>
-    </testsuite>
-    <testsuite name="src/modules/dashboard/progress.test.js" timestamp="2026-12-04T17:24:55.861Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.006249518">
-        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; reports no tests as total 0 with a null percent" time="0.002595406">
-        </testcase>
-        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; counts submitted and expired attempts as completed" time="0.000357614">
-        </testcase>
-        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; leaves out inactive or deleted tests the student never attempted" time="0.00025775">
-        </testcase>
-        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; keeps attempted tests after they are deactivated or deleted" time="0.000179839">
-        </testcase>
-        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; counts only attempted tests in a disabled course" time="0.000141894">
-        </testcase>
-        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; rounds the percentage" time="0.000216151">
+        <testcase classname="src/modules/attempts/scoring.test.js" name="deadline rules &gt; marks attempts overdue only after the grace period" time="0.000119137">
         </testcase>
     </testsuite>
-    <testsuite name="test/app.test.js" timestamp="2026-12-04T17:24:55.862Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.072832786">
-        <testcase classname="test/app.test.js" name="app foundation &gt; reports 503 while the database is not connected" time="0.028297119">
+    <testsuite name="src/modules/dashboard/progress.test.js" timestamp="2026-12-04T17:39:57.881Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.004208274">
+        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; reports no tests as total 0 with a null percent" time="0.001970516">
         </testcase>
-        <testcase classname="test/app.test.js" name="app foundation &gt; answers unknown API routes with the error envelope" time="0.004997377">
+        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; counts submitted and expired attempts as completed" time="0.000258074">
         </testcase>
-        <testcase classname="test/app.test.js" name="app foundation &gt; rejects broken JSON and oversized bodies" time="0.013186772">
+        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; leaves out inactive or deleted tests the student never attempted" time="0.00016306">
         </testcase>
-        <testcase classname="test/app.test.js" name="app foundation &gt; rate limits the API" time="0.007771651">
+        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; keeps attempted tests after they are deactivated or deleted" time="0.000145431">
         </testcase>
-        <testcase classname="test/app.test.js" name="app foundation &gt; serves the API description with every endpoint E01 to E31" time="0.007136283">
+        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; counts only attempted tests in a disabled course" time="0.000168869">
         </testcase>
-        <testcase classname="test/app.test.js" name="app foundation &gt; validates input and hides unexpected errors" time="0.008500656">
-        </testcase>
-        <testcase classname="test/app.test.js" name="app foundation &gt; names invalid variables without printing values" time="0.001248568">
+        <testcase classname="src/modules/dashboard/progress.test.js" name="computeProgress &gt; rounds the percentage" time="0.000164314">
         </testcase>
     </testsuite>
-    <testsuite name="test/attempts.test.js" timestamp="2026-12-04T17:24:55.864Z" hostname="vm" tests="16" failures="0" errors="0" skipped="0" time="1.070409367">
-        <testcase classname="test/attempts.test.js" name="availability and access &gt; lists active tests of enrolled courses only (TC-ATT-01)" time="0.122748091">
+    <testsuite name="test/app.test.js" timestamp="2026-12-04T17:39:57.882Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.057117258">
+        <testcase classname="test/app.test.js" name="app foundation &gt; reports 503 while the database is not connected" time="0.023602282">
         </testcase>
-        <testcase classname="test/attempts.test.js" name="availability and access &gt; starts once and resumes the same attempt (TC-ATT-02)" time="0.034519626">
+        <testcase classname="test/app.test.js" name="app foundation &gt; answers unknown API routes with the error envelope" time="0.00372408">
         </testcase>
-        <testcase classname="test/attempts.test.js" name="availability and access &gt; refuses the unenrolled, inactive tests and disabled courses (TC-ATT-03)" time="0.051903894">
+        <testcase classname="test/app.test.js" name="app foundation &gt; rejects broken JSON and oversized bodies" time="0.009377567">
         </testcase>
-        <testcase classname="test/attempts.test.js" name="availability and access &gt; never sends correct answers before the attempt is finished (TC-ATT-04)" time="0.062464546">
+        <testcase classname="test/app.test.js" name="app foundation &gt; rate limits the API" time="0.005555286">
         </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; scores full and partial answers on the server (TC-ATT-05, 09)" time="0.059932357">
+        <testcase classname="test/app.test.js" name="app foundation &gt; serves the API description with every endpoint E01 to E31" time="0.006293277">
         </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; scores all wrong and none as 0 and rejects a client score (TC-ATT-09)" time="0.050466439">
+        <testcase classname="test/app.test.js" name="app foundation &gt; validates input and hides unexpected errors" time="0.006120122">
         </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; accepts one submission, also in parallel, and no new start (TC-ATT-06)" time="0.038116765">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; rejects foreign options and repeated questions, keeping the attempt open (TC-ATT-07)" time="0.040268184">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; refuses another student&apos;s attempt and result (TC-ATT-08, 10)" time="0.049893882">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; keeps history after the test is deleted (TC-ATT-11)" time="0.058671621">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; accepts at deadline +29 s and expires at +31 s (TC-ATT-12)" time="0.049905359">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; lets a running attempt finish after the test or course goes away (TC-ATT-15)" time="0.106421279">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; summarises the test in each state without questions (TC-ATT-16)" time="0.051151635">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; locks question and duration edits after the first start (TC-TST-08)" time="0.029315018">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; lets many students start the same test at once" time="0.136929701">
-        </testcase>
-        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; returns the same attempt to parallel starts of one student" time="0.034918678">
+        <testcase classname="test/app.test.js" name="app foundation &gt; names invalid variables without printing values" time="0.001016119">
         </testcase>
     </testsuite>
-    <testsuite name="test/auth.test.js" timestamp="2026-12-04T17:24:55.866Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="1.038827712">
-        <testcase classname="test/auth.test.js" name="registration &gt; creates a student and hides the hash (TC-AUTH-01, 09)" time="0.089228559">
+    <testsuite name="test/attempts.test.js" timestamp="2026-12-04T17:39:57.883Z" hostname="vm" tests="16" failures="0" errors="0" skipped="0" time="1.22425976">
+        <testcase classname="test/attempts.test.js" name="availability and access &gt; lists active tests of enrolled courses only (TC-ATT-01)" time="0.131196031">
         </testcase>
-        <testcase classname="test/auth.test.js" name="registration &gt; rejects the same email in another letter case (TC-AUTH-02)" time="0.096872007">
+        <testcase classname="test/attempts.test.js" name="availability and access &gt; starts once and resumes the same attempt (TC-ATT-02)" time="0.04329905">
         </testcase>
-        <testcase classname="test/auth.test.js" name="registration &gt; enforces password length and rejects a role (TC-AUTH-03)" time="0.065351354">
+        <testcase classname="test/attempts.test.js" name="availability and access &gt; refuses the unenrolled, inactive tests and disabled courses (TC-ATT-03)" time="0.056911973">
         </testcase>
-        <testcase classname="test/auth.test.js" name="login &gt; returns a token and a secure refresh cookie (TC-AUTH-04)" time="0.088849841">
+        <testcase classname="test/attempts.test.js" name="availability and access &gt; never sends correct answers before the attempt is finished (TC-ATT-04)" time="0.076801281">
         </testcase>
-        <testcase classname="test/auth.test.js" name="login &gt; gives the same 401 for a wrong password and an unknown email (TC-AUTH-05)" time="0.069345645">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; scores full and partial answers on the server (TC-ATT-05, 09)" time="0.069668265">
         </testcase>
-        <testcase classname="test/auth.test.js" name="login &gt; rate limits the 11th attempt (TC-AUTH-06)" time="0.252657034">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; scores all wrong and none as 0 and rejects a client score (TC-ATT-09)" time="0.066282448">
         </testcase>
-        <testcase classname="test/auth.test.js" name="refresh and logout &gt; rotates, revokes the family on reuse, and checks Origin (TC-AUTH-07)" time="0.103150346">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; accepts one submission, also in parallel, and no new start (TC-ATT-06)" time="0.045180506">
         </testcase>
-        <testcase classname="test/auth.test.js" name="refresh and logout &gt; ends the session on logout (TC-AUTH-08)" time="0.064755363">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; rejects foreign options and repeated questions, keeping the attempt open (TC-ATT-07)" time="0.050021118">
         </testcase>
-        <testcase classname="test/auth.test.js" name="seed &gt; creates one admin however often it runs (TC-AUTH-10)" time="0.110936918">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; refuses another student&apos;s attempt and result (TC-ATT-08, 10)" time="0.056303788">
         </testcase>
-        <testcase classname="test/auth.test.js" name="access tokens and roles &gt; rejects missing, expired and tampered tokens (TC-AUTH-11)" time="0.019833165">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; keeps history after the test is deleted (TC-ATT-11)" time="0.054920016">
         </testcase>
-        <testcase classname="test/auth.test.js" name="access tokens and roles &gt; keeps each role out of the other area (TC-AUTH-12)" time="0.011370684">
+        <testcase classname="test/attempts.test.js" name="submission and scoring &gt; accepts at deadline +29 s and expires at +31 s (TC-ATT-12)" time="0.067963283">
         </testcase>
-    </testsuite>
-    <testsuite name="test/courses.test.js" timestamp="2026-12-04T17:24:55.867Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.517898881">
-        <testcase classname="test/courses.test.js" name="admin courses &gt; creates a disabled course by default and lists it (TC-CRS-01)" time="0.093049131">
+        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; lets a running attempt finish after the test or course goes away (TC-ATT-15)" time="0.135638674">
         </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; enforces title length and status values (TC-CRS-02)" time="0.030418484">
+        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; summarises the test in each state without questions (TC-ATT-16)" time="0.058844428">
         </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; stores a WebP thumbnail and removes the old file on replace (TC-CRS-03)" time="0.112718521">
+        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; locks question and duration edits after the first start (TC-TST-08)" time="0.033924535">
         </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; rejects text, SVG, oversized and missing files (TC-CRS-04)" time="0.050000565">
+        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; lets many students start the same test at once" time="0.146871204">
         </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; pages lists, newest first (TC-CRS-05)" time="0.069890159">
-        </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; edits and reports unknown ids (TC-CRS-06)" time="0.052761251">
-        </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; soft deletes once (TC-CRS-08)" time="0.022167767">
-        </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; refuses students (TC-CRS-09)" time="0.014391129">
-        </testcase>
-        <testcase classname="test/courses.test.js" name="admin courses &gt; keeps script tags as plain text and caps the body size (TC-PLT-07)" time="0.017049221">
+        <testcase classname="test/attempts.test.js" name="running attempts and summaries &gt; returns the same attempt to parallel starts of one student" time="0.03908464">
         </testcase>
     </testsuite>
-    <testsuite name="test/dashboard.test.js" timestamp="2026-12-04T17:24:55.869Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="0.525967398">
-        <testcase classname="test/dashboard.test.js" name="course progress &gt; TC-STU-07: no tests, one of two done, all done" time="0.142711396">
+    <testsuite name="test/auth.test.js" timestamp="2026-12-04T17:39:57.885Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.920303437">
+        <testcase classname="test/auth.test.js" name="registration &gt; creates a student and hides the hash (TC-AUTH-01, 09)" time="0.076399907">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="course progress &gt; TC-STU-08: deactivating an unattempted test removes it from the total" time="0.040113325">
+        <testcase classname="test/auth.test.js" name="registration &gt; rejects the same email in another letter case (TC-AUTH-02)" time="0.064545134">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="course progress &gt; expires an overdue attempt before counting it" time="0.031182336">
+        <testcase classname="test/auth.test.js" name="registration &gt; enforces password length and rejects a role (TC-AUTH-03)" time="0.05962876">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="course progress &gt; does not count another student’s attempts" time="0.02831321">
+        <testcase classname="test/auth.test.js" name="login &gt; returns a token and a secure refresh cookie (TC-AUTH-04)" time="0.084454286">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /me/dashboard &gt; TC-STU-09: a new student gets an empty dashboard" time="0.013141147">
+        <testcase classname="test/auth.test.js" name="login &gt; gives the same 401 for a wrong password and an unknown email (TC-AUTH-05)" time="0.063738041">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /me/dashboard &gt; TC-STU-09: an active student gets correct numbers, own data only" time="0.046208355">
+        <testcase classname="test/auth.test.js" name="login &gt; rate limits the 11th attempt (TC-AUTH-06)" time="0.253651288">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /me/dashboard &gt; is for students only" time="0.008105937">
+        <testcase classname="test/auth.test.js" name="refresh and logout &gt; rotates, revokes the family on reuse, and checks Origin (TC-AUTH-07)" time="0.089489058">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-01: zeros on an empty database, exact counts when seeded" time="0.028748474">
+        <testcase classname="test/auth.test.js" name="refresh and logout &gt; ends the session on logout (TC-AUTH-08)" time="0.041067357">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-02: deleted tests are excluded, attempts of every status counted" time="0.038010905">
+        <testcase classname="test/auth.test.js" name="seed &gt; creates one admin however often it runs (TC-AUTH-10)" time="0.082159796">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; expires overdue attempts first" time="0.020764426">
+        <testcase classname="test/auth.test.js" name="access tokens and roles &gt; rejects missing, expired and tampered tokens (TC-AUTH-11)" time="0.024210569">
         </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-03: latest five enrollments and submissions, newest first, names only" time="0.061372903">
-        </testcase>
-        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-04: a student gets 403, no token gets 401" time="0.010222639">
+        <testcase classname="test/auth.test.js" name="access tokens and roles &gt; keeps each role out of the other area (TC-AUTH-12)" time="0.017031381">
         </testcase>
     </testsuite>
-    <testsuite name="test/database.test.js" timestamp="2026-12-04T17:24:55.871Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="0.172996862">
-        <testcase classname="test/database.test.js" name="database &gt; commits a transaction" time="0.034401818">
+    <testsuite name="test/courses.test.js" timestamp="2026-12-04T17:39:57.887Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.573430398">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; creates a disabled course by default and lists it (TC-CRS-01)" time="0.110941169">
         </testcase>
-        <testcase classname="test/database.test.js" name="database &gt; reports healthy when connected" time="0.040858118">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; enforces title length and status values (TC-CRS-02)" time="0.034388197">
         </testcase>
-    </testsuite>
-    <testsuite name="test/enrollments.test.js" timestamp="2026-12-04T17:24:55.872Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.42479779">
-        <testcase classname="test/enrollments.test.js" name="catalogue and detail &gt; lists only enabled, non-deleted courses with the enrolled flag (TC-STU-01)" time="0.100365341">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; stores a WebP thumbnail and removes the old file on replace (TC-CRS-03)" time="0.133018121">
         </testcase>
-        <testcase classname="test/enrollments.test.js" name="catalogue and detail &gt; shows enabled details and hides disabled courses unless enrolled (TC-STU-02)" time="0.047510974">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; rejects text, SVG, oversized and missing files (TC-CRS-04)" time="0.051561145">
         </testcase>
-        <testcase classname="test/enrollments.test.js" name="enrollment &gt; enrolls once (TC-STU-03, 04)" time="0.052749212">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; pages lists, newest first (TC-CRS-05)" time="0.077080892">
         </testcase>
-        <testcase classname="test/enrollments.test.js" name="enrollment &gt; refuses disabled courses and admins (TC-STU-05, TC-CRS-07)" time="0.053956614">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; edits and reports unknown ids (TC-CRS-06)" time="0.048592043">
         </testcase>
-        <testcase classname="test/enrollments.test.js" name="enrollment &gt; shows each student only their own courses (TC-STU-06)" time="0.056698266">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; soft deletes once (TC-CRS-08)" time="0.026543574">
         </testcase>
-        <testcase classname="test/enrollments.test.js" name="roster &gt; lists enrolled students to admins only (TC-CRS-10)" time="0.057099083">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; refuses students (TC-CRS-09)" time="0.017605857">
         </testcase>
-    </testsuite>
-    <testsuite name="test/integration.test.js" timestamp="2026-12-04T17:24:55.873Z" hostname="vm" tests="8" failures="0" errors="0" skipped="0" time="0.991601197">
-        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; leaves the catalogue and blocks new enrollments (A8)" time="0.207475035">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; stays visible to the enrolled student as unavailable, with progress" time="0.115037417">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; blocks new attempts but keeps the running one (A19)" time="0.113868158">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; shows the change on both dashboards" time="0.109710323">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; comes back when re-enabled" time="0.097540178">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-03: delete a course with history &gt; removes the course everywhere" time="0.108632306">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-03: delete a course with history &gt; keeps the history and the result" time="0.089978911">
-        </testcase>
-        <testcase classname="test/integration.test.js" name="TC-INT-03: delete a course with history &gt; lets the running attempt finish (A19)" time="0.092230393">
+        <testcase classname="test/courses.test.js" name="admin courses &gt; keeps script tags as plain text and caps the body size (TC-PLT-07)" time="0.013285229">
         </testcase>
     </testsuite>
-    <testsuite name="test/lib.test.js" timestamp="2026-12-04T17:24:55.874Z" hostname="vm" tests="16" failures="0" errors="0" skipped="0" time="0.018715807">
-        <testcase classname="test/lib.test.js" name="access tokens &gt; round-trips the user id and role" time="0.007086045">
+    <testsuite name="test/dashboard.test.js" timestamp="2026-12-04T17:39:57.888Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="0.595991605">
+        <testcase classname="test/dashboard.test.js" name="course progress &gt; TC-STU-07: no tests, one of two done, all done" time="0.163239208">
         </testcase>
-        <testcase classname="test/lib.test.js" name="access tokens &gt; rejects another secret, issuer, audience or algorithm" time="0.003766191">
+        <testcase classname="test/dashboard.test.js" name="course progress &gt; TC-STU-08: deactivating an unattempted test removes it from the total" time="0.041692824">
         </testcase>
-        <testcase classname="test/lib.test.js" name="access tokens &gt; rejects an expired token" time="0.001049065">
+        <testcase classname="test/dashboard.test.js" name="course progress &gt; expires an overdue attempt before counting it" time="0.030380129">
         </testcase>
-        <testcase classname="test/lib.test.js" name="refresh tokens &gt; are random, URL safe and stored only as a SHA-256 hash" time="0.00120027">
+        <testcase classname="test/dashboard.test.js" name="course progress &gt; does not count another student’s attempts" time="0.028342032">
         </testcase>
-        <testcase classname="test/lib.test.js" name="pagination &gt; computes skip and limit" time="0.000299096">
+        <testcase classname="test/dashboard.test.js" name="GET /me/dashboard &gt; TC-STU-09: a new student gets an empty dashboard" time="0.012835404">
         </testcase>
-        <testcase classname="test/lib.test.js" name="pagination &gt; builds the list envelope" time="0.000197514">
+        <testcase classname="test/dashboard.test.js" name="GET /me/dashboard &gt; TC-STU-09: an active student gets correct numbers, own data only" time="0.066231648">
         </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { type: &apos;entity.parse.failed&apos; } to 400 INVALID_JSON" time="0.001165764">
+        <testcase classname="test/dashboard.test.js" name="GET /me/dashboard &gt; is for students only" time="0.010727084">
         </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { type: &apos;entity.too.large&apos; } to 413 PAYLOAD_TOO_LARGE" time="0.000316582">
+        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-01: zeros on an empty database, exact counts when seeded" time="0.032384514">
         </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { name: &apos;MulterError&apos;, …(1) } to 413 PAYLOAD_TOO_LARGE" time="0.000255641">
+        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-02: deleted tests are excluded, attempts of every status counted" time="0.039785657">
         </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { name: &apos;MulterError&apos;, …(1) } to 400 INVALID_FILE" time="0.000195708">
+        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; expires overdue attempts first" time="0.019236303">
         </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { name: &apos;CastError&apos; } to 400 VALIDATION_ERROR" time="0.000232331">
+        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-03: latest five enrollments and submissions, newest first, names only" time="0.068046948">
         </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { code: 11000 } to 409 CONFLICT" time="0.000151995">
-        </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps { status: 405 } to 405 VALIDATION_ERROR" time="0.000114644">
-        </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; maps [AppError: No.] to 403 FORBIDDEN" time="0.000140606">
-        </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; hides unexpected errors and logs them" time="0.000503174">
-        </testcase>
-        <testcase classname="test/lib.test.js" name="error handler &gt; hands over to Express when headers were already sent" time="0.000215823">
+        <testcase classname="test/dashboard.test.js" name="GET /admin/stats &gt; TC-DASH-04: a student gets 403, no token gets 401" time="0.010445529">
         </testcase>
     </testsuite>
-    <testsuite name="test/models.test.js" timestamp="2026-12-04T17:24:55.877Z" hostname="vm" tests="17" failures="0" errors="0" skipped="0" time="0.328196773">
-        <testcase classname="test/models.test.js" name="User &gt; normalises the email and defaults to student" time="0.049778531">
+    <testsuite name="test/database.test.js" timestamp="2026-12-04T17:39:57.890Z" hostname="vm" tests="2" failures="0" errors="0" skipped="0" time="0.15613205">
+        <testcase classname="test/database.test.js" name="database &gt; commits a transaction" time="0.026311311">
         </testcase>
-        <testcase classname="test/models.test.js" name="User &gt; rejects a bad email, short name, unknown role and missing hash" time="0.006995821">
-        </testcase>
-        <testcase classname="test/models.test.js" name="User &gt; enforces a unique email in the database" time="0.010553595">
-        </testcase>
-        <testcase classname="test/models.test.js" name="User &gt; never selects the password hash unless asked" time="0.014130789">
-        </testcase>
-        <testcase classname="test/models.test.js" name="User &gt; keeps the role immutable" time="0.010890723">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Course &gt; defaults to disabled, not deleted and without a thumbnail" time="0.008138827">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Course &gt; enforces title and description lengths and the status values" time="0.006473419">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Enrollment &gt; allows one enrollment per student and course" time="0.014316308">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; defaults to inactive with no attempts" time="0.015845672">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; rejects a duration of 0" time="0.005588962">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; rejects a duration of 301" time="0.011452022">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; rejects a duration of 1.5" time="0.00486428">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; needs exactly one correct option per question" time="0.010030427">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; needs 2 to 6 options and at most 100 questions" time="0.057776749">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Test &gt; keeps the course immutable" time="0.019674518">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Attempt &gt; allows one attempt per student and test" time="0.011015753">
-        </testcase>
-        <testcase classname="test/models.test.js" name="Attempt &gt; rejects an unknown status, a negative score and a missing deadline" time="0.004961309">
+        <testcase classname="test/database.test.js" name="database &gt; reports healthy when connected" time="0.032215275">
         </testcase>
     </testsuite>
-    <testsuite name="test/security.test.js" timestamp="2026-12-04T17:24:55.880Z" hostname="vm" tests="82" failures="0" errors="0" skipped="0" time="0.956621077">
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses needs a token" time="0.077103281">
+    <testsuite name="test/enrollments.test.js" timestamp="2026-12-04T17:39:57.890Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.457150267">
+        <testcase classname="test/enrollments.test.js" name="catalogue and detail &gt; lists only enabled, non-deleted courses with the enrolled flag (TC-STU-01)" time="0.108650843">
         </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/courses needs a token" time="0.010990541">
+        <testcase classname="test/enrollments.test.js" name="catalogue and detail &gt; shows enabled details and hides disabled courses unless enrolled (TC-STU-02)" time="0.046332019">
         </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099 needs a token" time="0.0095468">
+        <testcase classname="test/enrollments.test.js" name="enrollment &gt; enrolls once (TC-STU-03, 04)" time="0.051351757">
         </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/courses/6750a1000000000000000099 needs a token" time="0.009945913">
+        <testcase classname="test/enrollments.test.js" name="enrollment &gt; refuses disabled courses and admins (TC-STU-05, TC-CRS-07)" time="0.05643741">
         </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/courses/6750a1000000000000000099 needs a token" time="0.008593715">
+        <testcase classname="test/enrollments.test.js" name="enrollment &gt; shows each student only their own courses (TC-STU-06)" time="0.062791826">
         </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/courses/6750a1000000000000000099/thumbnail needs a token" time="0.008214447">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099/students needs a token" time="0.009677611">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests needs a token" time="0.008883729">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/tests needs a token" time="0.009017793">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests/6750a1000000000000000099 needs a token" time="0.008663956">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/tests/6750a1000000000000000099 needs a token" time="0.007616868">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/tests/6750a1000000000000000099 needs a token" time="0.007702532">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/tests/6750a1000000000000000099/questions needs a token" time="0.008852665">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/stats needs a token" time="0.00745054">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses needs a token" time="0.007455597">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses/6750a1000000000000000099 needs a token" time="0.010602418">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /courses/6750a1000000000000000099/enrollments needs a token" time="0.007671914">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/courses needs a token" time="0.008216096">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/dashboard needs a token" time="0.007383799">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/tests needs a token" time="0.006883642">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /tests/6750a1000000000000000099 needs a token" time="0.006731587">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /tests/6750a1000000000000000099/attempts needs a token" time="0.006952767">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /attempts/6750a1000000000000000099/submit needs a token" time="0.006731227">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts needs a token" time="0.006675402">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts/6750a1000000000000000099 needs a token" time="0.007066113">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /auth/me needs a token" time="0.012668603">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses rejects a forged token" time="0.015550646">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/courses rejects a forged token" time="0.006670891">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099 rejects a forged token" time="0.006427033">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/courses/6750a1000000000000000099 rejects a forged token" time="0.006175063">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/courses/6750a1000000000000000099 rejects a forged token" time="0.007006042">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/courses/6750a1000000000000000099/thumbnail rejects a forged token" time="0.006800958">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099/students rejects a forged token" time="0.006218596">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests rejects a forged token" time="0.006296554">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/tests rejects a forged token" time="0.006690894">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests/6750a1000000000000000099 rejects a forged token" time="0.00678862">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/tests/6750a1000000000000000099 rejects a forged token" time="0.007250585">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/tests/6750a1000000000000000099 rejects a forged token" time="0.006305601">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/tests/6750a1000000000000000099/questions rejects a forged token" time="0.006226385">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/stats rejects a forged token" time="0.006456169">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses rejects a forged token" time="0.007176458">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses/6750a1000000000000000099 rejects a forged token" time="0.009314348">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /courses/6750a1000000000000000099/enrollments rejects a forged token" time="0.006440304">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/courses rejects a forged token" time="0.005969166">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/dashboard rejects a forged token" time="0.006445864">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/tests rejects a forged token" time="0.006746588">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /tests/6750a1000000000000000099 rejects a forged token" time="0.006764927">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /tests/6750a1000000000000000099/attempts rejects a forged token" time="0.006387777">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /attempts/6750a1000000000000000099/submit rejects a forged token" time="0.006205281">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts rejects a forged token" time="0.006212853">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts/6750a1000000000000000099 rejects a forged token" time="0.006179239">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses: student 403, admin allowed" time="0.016490628">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/courses: student 403, admin allowed" time="0.009204455">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099: student 403, admin allowed" time="0.009601302">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/courses/6750a1000000000000000099: student 403, admin allowed" time="0.009312254">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/courses/6750a1000000000000000099: student 403, admin allowed" time="0.012825354">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/courses/6750a1000000000000000099/thumbnail: student 403, admin allowed" time="0.011190926">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099/students: student 403, admin allowed" time="0.009333484">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests: student 403, admin allowed" time="0.012471044">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/tests: student 403, admin allowed" time="0.009464006">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests/6750a1000000000000000099: student 403, admin allowed" time="0.008994303">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/tests/6750a1000000000000000099: student 403, admin allowed" time="0.009409491">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/tests/6750a1000000000000000099: student 403, admin allowed" time="0.00980203">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/tests/6750a1000000000000000099/questions: student 403, admin allowed" time="0.011401934">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/stats: student 403, admin allowed" time="0.015393811">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses: admin 403, student allowed" time="0.01187321">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses/6750a1000000000000000099: admin 403, student allowed" time="0.010609375">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /courses/6750a1000000000000000099/enrollments: admin 403, student allowed" time="0.01030323">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/courses: admin 403, student allowed" time="0.013831403">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/dashboard: admin 403, student allowed" time="0.013895591">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/tests: admin 403, student allowed" time="0.012970139">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /tests/6750a1000000000000000099: admin 403, student allowed" time="0.010516082">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /tests/6750a1000000000000000099/attempts: admin 403, student allowed" time="0.00975039">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; post /attempts/6750a1000000000000000099/submit: admin 403, student allowed" time="0.009369438">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts: admin 403, student allowed" time="0.013913322">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts/6750a1000000000000000099: admin 403, student allowed" time="0.011206652">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; GET /auth/me serves both roles" time="0.012028818">
-        </testcase>
-        <testcase classname="test/security.test.js" name="role matrix &gt; public auth routes need no token" time="0.015559931">
-        </testcase>
-        <testcase classname="test/security.test.js" name="security checks &gt; sends security headers and hides the framework" time="0.004121485">
-        </testcase>
-        <testcase classname="test/security.test.js" name="security checks &gt; does not allow other origins" time="0.003257632">
-        </testcase>
-        <testcase classname="test/security.test.js" name="security checks &gt; rejects operator objects in login and filters (TC-PLT-03)" time="0.009953085">
-        </testcase>
-        <testcase classname="test/security.test.js" name="security checks &gt; never logs passwords, tokens or cookies" time="0.112705638">
+        <testcase classname="test/enrollments.test.js" name="roster &gt; lists enrolled students to admins only (TC-CRS-10)" time="0.065592365">
         </testcase>
     </testsuite>
-    <testsuite name="test/tests.test.js" timestamp="2026-12-04T17:24:55.892Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.536784331">
-        <testcase classname="test/tests.test.js" name="test authoring &gt; creates inactive tests for live courses only (TC-TST-01)" time="0.112084311">
+    <testsuite name="test/integration.test.js" timestamp="2026-12-04T17:39:57.891Z" hostname="vm" tests="8" failures="0" errors="0" skipped="0" time="1.479018423">
+        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; leaves the catalogue and blocks new enrollments (A8)" time="0.276791131">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; lists without question text, filters, edits and deletes (TC-TST-02)" time="0.065678074">
+        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; stays visible to the enrolled student as unavailable, with progress" time="0.165822683">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; saves 1 and 100 long questions, refuses 101, keeps ids (TC-TST-03)" time="0.144512423">
+        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; blocks new attempts but keeps the running one (A19)" time="0.15665716">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; accepts 2 to 6 options (TC-TST-04)" time="0.028895894">
+        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; shows the change on both dashboards" time="0.162108759">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; needs exactly one correct option (TC-TST-05)" time="0.017277535">
+        <testcase classname="test/integration.test.js" name="TC-INT-02: disable a course while a student uses it &gt; comes back when re-enabled" time="0.202941404">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; accepts durations from 1 to 300 whole minutes (TC-TST-06)" time="0.034612922">
+        <testcase classname="test/integration.test.js" name="TC-INT-03: delete a course with history &gt; removes the course everywhere" time="0.16872731">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; activates complete tests only (TC-TST-07)" time="0.038795611">
+        <testcase classname="test/integration.test.js" name="TC-INT-03: delete a course with history &gt; keeps the history and the result" time="0.134026908">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; locks questions and duration once attempts exist (TC-TST-08, flag set directly)" time="0.02076957">
+        <testcase classname="test/integration.test.js" name="TC-INT-03: delete a course with history &gt; lets the running attempt finish (A19)" time="0.143884932">
         </testcase>
-        <testcase classname="test/tests.test.js" name="test authoring &gt; refuses students" time="0.017220998">
+    </testsuite>
+    <testsuite name="test/lib.test.js" timestamp="2026-12-04T17:39:57.892Z" hostname="vm" tests="16" failures="0" errors="0" skipped="0" time="0.017159389">
+        <testcase classname="test/lib.test.js" name="access tokens &gt; round-trips the user id and role" time="0.006727709">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="access tokens &gt; rejects another secret, issuer, audience or algorithm" time="0.003319162">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="access tokens &gt; rejects an expired token" time="0.00087926">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="refresh tokens &gt; are random, URL safe and stored only as a SHA-256 hash" time="0.001072552">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="pagination &gt; computes skip and limit" time="0.00022953">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="pagination &gt; builds the list envelope" time="0.000182917">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { type: &apos;entity.parse.failed&apos; } to 400 INVALID_JSON" time="0.001111782">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { type: &apos;entity.too.large&apos; } to 413 PAYLOAD_TOO_LARGE" time="0.000284507">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { name: &apos;MulterError&apos;, …(1) } to 413 PAYLOAD_TOO_LARGE" time="0.000252792">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { name: &apos;MulterError&apos;, …(1) } to 400 INVALID_FILE" time="0.000188725">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { name: &apos;CastError&apos; } to 400 VALIDATION_ERROR" time="0.000204732">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { code: 11000 } to 409 CONFLICT" time="0.000131875">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps { status: 405 } to 405 VALIDATION_ERROR" time="0.00010718">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; maps [AppError: No.] to 403 FORBIDDEN" time="0.000093466">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; hides unexpected errors and logs them" time="0.000466521">
+        </testcase>
+        <testcase classname="test/lib.test.js" name="error handler &gt; hands over to Express when headers were already sent" time="0.00021179">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/models.test.js" timestamp="2026-12-04T17:39:57.894Z" hostname="vm" tests="17" failures="0" errors="0" skipped="0" time="0.283292483">
+        <testcase classname="test/models.test.js" name="User &gt; normalises the email and defaults to student" time="0.049355043">
+        </testcase>
+        <testcase classname="test/models.test.js" name="User &gt; rejects a bad email, short name, unknown role and missing hash" time="0.00572172">
+        </testcase>
+        <testcase classname="test/models.test.js" name="User &gt; enforces a unique email in the database" time="0.007965662">
+        </testcase>
+        <testcase classname="test/models.test.js" name="User &gt; never selects the password hash unless asked" time="0.013460801">
+        </testcase>
+        <testcase classname="test/models.test.js" name="User &gt; keeps the role immutable" time="0.009452878">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Course &gt; defaults to disabled, not deleted and without a thumbnail" time="0.00642563">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Course &gt; enforces title and description lengths and the status values" time="0.00533103">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Enrollment &gt; allows one enrollment per student and course" time="0.010077779">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; defaults to inactive with no attempts" time="0.012013548">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; rejects a duration of 0" time="0.004020875">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; rejects a duration of 301" time="0.006849798">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; rejects a duration of 1.5" time="0.00321989">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; needs exactly one correct option per question" time="0.007451482">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; needs 2 to 6 options and at most 100 questions" time="0.047420965">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Test &gt; keeps the course immutable" time="0.014745444">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Attempt &gt; allows one attempt per student and test" time="0.008203217">
+        </testcase>
+        <testcase classname="test/models.test.js" name="Attempt &gt; rejects an unknown status, a negative score and a missing deadline" time="0.004312346">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/openapi.test.js" timestamp="2026-12-04T17:39:57.896Z" hostname="vm" tests="33" failures="0" errors="0" skipped="0" time="0.050665737">
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; builds with every contract endpoint and a tag on each" time="0.01551603">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/health: examples match their schemas" time="0.002587007">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/auth/register: examples match their schemas" time="0.002410147">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/auth/login: examples match their schemas" time="0.001066952">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/auth/refresh: examples match their schemas" time="0.000278348">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/auth/logout: examples match their schemas" time="0.000155336">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/auth/me: examples match their schemas" time="0.000232765">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/admin/courses: examples match their schemas" time="0.001978142">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/admin/courses: examples match their schemas" time="0.000891817">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/admin/courses/{id}: examples match their schemas" time="0.000564573">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; patch /api/v1/admin/courses/{id}: examples match their schemas" time="0.001000358">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; delete /api/v1/admin/courses/{id}: examples match their schemas" time="0.000325744">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; put /api/v1/admin/courses/{id}/thumbnail: examples match their schemas" time="0.000601227">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/admin/courses/{id}/students: examples match their schemas" time="0.001017374">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/admin/tests: examples match their schemas" time="0.001198666">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/admin/tests: examples match their schemas" time="0.001839334">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/admin/tests/{id}: examples match their schemas" time="0.00110538">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; patch /api/v1/admin/tests/{id}: examples match their schemas" time="0.001093173">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; delete /api/v1/admin/tests/{id}: examples match their schemas" time="0.000278668">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; put /api/v1/admin/tests/{id}/questions: examples match their schemas" time="0.001475227">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/admin/stats: examples match their schemas" time="0.001408275">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/courses: examples match their schemas" time="0.000807418">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/courses/{id}: examples match their schemas" time="0.001131016">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/courses/{id}/enrollments: examples match their schemas" time="0.000728168">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/me/courses: examples match their schemas" time="0.000817205">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/me/dashboard: examples match their schemas" time="0.001492834">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/me/tests: examples match their schemas" time="0.001080373">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/tests/{id}: examples match their schemas" time="0.000395773">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/tests/{id}/attempts: examples match their schemas" time="0.001434081">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; post /api/v1/attempts/{id}/submit: examples match their schemas" time="0.002228982">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/me/attempts: examples match their schemas" time="0.000316517">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; get /api/v1/me/attempts/{id}: examples match their schemas" time="0.000982042">
+        </testcase>
+        <testcase classname="test/openapi.test.js" name="OpenAPI document &gt; documents a success example for every operation" time="0.000357477">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/security.test.js" timestamp="2026-12-04T17:39:57.900Z" hostname="vm" tests="82" failures="0" errors="0" skipped="0" time="1.165551913">
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses needs a token" time="0.076007627">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/courses needs a token" time="0.012570054">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099 needs a token" time="0.011986509">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/courses/6750a1000000000000000099 needs a token" time="0.013244531">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/courses/6750a1000000000000000099 needs a token" time="0.01417441">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/courses/6750a1000000000000000099/thumbnail needs a token" time="0.011139698">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099/students needs a token" time="0.009568317">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests needs a token" time="0.010825546">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/tests needs a token" time="0.008289915">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests/6750a1000000000000000099 needs a token" time="0.008398375">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/tests/6750a1000000000000000099 needs a token" time="0.008150576">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/tests/6750a1000000000000000099 needs a token" time="0.010335059">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/tests/6750a1000000000000000099/questions needs a token" time="0.01171888">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/stats needs a token" time="0.009433873">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses needs a token" time="0.009481065">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses/6750a1000000000000000099 needs a token" time="0.009338583">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /courses/6750a1000000000000000099/enrollments needs a token" time="0.009301786">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/courses needs a token" time="0.009918225">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/dashboard needs a token" time="0.01085784">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/tests needs a token" time="0.009290155">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /tests/6750a1000000000000000099 needs a token" time="0.009277752">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /tests/6750a1000000000000000099/attempts needs a token" time="0.009739619">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /attempts/6750a1000000000000000099/submit needs a token" time="0.007827626">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts needs a token" time="0.007423462">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts/6750a1000000000000000099 needs a token" time="0.010088218">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /auth/me needs a token" time="0.02644531">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses rejects a forged token" time="0.012362625">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/courses rejects a forged token" time="0.010120244">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099 rejects a forged token" time="0.008779439">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/courses/6750a1000000000000000099 rejects a forged token" time="0.008249905">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/courses/6750a1000000000000000099 rejects a forged token" time="0.006955132">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/courses/6750a1000000000000000099/thumbnail rejects a forged token" time="0.008424703">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099/students rejects a forged token" time="0.008679598">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests rejects a forged token" time="0.009057921">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/tests rejects a forged token" time="0.009533703">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests/6750a1000000000000000099 rejects a forged token" time="0.008375298">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/tests/6750a1000000000000000099 rejects a forged token" time="0.007321222">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/tests/6750a1000000000000000099 rejects a forged token" time="0.00843788">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/tests/6750a1000000000000000099/questions rejects a forged token" time="0.008904669">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/stats rejects a forged token" time="0.009247581">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses rejects a forged token" time="0.009658802">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses/6750a1000000000000000099 rejects a forged token" time="0.011336579">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /courses/6750a1000000000000000099/enrollments rejects a forged token" time="0.008263205">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/courses rejects a forged token" time="0.008993643">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/dashboard rejects a forged token" time="0.00836979">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/tests rejects a forged token" time="0.009180689">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /tests/6750a1000000000000000099 rejects a forged token" time="0.008284581">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /tests/6750a1000000000000000099/attempts rejects a forged token" time="0.008145076">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /attempts/6750a1000000000000000099/submit rejects a forged token" time="0.008025061">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts rejects a forged token" time="0.008869515">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts/6750a1000000000000000099 rejects a forged token" time="0.010419718">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses: student 403, admin allowed" time="0.019522411">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/courses: student 403, admin allowed" time="0.009952832">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099: student 403, admin allowed" time="0.011437011">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/courses/6750a1000000000000000099: student 403, admin allowed" time="0.011613787">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/courses/6750a1000000000000000099: student 403, admin allowed" time="0.016792423">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/courses/6750a1000000000000000099/thumbnail: student 403, admin allowed" time="0.012737136">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/courses/6750a1000000000000000099/students: student 403, admin allowed" time="0.012467296">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests: student 403, admin allowed" time="0.017620259">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /admin/tests: student 403, admin allowed" time="0.014856331">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/tests/6750a1000000000000000099: student 403, admin allowed" time="0.014836748">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; patch /admin/tests/6750a1000000000000000099: student 403, admin allowed" time="0.013087906">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; delete /admin/tests/6750a1000000000000000099: student 403, admin allowed" time="0.0148997">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; put /admin/tests/6750a1000000000000000099/questions: student 403, admin allowed" time="0.013613058">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /admin/stats: student 403, admin allowed" time="0.017154391">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses: admin 403, student allowed" time="0.015220101">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /courses/6750a1000000000000000099: admin 403, student allowed" time="0.012311009">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /courses/6750a1000000000000000099/enrollments: admin 403, student allowed" time="0.013096134">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/courses: admin 403, student allowed" time="0.017090036">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/dashboard: admin 403, student allowed" time="0.01535363">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/tests: admin 403, student allowed" time="0.017252252">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /tests/6750a1000000000000000099: admin 403, student allowed" time="0.013656204">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /tests/6750a1000000000000000099/attempts: admin 403, student allowed" time="0.013052109">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; post /attempts/6750a1000000000000000099/submit: admin 403, student allowed" time="0.011661918">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts: admin 403, student allowed" time="0.015957361">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; get /me/attempts/6750a1000000000000000099: admin 403, student allowed" time="0.010950673">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; GET /auth/me serves both roles" time="0.013065913">
+        </testcase>
+        <testcase classname="test/security.test.js" name="role matrix &gt; public auth routes need no token" time="0.01686333">
+        </testcase>
+        <testcase classname="test/security.test.js" name="security checks &gt; sends security headers and hides the framework" time="0.005714355">
+        </testcase>
+        <testcase classname="test/security.test.js" name="security checks &gt; does not allow other origins" time="0.004776914">
+        </testcase>
+        <testcase classname="test/security.test.js" name="security checks &gt; rejects operator objects in login and filters (TC-PLT-03)" time="0.011139794">
+        </testcase>
+        <testcase classname="test/security.test.js" name="security checks &gt; never logs passwords, tokens or cookies" time="0.121134886">
+        </testcase>
+    </testsuite>
+    <testsuite name="test/tests.test.js" timestamp="2026-12-04T17:39:57.910Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.652440873">
+        <testcase classname="test/tests.test.js" name="test authoring &gt; creates inactive tests for live courses only (TC-TST-01)" time="0.11666105">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; lists without question text, filters, edits and deletes (TC-TST-02)" time="0.086849317">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; saves 1 and 100 long questions, refuses 101, keeps ids (TC-TST-03)" time="0.174465583">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; accepts 2 to 6 options (TC-TST-04)" time="0.041448947">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; needs exactly one correct option (TC-TST-05)" time="0.021332986">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; accepts durations from 1 to 300 whole minutes (TC-TST-06)" time="0.04129384">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; activates complete tests only (TC-TST-07)" time="0.050930449">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; locks questions and duration once attempts exist (TC-TST-08, flag set directly)" time="0.02927653">
+        </testcase>
+        <testcase classname="test/tests.test.js" name="test authoring &gt; refuses students" time="0.024089137">
         </testcase>
     </testsuite>
 </testsuites>

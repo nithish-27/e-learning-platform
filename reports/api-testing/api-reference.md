@@ -1,6 +1,6 @@
 # API reference
 
-Generated 2026-12-04T17:25:13.173Z by `npm run api:test:report`. Endpoint list and rules from the contract table in `docs/system-architecture.md`; request schemas and documented responses from the OpenAPI document (`docs/api/openapi.json`, built from the same Zod schemas the routes validate with); every example below is a real request and response recorded while the API tests ran against the running server. Tokens, cookies and passwords are replaced with placeholders.
+Generated 2026-12-04T17:40:12.059Z by `npm run api:test:report`. Endpoint list and rules from the contract table in `docs/system-architecture.md`; request schemas and documented responses from the OpenAPI document (`docs/api/openapi.json`, built from the same Zod schemas the routes validate with); every example below is a real request and response recorded while the API tests ran against the running server. Tokens, cookies and passwords are replaced with placeholders.
 
 All paths except `/api/health` are under `/api/v1`. Success bodies are `{ data }` or `{ data, meta }`; errors are `{ error: { code, message, details } }`.
 
@@ -48,7 +48,9 @@ Routes the server has that are not in the contract:
 
 ### E01 POST /api/v1/auth/register
 
-Create student. Always creates a student. `409 EMAIL_TAKEN` when the email exists.
+Create student. **Access:** Public.
+
+Always creates a `student`; the admin account comes from `npm run db:seed`. Rate limited to 10 requests per 15 minutes per IP.
 
 | | |
 |---|---|
@@ -116,7 +118,7 @@ Response 201:
 ```json
 {
   "data": {
-    "id": "6b12f7758bd04bf730ecaa13",
+    "id": "6b12faf84906f8301b284493",
     "name": "Asha Rao",
     "email": "asha.rao@api-test.example",
     "role": "student"
@@ -137,7 +139,7 @@ Request body:
 ```json
 {
   "name": "Copy",
-  "email": "STUDENT-MX997XXL1@API-TEST.EXAMPLE",
+  "email": "STUDENT-MX99R7LY1@API-TEST.EXAMPLE",
   "password": "<password>"
 }
 ```
@@ -170,7 +172,9 @@ Errors returned during testing:
 
 ### E02 POST /api/v1/auth/login
 
-Open session. Sets the `refreshToken` cookie. One generic 401 for any wrong email or password.
+Open session. **Access:** Public.
+
+Returns an access token and sets the refresh cookie. A wrong email and a wrong password give the same 401. Rate limited to 10 requests per 15 minutes per IP.
 
 | | |
 |---|---|
@@ -233,7 +237,7 @@ Response 200:
   "data": {
     "accessToken": "<accessToken>",
     "user": {
-      "id": "6b12f7750c48809f2206d34e",
+      "id": "6b12faf80c48809f2206d358",
       "name": "Administrator",
       "email": "admin@api-test.example",
       "role": "admin"
@@ -286,7 +290,9 @@ Errors returned during testing:
 
 ### E03 POST /api/v1/auth/refresh
 
-Rotate and restore. Needs an allowed `Origin`. Reusing a rotated token revokes the whole session family.
+Rotate and restore. **Access:** Refresh cookie and an allowed `Origin` header.
+
+No body. Revokes the presented refresh token and issues a new one (7 more days). Presenting an already rotated token revokes every token of that login. Rate limited to 60 requests per 15 minutes per IP.
 
 | | |
 |---|---|
@@ -294,7 +300,7 @@ Rotate and restore. Needs an allowed `Origin`. Reusing a rotated token revokes t
 | Access | Public |
 | Authentication | Cookie |
 | Headers | `Cookie: refreshToken=<token>` (set by login), `Origin: <APP_ORIGIN>`, `Content-Type: application/json` |
-| Parameters | none |
+| Parameters | `Origin` (header, required) |
 | Input (contract) | none |
 | Success (contract) | 200 Session + cookie |
 | Validation (contract) | Origin |
@@ -316,7 +322,7 @@ Response 200:
   "data": {
     "accessToken": "<accessToken>",
     "user": {
-      "id": "6b12f7750c48809f2206d34e",
+      "id": "6b12faf80c48809f2206d358",
       "name": "Administrator",
       "email": "admin@api-test.example",
       "role": "admin"
@@ -355,7 +361,9 @@ Errors returned during testing:
 
 ### E04 POST /api/v1/auth/logout
 
-End session. Revokes the session and clears the cookie. Needs an allowed `Origin`.
+End session. **Access:** Refresh cookie and an allowed `Origin` header.
+
+No body. Revokes every token of the session and clears the cookie; answers 204 even without a valid cookie.
 
 | | |
 |---|---|
@@ -363,7 +371,7 @@ End session. Revokes the session and clears the cookie. Needs an allowed `Origin
 | Access | Public |
 | Authentication | Cookie |
 | Headers | `Cookie: refreshToken=<token>` (set by login), `Origin: <APP_ORIGIN>`, `Content-Type: application/json` |
-| Parameters | none |
+| Parameters | `Origin` (header, required) |
 | Input (contract) | none |
 | Success (contract) | 204 |
 | Validation (contract) | Origin |
@@ -396,7 +404,9 @@ Errors returned during testing:
 
 ### E05 GET /api/v1/auth/me
 
-Current user.
+Current user. **Access:** Bearer token, any role.
+
+401 also when the account no longer exists.
 
 | | |
 |---|---|
@@ -424,7 +434,7 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f7750c48809f2206d34e",
+    "id": "6b12faf80c48809f2206d358",
     "name": "Administrator",
     "email": "admin@api-test.example",
     "role": "admin"
@@ -446,7 +456,9 @@ Errors returned during testing:
 
 ### E06 GET /api/v1/admin/courses
 
-List courses. Non-deleted courses, newest first.
+List courses. **Access:** Bearer token with role `admin`.
+
+Non-deleted courses, newest first, with their enrollment count.
 
 | | |
 |---|---|
@@ -475,24 +487,24 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12f770839003beb4600c47",
+      "id": "6b12faf7545011981258bb70",
       "title": "Newer course",
       "description": "A course created by the API tests.",
       "status": "enabled",
       "thumbnailUrl": null,
       "enrolledCount": 1,
-      "createdAt": "2026-12-04T17:25:04.442Z",
-      "updatedAt": "2026-12-04T17:25:04.442Z"
+      "createdAt": "2026-12-04T17:40:07.586Z",
+      "updatedAt": "2026-12-04T17:40:07.586Z"
     },
     {
-      "id": "6b12f770839003beb4600c46",
+      "id": "6b12faf7545011981258bb6f",
       "title": "Older course",
       "description": "A course created by the API tests.",
       "status": "enabled",
       "thumbnailUrl": null,
       "enrolledCount": 0,
-      "createdAt": "2026-12-04T17:25:04.435Z",
-      "updatedAt": "2026-12-04T17:25:04.435Z"
+      "createdAt": "2026-12-04T17:40:07.581Z",
+      "updatedAt": "2026-12-04T17:40:07.581Z"
     }
   ],
   "meta": {
@@ -538,7 +550,9 @@ Errors returned during testing:
 
 ### E07 POST /api/v1/admin/courses
 
-Create.
+Create. **Access:** Bearer token with role `admin`.
+
+`status` defaults to `disabled`. Titles may repeat.
 
 | | |
 |---|---|
@@ -608,14 +622,14 @@ Response 201:
 ```json
 {
   "data": {
-    "id": "6b12f770839003beb4600c49",
+    "id": "6b12faf7545011981258bb72",
     "title": "Node.js APIs",
     "description": "REST with Express.",
     "status": "disabled",
     "thumbnailUrl": null,
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:25:04.473Z",
-    "updatedAt": "2026-12-04T17:25:04.473Z"
+    "createdAt": "2026-12-04T17:40:07.608Z",
+    "updatedAt": "2026-12-04T17:40:07.608Z"
   }
 }
 ```
@@ -665,7 +679,9 @@ Errors returned during testing:
 
 ### E08 GET /api/v1/admin/courses/:id
 
-View one.
+View one. **Access:** Bearer token with role `admin`.
+
+404 when unknown or deleted.
 
 | | |
 |---|---|
@@ -685,7 +701,7 @@ View one.
 Recorded from test "E08 GET /admin/courses/:id > [success] returns one course, disabled ones included":
 
 ```http
-GET /api/v1/admin/courses/6b12f770839003beb4600c4c
+GET /api/v1/admin/courses/6b12faf7545011981258bb75
 ```
 
 Response 200:
@@ -693,14 +709,14 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f770839003beb4600c4c",
-    "title": "Course mx997trn6",
+    "id": "6b12faf7545011981258bb75",
+    "title": "Course mx99r6mi6",
     "description": "A course created by the API tests.",
     "status": "disabled",
     "thumbnailUrl": null,
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:25:04.501Z",
-    "updatedAt": "2026-12-04T17:25:04.501Z"
+    "createdAt": "2026-12-04T17:40:07.627Z",
+    "updatedAt": "2026-12-04T17:40:07.627Z"
   }
 }
 ```
@@ -736,7 +752,9 @@ Errors returned during testing:
 
 ### E09 PATCH /api/v1/admin/courses/:id
 
-Edit, enable, disable.
+Edit, enable, disable. **Access:** Bearer token with role `admin`.
+
+At least one field. Disabling removes the course from the catalogue and blocks new enrollments and attempts; enrolled students still see it as unavailable.
 
 | | |
 |---|---|
@@ -784,7 +802,7 @@ Request body schema (`application/json`):
 Recorded from test "E09 PATCH /admin/courses/:id > [success] edits fields and enables or disables the course":
 
 ```http
-PATCH /api/v1/admin/courses/6b12f770839003beb4600c4d
+PATCH /api/v1/admin/courses/6b12faf7545011981258bb76
 ```
 
 Request body:
@@ -801,14 +819,14 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f770839003beb4600c4d",
+    "id": "6b12faf7545011981258bb76",
     "title": "Renamed course",
     "description": "A course created by the API tests.",
     "status": "enabled",
     "thumbnailUrl": null,
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:25:04.519Z",
-    "updatedAt": "2026-12-04T17:25:04.524Z"
+    "createdAt": "2026-12-04T17:40:07.639Z",
+    "updatedAt": "2026-12-04T17:40:07.643Z"
   }
 }
 ```
@@ -818,7 +836,7 @@ Response 200:
 Recorded from test "E09 PATCH /admin/courses/:id > [validation] needs at least one field and valid values":
 
 ```http
-PATCH /api/v1/admin/courses/6b12f770839003beb4600c4e
+PATCH /api/v1/admin/courses/6b12faf7545011981258bb77
 ```
 
 Request body:
@@ -855,7 +873,9 @@ Errors returned during testing:
 
 ### E10 DELETE /api/v1/admin/courses/:id
 
-Soft delete. History and running attempts are kept.
+Soft delete. **Access:** Bearer token with role `admin`.
+
+Sets `deletedAt`. The course disappears everywhere; enrollments, tests, attempts and results are kept, and running attempts can still be submitted.
 
 | | |
 |---|---|
@@ -875,7 +895,7 @@ Soft delete. History and running attempts are kept.
 Recorded from test "E10 DELETE /admin/courses/:id > [success] soft deletes: the course leaves the admin list and the catalogue":
 
 ```http
-DELETE /api/v1/admin/courses/6b12f770839003beb4600c50
+DELETE /api/v1/admin/courses/6b12faf7545011981258bb79
 ```
 
 Response 204:
@@ -889,7 +909,7 @@ Response 204:
 Recorded from test "E10 DELETE /admin/courses/:id > [not-found] a second delete answers 404":
 
 ```http
-DELETE /api/v1/admin/courses/6b12f770839003beb4600c52
+DELETE /api/v1/admin/courses/6b12faf7545011981258bb7b
 ```
 
 Response 404:
@@ -915,7 +935,9 @@ Errors returned during testing:
 
 ### E11 PUT /api/v1/admin/courses/:id/thumbnail
 
-Upload image. Re-encoded to an 800 × 450 WebP. The old file is removed.
+Upload image. **Access:** Bearer token with role `admin`.
+
+Re-encoded to an 800 × 450 WebP under a random name; the previous file is removed. Also `INVALID_FILE` ("Send one image in the \"thumbnail\" field.") when other fields or files are sent; `PAYLOAD_TOO_LARGE` says "The image is larger than 2 MB."
 
 | | |
 |---|---|
@@ -939,7 +961,7 @@ Request body schema (`multipart/form-data`):
     "thumbnail": {
       "type": "string",
       "format": "binary",
-      "description": "JPEG, PNG or WebP, at most 2 MB"
+      "description": "One JPEG, PNG or WebP image, at most 2 MB; no other fields"
     }
   },
   "required": [
@@ -953,7 +975,7 @@ Request body schema (`multipart/form-data`):
 Recorded from test "E11 PUT /admin/courses/:id/thumbnail > [success] stores the image as an 800 x 450 WebP served under /uploads":
 
 ```http
-PUT /api/v1/admin/courses/6b12f770839003beb4600c53/thumbnail
+PUT /api/v1/admin/courses/6b12faf7545011981258bb7c/thumbnail
 ```
 
 Request body:
@@ -967,14 +989,14 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f770839003beb4600c53",
-    "title": "Course mx997tve12",
+    "id": "6b12faf7545011981258bb7c",
+    "title": "Course mx99r6os12",
     "description": "A course created by the API tests.",
     "status": "enabled",
-    "thumbnailUrl": "/uploads/courses/1171acd95d9b3aa8.webp",
+    "thumbnailUrl": "/uploads/courses/68c07bc20d855b34.webp",
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:25:04.636Z",
-    "updatedAt": "2026-12-04T17:25:04.683Z"
+    "createdAt": "2026-12-04T17:40:07.709Z",
+    "updatedAt": "2026-12-04T17:40:07.751Z"
   }
 }
 ```
@@ -984,7 +1006,7 @@ Response 200:
 Recorded from test "E11 PUT /admin/courses/:id/thumbnail > [validation] rejects a file that is not an image, whatever its declared type":
 
 ```http
-PUT /api/v1/admin/courses/6b12f770839003beb4600c55/thumbnail
+PUT /api/v1/admin/courses/6b12faf7545011981258bb7e/thumbnail
 ```
 
 Request body:
@@ -1017,7 +1039,9 @@ Errors returned during testing:
 
 ### E12 GET /api/v1/admin/courses/:id/students
 
-Roster.
+Roster. **Access:** Bearer token with role `admin`.
+
+Newest enrollment first. 404 when the course is unknown or deleted.
 
 | | |
 |---|---|
@@ -1037,7 +1061,7 @@ Roster.
 Recorded from test "E12 GET /admin/courses/:id/students > [success] lists enrolled students with their enrollment date":
 
 ```http
-GET /api/v1/admin/courses/6b12f770839003beb4600c58/students
+GET /api/v1/admin/courses/6b12faf7545011981258bb81/students
 ```
 
 Response 200:
@@ -1046,10 +1070,10 @@ Response 200:
 {
   "data": [
     {
-      "studentId": "6b12f770839003beb4600c44",
+      "studentId": "6b12faf7545011981258bb6d",
       "name": "Roster Student",
-      "email": "student-mx997tnq1@api-test.example",
-      "enrolledAt": "2026-12-04T17:25:04.910Z"
+      "email": "student-mx99r6jm1@api-test.example",
+      "enrolledAt": "2026-12-04T17:40:07.945Z"
     }
   ],
   "meta": {
@@ -1091,7 +1115,9 @@ Errors returned during testing:
 
 ### E20 GET /api/v1/courses
 
-Catalogue. Enabled, non-deleted courses.
+Catalogue. **Access:** Bearer token with role `student`.
+
+Enabled, non-deleted courses, newest first, with `enrolled` for the caller.
 
 | | |
 |---|---|
@@ -1120,14 +1146,14 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12f772a27285feea0150f4",
+      "id": "6b12faf6061d36ca49e86dac",
       "title": "Joined course",
       "description": "A course created by the API tests.",
       "thumbnailUrl": null,
       "enrolled": true
     },
     {
-      "id": "6b12f772a27285feea0150f3",
+      "id": "6b12faf6061d36ca49e86dab",
       "title": "Open course",
       "description": "A course created by the API tests.",
       "thumbnailUrl": null,
@@ -1177,7 +1203,9 @@ Errors returned during testing:
 
 ### E21 GET /api/v1/courses/:id
 
-Details. A disabled course is visible only to enrolled students. Progress only when enrolled.
+Details. **Access:** Bearer token with role `student`.
+
+404 when unknown, deleted, or disabled and the caller is not enrolled. An enrolled student sees a disabled course with `available: false`. `progress` only when enrolled.
 
 | | |
 |---|---|
@@ -1197,7 +1225,7 @@ Details. A disabled course is visible only to enrolled students. Progress only w
 Recorded from test "E21 GET /courses/:id > [success] shows an enabled course; progress appears once enrolled":
 
 ```http
-GET /api/v1/courses/6b12f772a27285feea0150f7
+GET /api/v1/courses/6b12faf6061d36ca49e86daf
 ```
 
 Response 200:
@@ -1205,8 +1233,8 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f772a27285feea0150f7",
-    "title": "Course mx997v5z5",
+    "id": "6b12faf6061d36ca49e86daf",
+    "title": "Course mx99r5i55",
     "description": "A course created by the API tests.",
     "thumbnailUrl": null,
     "available": true,
@@ -1221,7 +1249,7 @@ Response 200:
 Recorded from test "E21 GET /courses/:id > [business] a disabled course is hidden from new students but stays visible to enrolled ones":
 
 ```http
-GET /api/v1/courses/6b12f772a27285feea015112
+GET /api/v1/courses/6b12faf6061d36ca49e86dca
 ```
 
 Response 404:
@@ -1249,7 +1277,9 @@ Errors returned during testing:
 
 ### E13 GET /api/v1/admin/tests
 
-List tests.
+List tests. **Access:** Bearer token with role `admin`.
+
+Non-deleted tests, newest first, optionally of one course. Questions are not included.
 
 | | |
 |---|---|
@@ -1269,7 +1299,7 @@ List tests.
 Recorded from test "E13 GET /admin/tests > [success] lists tests with course, counts and status, without the questions":
 
 ```http
-GET /api/v1/admin/tests?courseId=6b12f773899657fff61e3f94
+GET /api/v1/admin/tests?courseId=6b12faf2cf230176f659dacf
 ```
 
 Response 200:
@@ -1278,8 +1308,8 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12f774899657fff61e3f95",
-      "courseId": "6b12f773899657fff61e3f94",
+      "id": "6b12faf2cf230176f659dad0",
+      "courseId": "6b12faf2cf230176f659dacf",
       "courseTitle": "Authoring course",
       "courseStatus": "enabled",
       "courseDeleted": false,
@@ -1334,7 +1364,9 @@ Errors returned during testing:
 
 ### E14 POST /api/v1/admin/tests
 
-Create. Created inactive with no questions.
+Create. **Access:** Bearer token with role `admin`.
+
+Created `inactive` with no questions. 404 when the course is unknown or deleted.
 
 | | |
 |---|---|
@@ -1391,7 +1423,7 @@ Request body:
 
 ```json
 {
-  "courseId": "6b12f773899657fff61e3f94",
+  "courseId": "6b12faf2cf230176f659dacf",
   "title": "Closures",
   "durationMinutes": 20
 }
@@ -1402,8 +1434,8 @@ Response 201:
 ```json
 {
   "data": {
-    "id": "6b12f774899657fff61e3fc8",
-    "courseId": "6b12f773899657fff61e3f94",
+    "id": "6b12faf3cf230176f659db03",
+    "courseId": "6b12faf2cf230176f659dacf",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
@@ -1468,7 +1500,9 @@ Errors returned during testing:
 
 ### E15 GET /api/v1/admin/tests/:id
 
-View with answers.
+View with answers. **Access:** Bearer token with role `admin`.
+
+Includes the correct answers. 404 when unknown or deleted.
 
 | | |
 |---|---|
@@ -1488,7 +1522,7 @@ View with answers.
 Recorded from test "E15 GET /admin/tests/:id > [success] returns the test with questions and the correct answers":
 
 ```http
-GET /api/v1/admin/tests/6b12f774899657fff61e3fcc
+GET /api/v1/admin/tests/6b12faf3cf230176f659db07
 ```
 
 Response 200:
@@ -1496,12 +1530,12 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f774899657fff61e3fcc",
-    "courseId": "6b12f773899657fff61e3f94",
+    "id": "6b12faf3cf230176f659db07",
+    "courseId": "6b12faf2cf230176f659dacf",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
-    "title": "Test mx997wl86",
+    "title": "Test mx99r33y6",
     "durationMinutes": 10,
     "status": "active",
     "hasAttempts": false,
@@ -1509,63 +1543,63 @@ Response 200:
     "isComplete": true,
     "questions": [
       {
-        "id": "6b12f774899657fff61e3fcd",
+        "id": "6b12faf3cf230176f659db08",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12f774899657fff61e3fce",
+            "id": "6b12faf3cf230176f659db09",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12f774899657fff61e3fcf",
+            "id": "6b12faf3cf230176f659db0a",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e3fd0",
+            "id": "6b12faf3cf230176f659db0b",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f774899657fff61e3fd1",
+        "id": "6b12faf3cf230176f659db0c",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12f774899657fff61e3fd2",
+            "id": "6b12faf3cf230176f659db0d",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e3fd3",
+            "id": "6b12faf3cf230176f659db0e",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12f774899657fff61e3fd4",
+            "id": "6b12faf3cf230176f659db0f",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f774899657fff61e3fd5",
+        "id": "6b12faf3cf230176f659db10",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12f774899657fff61e3fd6",
+            "id": "6b12faf3cf230176f659db11",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e3fd7",
+            "id": "6b12faf3cf230176f659db12",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e3fd8",
+            "id": "6b12faf3cf230176f659db13",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -1607,7 +1641,9 @@ Errors returned during testing:
 
 ### E16 PATCH /api/v1/admin/tests/:id
 
-Edit, activate. `409 TEST_LOCKED` when changing the duration after attempts; `409 TEST_INCOMPLETE` when activating a test without questions.
+Edit, activate. **Access:** Bearer token with role `admin`.
+
+At least one field; `courseId` cannot change. All or nothing. `TEST_LOCKED` when the duration is sent after the first attempt started; `TEST_INCOMPLETE` when activating a test without questions. Deactivating does not stop running attempts.
 
 | | |
 |---|---|
@@ -1655,7 +1691,7 @@ Request body schema (`application/json`):
 Recorded from test "E16 PATCH /admin/tests/:id > [success] edits title and duration, activates and deactivates":
 
 ```http
-PATCH /api/v1/admin/tests/6b12f774899657fff61e3ffe
+PATCH /api/v1/admin/tests/6b12faf3cf230176f659db39
 ```
 
 Request body:
@@ -1672,8 +1708,8 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f774899657fff61e3ffe",
-    "courseId": "6b12f773899657fff61e3f94",
+    "id": "6b12faf3cf230176f659db39",
+    "courseId": "6b12faf2cf230176f659dacf",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
@@ -1685,63 +1721,63 @@ Response 200:
     "isComplete": true,
     "questions": [
       {
-        "id": "6b12f774899657fff61e3fff",
+        "id": "6b12faf3cf230176f659db3a",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12f774899657fff61e4000",
+            "id": "6b12faf3cf230176f659db3b",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12f774899657fff61e4001",
+            "id": "6b12faf3cf230176f659db3c",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e4002",
+            "id": "6b12faf3cf230176f659db3d",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f774899657fff61e4003",
+        "id": "6b12faf3cf230176f659db3e",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12f774899657fff61e4004",
+            "id": "6b12faf3cf230176f659db3f",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e4005",
+            "id": "6b12faf3cf230176f659db40",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12f774899657fff61e4006",
+            "id": "6b12faf3cf230176f659db41",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f774899657fff61e4007",
+        "id": "6b12faf3cf230176f659db42",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12f774899657fff61e4008",
+            "id": "6b12faf3cf230176f659db43",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e4009",
+            "id": "6b12faf3cf230176f659db44",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e400a",
+            "id": "6b12faf3cf230176f659db45",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -1757,7 +1793,7 @@ Response 200:
 Recorded from test "E16 PATCH /admin/tests/:id > [business] cannot activate a test without questions":
 
 ```http
-PATCH /api/v1/admin/tests/6b12f774899657fff61e4017
+PATCH /api/v1/admin/tests/6b12faf3cf230176f659db52
 ```
 
 Request body:
@@ -1793,7 +1829,9 @@ Errors returned during testing:
 
 ### E17 DELETE /api/v1/admin/tests/:id
 
-Soft delete.
+Soft delete. **Access:** Bearer token with role `admin`.
+
+Sets `deletedAt`. Results are kept; running attempts can still be submitted.
 
 | | |
 |---|---|
@@ -1813,7 +1851,7 @@ Soft delete.
 Recorded from test "E17 DELETE /admin/tests/:id > [success] soft deletes the test; a second delete answers 404":
 
 ```http
-DELETE /api/v1/admin/tests/6b12f774899657fff61e404e
+DELETE /api/v1/admin/tests/6b12faf3cf230176f659db89
 ```
 
 Response 204:
@@ -1827,7 +1865,7 @@ Response 204:
 Recorded from test "E17 DELETE /admin/tests/:id > [success] soft deletes the test; a second delete answers 404":
 
 ```http
-DELETE /api/v1/admin/tests/6b12f774899657fff61e404e
+DELETE /api/v1/admin/tests/6b12faf3cf230176f659db89
 ```
 
 Response 404:
@@ -1853,7 +1891,9 @@ Errors returned during testing:
 
 ### E18 PUT /api/v1/admin/tests/:id/questions
 
-Replace questions. Up to 100 questions, 2 to 6 options, exactly one correct. Body limit 1 MB. `409 TEST_LOCKED` after attempts; `409 TEST_INCOMPLETE` when emptying an active test.
+Replace questions. **Access:** Bearer token with role `admin`.
+
+The complete, ordered list replaces the stored one. Up to 100 questions, 2 to 6 options each, exactly one correct. Send an existing `id` to keep a question or option id; it must belong to this test and appear once. Body limit 1 MB. `TEST_LOCKED` once an attempt has started; `TEST_INCOMPLETE` when emptying an active test.
 
 | | |
 |---|---|
@@ -1937,7 +1977,7 @@ Request body schema (`application/json`):
 Recorded from test "E18 PUT /admin/tests/:id/questions > [success] replaces the questions, keeping ids that are sent back":
 
 ```http
-PUT /api/v1/admin/tests/6b12f774899657fff61e4067/questions
+PUT /api/v1/admin/tests/6b12faf3cf230176f659dba2/questions
 ```
 
 Request body:
@@ -2005,12 +2045,12 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f774899657fff61e4067",
-    "courseId": "6b12f773899657fff61e3f94",
+    "id": "6b12faf3cf230176f659dba2",
+    "courseId": "6b12faf2cf230176f659dacf",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
-    "title": "Test mx997wts14",
+    "title": "Test mx99r39o14",
     "durationMinutes": 10,
     "status": "inactive",
     "hasAttempts": false,
@@ -2018,63 +2058,63 @@ Response 200:
     "isComplete": true,
     "questions": [
       {
-        "id": "6b12f774899657fff61e4068",
+        "id": "6b12faf3cf230176f659dba3",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12f774899657fff61e4069",
+            "id": "6b12faf3cf230176f659dba4",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12f774899657fff61e406a",
+            "id": "6b12faf3cf230176f659dba5",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e406b",
+            "id": "6b12faf3cf230176f659dba6",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f774899657fff61e406c",
+        "id": "6b12faf3cf230176f659dba7",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12f774899657fff61e406d",
+            "id": "6b12faf3cf230176f659dba8",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e406e",
+            "id": "6b12faf3cf230176f659dba9",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12f774899657fff61e406f",
+            "id": "6b12faf3cf230176f659dbaa",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f774899657fff61e4070",
+        "id": "6b12faf3cf230176f659dbab",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12f774899657fff61e4071",
+            "id": "6b12faf3cf230176f659dbac",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e4072",
+            "id": "6b12faf3cf230176f659dbad",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f774899657fff61e4073",
+            "id": "6b12faf3cf230176f659dbae",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -2090,7 +2130,7 @@ Response 200:
 Recorded from test "E18 PUT /admin/tests/:id/questions > [validation] needs 2 to 6 options with exactly one correct, and text in each":
 
 ```http
-PUT /api/v1/admin/tests/6b12f774899657fff61e408a/questions
+PUT /api/v1/admin/tests/6b12faf3cf230176f659dbc5/questions
 ```
 
 Request body:
@@ -2152,7 +2192,9 @@ Errors returned during testing:
 
 ### E19 GET /api/v1/admin/stats
 
-Statistics. Expires overdue attempts first. Deleted courses and tests are not counted.
+Statistics. **Access:** Bearer token with role `admin`.
+
+Marks overdue attempts as expired first. Deleted courses and tests are not counted; every attempt is.
 
 | | |
 |---|---|
@@ -2205,7 +2247,9 @@ Errors returned during testing:
 
 ### E24 GET /api/v1/me/dashboard
 
-Student summary. At most 100 courses and the latest 5 results.
+Student summary. **Access:** Bearer token with role `student`.
+
+`enrolledCount` counts non-deleted courses; `completedTests` counts finished attempts; `courses` holds at most 100 and `latestResults` the latest 5.
 
 | | |
 |---|---|
@@ -2237,7 +2281,7 @@ Response 200:
     "completedTests": 1,
     "courses": [
       {
-        "id": "6b12f76efed6b0955f050cbc",
+        "id": "6b12faf151f16a2a714375be",
         "title": "Dashboard course",
         "available": true,
         "progress": {
@@ -2249,14 +2293,14 @@ Response 200:
     ],
     "latestResults": [
       {
-        "attemptId": "6b12f76efed6b0955f050cf0",
+        "attemptId": "6b12faf151f16a2a714375f2",
         "testTitle": "Dash one",
         "courseTitle": "Dashboard course",
         "status": "submitted",
         "score": 3,
         "totalQuestions": 3,
         "percent": 100,
-        "finishedAt": "2026-12-04T17:25:02.882Z"
+        "finishedAt": "2026-12-04T17:40:01.831Z"
       }
     ]
   }
@@ -2278,7 +2322,9 @@ Errors returned during testing:
 
 ### E22 POST /api/v1/courses/:id/enrollments
 
-Enroll. Empty body. `409 ALREADY_ENROLLED` on a second enrollment.
+Enroll. **Access:** Bearer token with role `student`.
+
+Body empty or `{}`. 404 when the course is unknown, deleted or disabled.
 
 | | |
 |---|---|
@@ -2299,7 +2345,8 @@ Request body schema (`application/json`):
 {
   "type": "object",
   "properties": {},
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Empty object, or no body"
 }
 ```
 
@@ -2308,7 +2355,7 @@ Request body schema (`application/json`):
 Recorded from test "E22 POST /courses/:id/enrollments > [success] enrolls the student":
 
 ```http
-POST /api/v1/courses/6b12f772a27285feea015117/enrollments
+POST /api/v1/courses/6b12faf6061d36ca49e86dcf/enrollments
 ```
 
 Request body:
@@ -2322,8 +2369,8 @@ Response 201:
 ```json
 {
   "data": {
-    "courseId": "6b12f772a27285feea015117",
-    "enrolledAt": "2026-12-04T17:25:06.526Z"
+    "courseId": "6b12faf6061d36ca49e86dcf",
+    "enrolledAt": "2026-12-04T17:40:06.320Z"
   }
 }
 ```
@@ -2333,7 +2380,7 @@ Response 201:
 Recorded from test "E22 POST /courses/:id/enrollments > [duplicate] a second enrollment answers 409 ALREADY_ENROLLED and creates nothing":
 
 ```http
-POST /api/v1/courses/6b12f772a27285feea015119/enrollments
+POST /api/v1/courses/6b12faf6061d36ca49e86dd1/enrollments
 ```
 
 Request body:
@@ -2366,7 +2413,9 @@ Errors returned during testing:
 
 ### E23 GET /api/v1/me/courses
 
-My courses.
+My courses. **Access:** Bearer token with role `student`.
+
+Enrolled, non-deleted courses, newest enrollment first. Disabled ones have `available: false`.
 
 | | |
 |---|---|
@@ -2395,11 +2444,11 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12f772a27285feea01512a",
+      "id": "6b12faf6061d36ca49e86de2",
       "title": "Mine B",
       "thumbnailUrl": null,
       "available": false,
-      "enrolledAt": "2026-12-04T17:25:06.748Z",
+      "enrolledAt": "2026-12-04T17:40:06.498Z",
       "progress": {
         "completed": 0,
         "total": 0,
@@ -2407,11 +2456,11 @@ Response 200:
       }
     },
     {
-      "id": "6b12f772a27285feea015129",
+      "id": "6b12faf6061d36ca49e86de1",
       "title": "Mine A",
       "thumbnailUrl": null,
       "available": true,
-      "enrolledAt": "2026-12-04T17:25:06.743Z",
+      "enrolledAt": "2026-12-04T17:40:06.495Z",
       "progress": {
         "completed": 0,
         "total": 0,
@@ -2442,7 +2491,9 @@ Errors returned during testing:
 
 ### E25 GET /api/v1/me/tests
 
-Available tests. Active tests of enrolled, enabled courses, plus every running attempt.
+Available tests. **Access:** Bearer token with role `student`.
+
+Active, non-deleted tests of enrolled, enabled, non-deleted courses, plus every test with a running attempt; newest test first.
 
 | | |
 |---|---|
@@ -2471,9 +2522,9 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12f76aaf5c16beef3e4b21",
+      "id": "6b12faef38f7f3ab1ca5ac36",
       "title": "Active one",
-      "courseId": "6b12f769af5c16beef3e4b15",
+      "courseId": "6b12faef38f7f3ab1ca5ac2a",
       "courseTitle": "Attempts course",
       "durationMinutes": 10,
       "questionCount": 3,
@@ -2503,7 +2554,9 @@ Errors returned during testing:
 
 ### E26 GET /api/v1/tests/:id
 
-One test summary.
+One test summary. **Access:** Bearer token with role `student`.
+
+404 when unknown, or unavailable and the caller has no attempt; `NOT_ENROLLED` when the caller is not enrolled in its course.
 
 | | |
 |---|---|
@@ -2523,7 +2576,7 @@ One test summary.
 Recorded from test "E26 GET /tests/:id > [success] returns the summary without questions or answers":
 
 ```http
-GET /api/v1/tests/6b12f76aaf5c16beef3e4b6d
+GET /api/v1/tests/6b12faef38f7f3ab1ca5ac82
 ```
 
 Response 200:
@@ -2531,9 +2584,9 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12f76aaf5c16beef3e4b6d",
-    "title": "Test mx997ow410",
-    "courseId": "6b12f769af5c16beef3e4b15",
+    "id": "6b12faef38f7f3ab1ca5ac82",
+    "title": "Test mx99r0kz10",
+    "courseId": "6b12faef38f7f3ab1ca5ac2a",
     "courseTitle": "Attempts course",
     "durationMinutes": 10,
     "questionCount": 3,
@@ -2549,7 +2602,7 @@ Response 200:
 Recorded from test "E26 GET /tests/:id > [not-found] hides inactive, deleted and unknown tests":
 
 ```http
-GET /api/v1/tests/6b12f76aaf5c16beef3e4b9f
+GET /api/v1/tests/6b12faef38f7f3ab1ca5acb4
 ```
 
 Response 404:
@@ -2576,7 +2629,9 @@ Errors returned during testing:
 
 ### E27 POST /api/v1/tests/:id/attempts
 
-Start or resume. 201 when started, 200 when resuming the running attempt. `409 ATTEMPT_ALREADY_COMPLETED` or `ATTEMPT_EXPIRED` when finished.
+Start or resume. **Access:** Bearer token with role `student`.
+
+Body empty or `{}`. Checks in order: the test exists (deleted included); the caller is enrolled; an existing attempt decides (running and in time: resumed with 200; finished or overdue: `ATTEMPT_ALREADY_COMPLETED`); the test is available (active, not deleted, course enabled and not deleted). A new attempt locks the test for edits. `deadlineAt` = start + duration.
 
 | | |
 |---|---|
@@ -2588,7 +2643,7 @@ Start or resume. 201 when started, 200 when resuming the running attempt. `409 A
 | Input (contract) | id, empty body |
 | Success (contract) | 201 or 200 ActiveAttempt |
 | Validation (contract) | id |
-| Documented responses | 201, 400, 401, 403, 404, 409, 413, 429, 500 |
+| Documented responses | 200, 201, 400, 401, 403, 404, 409, 413, 429, 500 |
 | Responses seen in tests | 200, 201, 400, 401, 403, 404, 409 |
 
 Request body schema (`application/json`):
@@ -2597,7 +2652,8 @@ Request body schema (`application/json`):
 {
   "type": "object",
   "properties": {},
-  "additionalProperties": false
+  "additionalProperties": false,
+  "description": "Empty object, or no body"
 }
 ```
 
@@ -2606,7 +2662,7 @@ Request body schema (`application/json`):
 Recorded from test "E27 POST /tests/:id/attempts > [success] starts the timer and sends questions without correct answers":
 
 ```http
-POST /api/v1/tests/6b12f76aaf5c16beef3e4bd1/attempts
+POST /api/v1/tests/6b12faef38f7f3ab1ca5ace6/attempts
 ```
 
 Request body:
@@ -2620,63 +2676,63 @@ Response 201:
 ```json
 {
   "data": {
-    "attemptId": "6b12f76aaf5c16beef3e4bea",
-    "testId": "6b12f76aaf5c16beef3e4bd1",
-    "title": "Test mx997ozy14",
-    "startedAt": "2026-12-04T17:24:58.339Z",
-    "deadlineAt": "2026-12-04T17:34:58.339Z",
-    "serverTime": "2026-12-04T17:24:58.339Z",
+    "attemptId": "6b12faef38f7f3ab1ca5acff",
+    "testId": "6b12faef38f7f3ab1ca5ace6",
+    "title": "Test mx99r0ne14",
+    "startedAt": "2026-12-04T17:39:59.895Z",
+    "deadlineAt": "2026-12-04T17:49:59.895Z",
+    "serverTime": "2026-12-04T17:39:59.895Z",
     "questions": [
       {
-        "id": "6b12f76aaf5c16beef3e4bd2",
+        "id": "6b12faef38f7f3ab1ca5ace7",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12f76aaf5c16beef3e4bd3",
+            "id": "6b12faef38f7f3ab1ca5ace8",
             "text": "Option 1.0"
           },
           {
-            "id": "6b12f76aaf5c16beef3e4bd4",
+            "id": "6b12faef38f7f3ab1ca5ace9",
             "text": "Option 1.1"
           },
           {
-            "id": "6b12f76aaf5c16beef3e4bd5",
+            "id": "6b12faef38f7f3ab1ca5acea",
             "text": "Option 1.2"
           }
         ]
       },
       {
-        "id": "6b12f76aaf5c16beef3e4bd6",
+        "id": "6b12faef38f7f3ab1ca5aceb",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12f76aaf5c16beef3e4bd7",
+            "id": "6b12faef38f7f3ab1ca5acec",
             "text": "Option 2.0"
           },
           {
-            "id": "6b12f76aaf5c16beef3e4bd8",
+            "id": "6b12faef38f7f3ab1ca5aced",
             "text": "Option 2.1"
           },
           {
-            "id": "6b12f76aaf5c16beef3e4bd9",
+            "id": "6b12faef38f7f3ab1ca5acee",
             "text": "Option 2.2"
           }
         ]
       },
       {
-        "id": "6b12f76aaf5c16beef3e4bda",
+        "id": "6b12faef38f7f3ab1ca5acef",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12f76aaf5c16beef3e4bdb",
+            "id": "6b12faef38f7f3ab1ca5acf0",
             "text": "Option 3.0"
           },
           {
-            "id": "6b12f76aaf5c16beef3e4bdc",
+            "id": "6b12faef38f7f3ab1ca5acf1",
             "text": "Option 3.1"
           },
           {
-            "id": "6b12f76aaf5c16beef3e4bdd",
+            "id": "6b12faef38f7f3ab1ca5acf2",
             "text": "Option 3.2"
           }
         ]
@@ -2691,7 +2747,7 @@ Response 201:
 Recorded from test "E27 POST /tests/:id/attempts > [duplicate] a finished test cannot be taken again":
 
 ```http
-POST /api/v1/tests/6b12f76aaf5c16beef3e4c22/attempts
+POST /api/v1/tests/6b12faef38f7f3ab1ca5ad37/attempts
 ```
 
 Request body:
@@ -2725,7 +2781,9 @@ Errors returned during testing:
 
 ### E28 POST /api/v1/attempts/:id/submit
 
-Submit and score. Scored on the server. Accepted until 30 s after the deadline. Unanswered questions score 0.
+Submit and score. **Access:** Bearer token with role `student`.
+
+Scored on the server; any other field, such as a score, is rejected. Each `questionId` at most once; unanswered questions score 0. An answer that does not belong to the test gives `VALIDATION_ERROR` and the attempt stays open. Accepted until 30 s after the deadline; later the attempt is marked expired with score 0 (`ATTEMPT_EXPIRED`). 404 for another student's attempt.
 
 | | |
 |---|---|
@@ -2781,7 +2839,7 @@ Request body schema (`application/json`):
 Recorded from test "E28 POST /attempts/:id/submit > [success] scores on the server and returns the review with correct answers":
 
 ```http
-POST /api/v1/attempts/6b12f76aaf5c16beef3e4cbb/submit
+POST /api/v1/attempts/6b12faf038f7f3ab1ca5add0/submit
 ```
 
 Request body:
@@ -2790,16 +2848,16 @@ Request body:
 {
   "answers": [
     {
-      "questionId": "6b12f76aaf5c16beef3e4ca3",
-      "optionId": "6b12f76aaf5c16beef3e4ca4"
+      "questionId": "6b12faf038f7f3ab1ca5adb8",
+      "optionId": "6b12faf038f7f3ab1ca5adb9"
     },
     {
-      "questionId": "6b12f76aaf5c16beef3e4ca7",
-      "optionId": "6b12f76aaf5c16beef3e4ca9"
+      "questionId": "6b12faf038f7f3ab1ca5adbc",
+      "optionId": "6b12faf038f7f3ab1ca5adbe"
     },
     {
-      "questionId": "6b12f76aaf5c16beef3e4cab",
-      "optionId": "6b12f76aaf5c16beef3e4cac"
+      "questionId": "6b12faf038f7f3ab1ca5adc0",
+      "optionId": "6b12faf038f7f3ab1ca5adc1"
     }
   ]
 }
@@ -2810,77 +2868,77 @@ Response 200:
 ```json
 {
   "data": {
-    "attemptId": "6b12f76aaf5c16beef3e4cbb",
-    "testId": "6b12f76aaf5c16beef3e4ca2",
-    "testTitle": "Test mx997p7j23",
+    "attemptId": "6b12faf038f7f3ab1ca5add0",
+    "testId": "6b12faf038f7f3ab1ca5adb7",
+    "testTitle": "Test mx99r0sk23",
     "courseTitle": "Attempts course",
     "status": "submitted",
     "score": 2,
     "totalQuestions": 3,
     "percent": 67,
-    "finishedAt": "2026-12-04T17:24:58.620Z",
+    "finishedAt": "2026-12-04T17:40:00.089Z",
     "questions": [
       {
-        "id": "6b12f76aaf5c16beef3e4ca3",
+        "id": "6b12faf038f7f3ab1ca5adb8",
         "text": "Question 1",
-        "selectedOptionId": "6b12f76aaf5c16beef3e4ca4",
+        "selectedOptionId": "6b12faf038f7f3ab1ca5adb9",
         "options": [
           {
-            "id": "6b12f76aaf5c16beef3e4ca4",
+            "id": "6b12faf038f7f3ab1ca5adb9",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12f76aaf5c16beef3e4ca5",
+            "id": "6b12faf038f7f3ab1ca5adba",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f76aaf5c16beef3e4ca6",
+            "id": "6b12faf038f7f3ab1ca5adbb",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f76aaf5c16beef3e4ca7",
+        "id": "6b12faf038f7f3ab1ca5adbc",
         "text": "Question 2",
-        "selectedOptionId": "6b12f76aaf5c16beef3e4ca9",
+        "selectedOptionId": "6b12faf038f7f3ab1ca5adbe",
         "options": [
           {
-            "id": "6b12f76aaf5c16beef3e4ca8",
+            "id": "6b12faf038f7f3ab1ca5adbd",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f76aaf5c16beef3e4ca9",
+            "id": "6b12faf038f7f3ab1ca5adbe",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12f76aaf5c16beef3e4caa",
+            "id": "6b12faf038f7f3ab1ca5adbf",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12f76aaf5c16beef3e4cab",
+        "id": "6b12faf038f7f3ab1ca5adc0",
         "text": "Question 3",
-        "selectedOptionId": "6b12f76aaf5c16beef3e4cac",
+        "selectedOptionId": "6b12faf038f7f3ab1ca5adc1",
         "options": [
           {
-            "id": "6b12f76aaf5c16beef3e4cac",
+            "id": "6b12faf038f7f3ab1ca5adc1",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12f76aaf5c16beef3e4cad",
+            "id": "6b12faf038f7f3ab1ca5adc2",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12f76aaf5c16beef3e4cae",
+            "id": "6b12faf038f7f3ab1ca5adc3",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -2896,7 +2954,7 @@ Response 200:
 Recorded from test "E28 POST /attempts/:id/submit > [security] a score sent by the client is rejected, not trusted":
 
 ```http
-POST /api/v1/attempts/6b12f76aaf5c16beef3e4cef/submit
+POST /api/v1/attempts/6b12faf038f7f3ab1ca5ae04/submit
 ```
 
 Request body:
@@ -2938,7 +2996,9 @@ Errors returned during testing:
 
 ### E29 GET /api/v1/me/attempts
 
-History. Finished attempts, newest first.
+History. **Access:** Bearer token with role `student`.
+
+Finished attempts (`submitted` or `expired`), newest start first, including those of deleted tests and courses.
 
 | | |
 |---|---|
@@ -2967,24 +3027,24 @@ Response 200:
 {
   "data": [
     {
-      "attemptId": "6b12f76aaf5c16beef3e4dbe",
+      "attemptId": "6b12faf038f7f3ab1ca5aed3",
       "testTitle": "History two",
       "courseTitle": "Attempts course",
       "status": "submitted",
       "score": 0,
       "totalQuestions": 3,
       "percent": 0,
-      "finishedAt": "2026-12-04T17:24:58.981Z"
+      "finishedAt": "2026-12-04T17:40:00.345Z"
     },
     {
-      "attemptId": "6b12f76aaf5c16beef3e4dbd",
+      "attemptId": "6b12faf038f7f3ab1ca5aed2",
       "testTitle": "History one",
       "courseTitle": "Attempts course",
       "status": "submitted",
       "score": 3,
       "totalQuestions": 3,
       "percent": 100,
-      "finishedAt": "2026-12-04T17:24:58.963Z"
+      "finishedAt": "2026-12-04T17:40:00.334Z"
     }
   ],
   "meta": {
@@ -3008,7 +3068,9 @@ Errors returned during testing:
 
 ### E30 GET /api/v1/me/attempts/:id
 
-One result.
+One result. **Access:** Bearer token with role `student`.
+
+The full review once finished. While the attempt runs, only `attemptId`, `testId`, `status` and `deadlineAt`. 404 for an unknown id or another student’s attempt.
 
 | | |
 |---|---|
@@ -3028,7 +3090,7 @@ One result.
 Recorded from test "E30 GET /me/attempts/:id > [security] an attempt in progress shows no questions or answers":
 
 ```http
-GET /api/v1/me/attempts/6b12f76baf5c16beef3e4df2
+GET /api/v1/me/attempts/6b12faf038f7f3ab1ca5af07
 ```
 
 Response 200:
@@ -3036,10 +3098,10 @@ Response 200:
 ```json
 {
   "data": {
-    "attemptId": "6b12f76baf5c16beef3e4df2",
-    "testId": "6b12f76baf5c16beef3e4dd9",
+    "attemptId": "6b12faf038f7f3ab1ca5af07",
+    "testId": "6b12faf038f7f3ab1ca5aeee",
     "status": "in_progress",
-    "deadlineAt": "2026-12-04T17:34:59.043Z"
+    "deadlineAt": "2026-12-04T17:50:00.392Z"
   }
 }
 ```
@@ -3049,7 +3111,7 @@ Response 200:
 Recorded from test "E30 GET /me/attempts/:id > [security] another student gets 404 for my result":
 
 ```http
-GET /api/v1/me/attempts/6b12f76baf5c16beef3e4e26
+GET /api/v1/me/attempts/6b12faf038f7f3ab1ca5af3b
 ```
 
 Response 404:
@@ -3076,7 +3138,7 @@ Errors returned during testing:
 
 ### E31 GET /api/health
 
-Liveness.
+Liveness. **Access:** Public. No version or configuration details are returned.
 
 | | |
 |---|---|
@@ -3088,7 +3150,7 @@ Liveness.
 | Input (contract) | none |
 | Success (contract) | 200 or 503 |
 | Validation (contract) | none |
-| Documented responses | 200, 503 |
+| Documented responses | 200, 429, 503 |
 | Responses seen in tests | 200, 429 |
 
 **Success example**
