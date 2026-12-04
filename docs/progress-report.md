@@ -116,3 +116,31 @@ Branch `feat/tests` (stacked on `feat/enrollment`).
 - Browser: test form refuses duration 0 with the shared message; create leads to the builder; saving a question with no correct option shows "Mark exactly one option as correct."; two questions saved; Activate turns the test active. No page errors.
 
 **Remaining issues**: none for this module.
+
+## Module 5: Test taking and results (T-067 to T-079)
+
+Branch `feat/attempts` (stacked on `feat/tests`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-067 | `attempts` model: unique `{studentId, testId}`, `{testId}`, `{submittedAt: -1}`, `{status, deadlineAt}`; immutable start and deadline |
+| T-068 | Pure `scoring.js` and `deadline.js` with injected time; unit tests cover all right, all wrong, partial, none, foreign options and the +29, +30, +31 s boundaries |
+| T-069 | E25 available tests (active tests of enrolled, enabled, non-deleted courses plus every running attempt) and E26 summary (never questions; 404 or 403 `NOT_ENROLLED`) |
+| T-070 | E27 start or resume in the documented order; transaction sets `hasAttempts` (`timestamps: false`) and inserts; a duplicate key returns the existing attempt; student reads exclude `isCorrect` in the query projection and the serializer |
+| T-071 | E28 submit: server scoring from the stored test, one conditional update on status and deadline plus 30 s, 400 for foreign ids with the attempt left open, 409 `ATTEMPT_ALREADY_COMPLETED` or `ATTEMPT_EXPIRED` |
+| T-072 | `expireOverdue()` (score 0, no answers) runs before student reads |
+| T-073 | E29 history and E30 result, filtered by the token's student id; review only once finished |
+| T-074 to T-077 | Existing screens verified against the real API |
+| T-078 | `apps/api/test/attempts.test.js`: TC-ATT-01 to 12, 15, 16, TC-TST-08, 15 students starting one test at once, and parallel starts by one student |
+| T-079 (P1) | Not automated; TC-ATT-13 and 14 checked in a browser (below) |
+
+**Files changed**: `apps/api/src/modules/attempts/`, `apps/api/src/routes/student.router.js`, `apps/api/src/db/models.js`, `apps/api/test/attempts.test.js`.
+
+**Tests performed**
+
+- `npm test`: API 67 passed (9 files), web 8 passed. Lint and format check pass. The attempt suite was run three more times: 16 of 16 each time.
+- Browser: opening an attempt URL directly shows the summary with a Start control; the start dialog leads to the attempt; the page source contains no `isCorrect`; changing a selection keeps the latest; Back shows "Leave the test?"; submitting shows 2 / 2, 100 % and the review; History and the tests list show the result. A 1-minute test submitted itself at zero with exactly one submit request.
+
+**Remaining issues**: none for this module.

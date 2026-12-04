@@ -13,7 +13,7 @@ Updated as each module is finished. "Done" means implemented, tested and verifie
 | Course management | B06 | T-040 to T-048 | Done (T-048 P1 not added) | `feat/courses` |
 | Enrollment and roster | B07 | T-049 to T-057 | Done (progress values arrive in module 6) | `feat/enrollment` |
 | Test authoring | B08 | T-058 to T-066 | Done | `feat/tests` |
-| Test taking and results | B09, B10 | T-067 to T-079 | Not started | |
+| Test taking and results | B09, B10 | T-067 to T-079 | Done (T-079 P1 checked in a browser, not automated) | `feat/attempts` |
 | Progress and dashboards | B11 | T-080 to T-086 | Not started | |
 | Integration and QA | B12 | T-087 to T-095 | Not started | |
 | Documentation and delivery | B13, B14 | T-096 to T-109 | Not started | |
@@ -790,10 +790,10 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 | [x] S02 `/student/courses` | `CourseCard` grid | E20 | Query, page | Open, paginate | Skeleton; "No courses available"; retry; grid | S | 1, 2, 3 columns | T-053 |
 | [x] S03 `/student/courses/:courseId` | Detail, `EnrollButton`, `ProgressBar` | E21, E22 | Query, mutation | Enroll, view tests | Skeleton; none; 404, 409; enrolled toast | S | Image above text | T-053, T-081 |
 | [x] S04 `/student/my-courses` | Cards with progress | E23 | Query, page | Open | Skeleton; "Not enrolled yet"; retry; list | S | 1, 2, 3 columns | T-054, T-081 |
-| [ ] S05 `/student/tests` | Table, start dialog | E25 | Query, page | Start, resume, view result | Skeleton; "No tests available"; 403, 404, 409; table | S | Rows as cards | T-074 |
-| [ ] S06 `/student/tests/:testId/attempt` | `QuestionCard`, `CountdownTimer` | E26, E27, E28 | Local selections, countdown | Start or resume, answer, submit, leave warning | Loader; none; "Not submitted" retry; result | S | One column, sticky header | T-075 |
-| [ ] S07 `/student/results/:attemptId` | Score card, review | E30 | Query | Back, history | Skeleton; none; 404; review | S, own | Stacked | T-076 |
-| [ ] S08 `/student/history` | Table | E29 | Query, page | Open result | Skeleton; "No results yet"; retry; table | S | Rows as cards | T-077 |
+| [x] S05 `/student/tests` | Table, start dialog | E25 | Query, page | Start, resume, view result | Skeleton; "No tests available"; 403, 404, 409; table | S | Rows as cards | T-074 |
+| [x] S06 `/student/tests/:testId/attempt` | `QuestionCard`, `CountdownTimer` | E26, E27, E28 | Local selections, countdown | Start or resume, answer, submit, leave warning | Loader; none; "Not submitted" retry; result | S | One column, sticky header | T-075 |
+| [x] S07 `/student/results/:attemptId` | Score card, review | E30 | Query | Back, history | Skeleton; none; 404; review | S, own | Stacked | T-076 |
+| [x] S08 `/student/history` | Table | E29 | Query, page | Open result | Skeleton; "No results yet"; retry; table | S | Rows as cards | T-077 |
 
 ---
 
@@ -814,8 +814,8 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 - [x] File upload (T-043, T-044)
 - [x] Enrollment APIs (T-049 to T-052)
 - [x] Test management APIs (T-058 to T-062)
-- [ ] Test attempt APIs (T-067 to T-072)
-- [ ] Result APIs (T-073)
+- [x] Test attempt APIs (T-067 to T-072)
+- [x] Result APIs (T-073)
 - [ ] Dashboard APIs (T-080 to T-082, T-084)
 - [ ] Testing (T-019, T-038, T-047, T-057, T-066, T-078, T-086)
 
@@ -849,12 +849,12 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 | [x] E22 | `POST /courses/:id/enrollments` | Enrollments | Bearer; Student | id, empty body | 201 Enrollment | Once per course | 404, 409 | insert enrollment | T-049, T-051 | TC-STU-03 to 05 |
 | [x] E23 | `GET /me/courses` | Enrollments | Bearer; Student | page | 200 MyCourse[] | Own only, with progress | none | batched reads | T-052, T-081 | TC-STU-06 to 08 |
 | [ ] E24 | `GET /me/dashboard` | Dashboard | Bearer; Student | none | 200 StudentDashboard | Own only | none | batched reads | T-082 | TC-STU-09 |
-| [ ] E25 | `GET /me/tests` | Attempts | Bearer; Student | page | 200 TestSummary[] | Available plus running attempts | none | expire; tests; attempts | T-069 | TC-ATT-01, 15 |
-| [ ] E26 | `GET /tests/:id` | Attempts | Bearer; Student | id | 200 TestSummary | Never questions | 403, 404 | test, enrollment, attempt | T-069 | TC-ATT-16 |
-| [ ] E27 | `POST /tests/:id/attempts` | Attempts | Bearer; Student | id, empty body | 201 or 200 ActiveAttempt | Resume before availability; no answers | 403, 404, 409 | transaction: test, attempt | T-070 | TC-ATT-02 to 04, 06, 15 |
-| [ ] E28 | `POST /attempts/:id/submit` | Attempts | Bearer; Student | answers[] | 200 Result | Server scores; once; 30 s grace | 400, 404, 409 | conditional update | T-071 | TC-ATT-05 to 09, 12 |
-| [ ] E29 | `GET /me/attempts` | Attempts | Bearer; Student | page | 200 AttemptRow[] | Own finished attempts | none | expire; attempts | T-073 | TC-ATT-11 |
-| [ ] E30 | `GET /me/attempts/:id` | Attempts | Bearer; Student | id | 200 Result | No review while running | 404 | find by id and student | T-073 | TC-ATT-09 to 11 |
+| [x] E25 | `GET /me/tests` | Attempts | Bearer; Student | page | 200 TestSummary[] | Available plus running attempts | none | expire; tests; attempts | T-069 | TC-ATT-01, 15 |
+| [x] E26 | `GET /tests/:id` | Attempts | Bearer; Student | id | 200 TestSummary | Never questions | 403, 404 | test, enrollment, attempt | T-069 | TC-ATT-16 |
+| [x] E27 | `POST /tests/:id/attempts` | Attempts | Bearer; Student | id, empty body | 201 or 200 ActiveAttempt | Resume before availability; no answers | 403, 404, 409 | transaction: test, attempt | T-070 | TC-ATT-02 to 04, 06, 15 |
+| [x] E28 | `POST /attempts/:id/submit` | Attempts | Bearer; Student | answers[] | 200 Result | Server scores; once; 30 s grace | 400, 404, 409 | conditional update | T-071 | TC-ATT-05 to 09, 12 |
+| [x] E29 | `GET /me/attempts` | Attempts | Bearer; Student | page | 200 AttemptRow[] | Own finished attempts | none | expire; attempts | T-073 | TC-ATT-11 |
+| [x] E30 | `GET /me/attempts/:id` | Attempts | Bearer; Student | id | 200 Result | No review while running | 404 | find by id and student | T-073 | TC-ATT-09 to 11 |
 | [ ] E31 | `GET /api/health` | System | none; Public | none | 200 or 503 | 503 if database down | 503 | connection state | T-018 | Smoke check |
 
 ---
@@ -871,13 +871,13 @@ Field rules are in ARCH 6.4. Do not copy them into code from memory: read that s
 | [x] | `courses` | T-040 | T-023 | lengths, status enum, default disabled | `{status, deletedAt}` | Bad status rejected |
 | [x] | `enrollments` | T-049 | T-040 | refs required | **unique `{studentId, courseId}`**; `{courseId}`; `{enrolledAt:-1}` | Duplicate rejected |
 | [x] | `tests` with embedded questions and options | T-058 | T-040 | 0 to 100 questions, 2 to 6 options, one correct, duration 1 to 300 | `{courseId, status}` | Two correct options rejected |
-| [ ] | `attempts` with embedded answers | T-067 | T-058 | status enum | **unique `{studentId, testId}`**; `{testId}`; `{submittedAt:-1}`; `{status, deadlineAt}` | Duplicate rejected |
-| [ ] | Relationships and references | In each service | models | Existence and not-deleted checks | none | Deleted course refused for new test and enrollment |
-| [ ] | Index script | T-034 | models | `autoIndex` off in production | creates, never drops | `npm run db:indexes` is repeatable |
+| [x] | `attempts` with embedded answers | T-067 | T-058 | status enum | **unique `{studentId, testId}`**; `{testId}`; `{submittedAt:-1}`; `{status, deadlineAt}` | Duplicate rejected |
+| [x] | Relationships and references | In each service | models | Existence and not-deleted checks | none | Deleted course refused for new test and enrollment |
+| [x] | Index script | T-034 | models | `autoIndex` off in production | creates, never drops | `npm run db:indexes` is repeatable |
 | [x] | Admin initialisation | T-034 | T-023, T-026 | from environment | upsert | Second run changes nothing |
 | [ ] | Demo data (P1) | T-108 | T-034, T-058 | development only; refuses production | none | Repeatable |
 | [x] | Transaction: refresh rotation | T-030 | T-024 | family revocation outside the transaction | none | TC-AUTH-07 |
-| [ ] | Transaction: attempt start | T-070 | T-067 | set `hasAttempts` and insert | none | TC-ATT-02, TC-TST-08 |
+| [x] | Transaction: attempt start | T-070 | T-067 | set `hasAttempts` and insert | none | TC-ATT-02, TC-TST-08 |
 | [ ] | Database tests | T-019, T-047, T-057, T-066, T-078 | replica set | `_test` database only | indexes created before tests | Duplicate and concurrency tests pass |
 
 Add one test not in the earlier plan, inside T-078: **many students start the same test at once and all succeed** (ARCH note 14).
@@ -1044,7 +1044,7 @@ list them under Known limitations.
 - [x] B04, B05: TC-AUTH-01 to 12 automated; 13 checked in a browser; 14, 15 in Integration and QA
 - [x] B06, B07: TC-CRS-01 to 10, TC-STU-01 to 06
 - [x] B08: TC-TST-01 to 07
-- [ ] B09, B10: TC-ATT-01 to 16, TC-TST-08, concurrent-start test
+- [x] B09, B10: TC-ATT-01 to 12, 15, 16, TC-TST-08, concurrent-start test automated; TC-ATT-13, 14 checked in a browser
 - [ ] B11: TC-STU-07 to 09, TC-DASH-01 to 05
 - [ ] B12: TC-INT-01 to 03, TC-PLT-01, 02, role matrix, full re-run (TC-PLT-06 only if T-094 is done)
 
@@ -1279,18 +1279,18 @@ M = mandatory per the project brief.
 | FR-D2 | Add multiple-choice questions | TST | T-059, T-061, T-064 | E15, E18 | A09 | TC-TST-03, 08 | Done |
 | FR-D3 | Add multiple answer options per question | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-04 | Done |
 | FR-D4 | Define the correct answer | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-05 | Done |
-| FR-D5 | Set the test duration | TST, ATT | T-063, T-068, T-072, T-075 | E14, E16, E27, E28 | A07, A08, S06 | TC-TST-06, TC-ATT-12, 14 | Not started |
+| FR-D5 | Set the test duration | TST, ATT | T-063, T-068, T-072, T-075 | E14, E16, E27, E28 | A07, A08, S06 | TC-TST-06, TC-ATT-12, 14 | Done |
 | FR-D6 | Activate or deactivate tests | TST | T-062, T-065 | E16 | A06, A08, A09 | TC-TST-07 | Done |
-| FR-D7 | Student: view available tests | ATT | T-069, T-074 | E25, E26 | S05 | TC-ATT-01, 16 | Not started |
-| FR-D8 | Attend an online test | ATT | T-070, T-075 | E27 | S06 | TC-ATT-02, 03, 15 | Not started |
-| FR-D9 | Select answers for each question | ATT | T-075, T-079 | E28 | S06 | TC-ATT-13 | Not started |
-| FR-D10 | Submit test answers | ATT | T-071, T-075 | E27, E28 | S06 | TC-ATT-05 to 08 | Not started |
-| FR-D11 | View automatically calculated scores | ATT | T-068, T-071, T-076 | E28, E30 | S07 | TC-ATT-09, 10 | Not started |
-| FR-D12 | View test history and previous results | ATT | T-073, T-077 | E29, E30 | S08, S07 | TC-ATT-10, 11 | Not started |
-| BR-1 | No multiple submissions of the same test | ATT | T-067, T-071, T-078 | E27, E28 | S05, S06 | TC-ATT-06 | Not started |
-| BR-2 | No access to correct answers before submission | ATT | T-070, T-078 | E25 to E27, E30 | S06 | TC-ATT-04 | Not started |
-| BR-3 | Scores calculated securely on the backend | ATT | T-068, T-071 | E28, E30 | S07 | TC-ATT-09 | Not started |
-| BR-4 | Only enrolled students attend a course's tests | ATT | T-069, T-070, T-078 | E25 to E27 | S05 | TC-ATT-01, 03 | Not started |
+| FR-D7 | Student: view available tests | ATT | T-069, T-074 | E25, E26 | S05 | TC-ATT-01, 16 | Done |
+| FR-D8 | Attend an online test | ATT | T-070, T-075 | E27 | S06 | TC-ATT-02, 03, 15 | Done |
+| FR-D9 | Select answers for each question | ATT | T-075, T-079 | E28 | S06 | TC-ATT-13 | Done |
+| FR-D10 | Submit test answers | ATT | T-071, T-075 | E27, E28 | S06 | TC-ATT-05 to 08 | Done |
+| FR-D11 | View automatically calculated scores | ATT | T-068, T-071, T-076 | E28, E30 | S07 | TC-ATT-09, 10 | Done |
+| FR-D12 | View test history and previous results | ATT | T-073, T-077 | E29, E30 | S08, S07 | TC-ATT-10, 11 | Done |
+| BR-1 | No multiple submissions of the same test | ATT | T-067, T-071, T-078 | E27, E28 | S05, S06 | TC-ATT-06 | Done |
+| BR-2 | No access to correct answers before submission | ATT | T-070, T-078 | E25 to E27, E30 | S06 | TC-ATT-04 | Done |
+| BR-3 | Scores calculated securely on the backend | ATT | T-068, T-071 | E28, E30 | S07 | TC-ATT-09 | Done |
+| BR-4 | Only enrolled students attend a course's tests | ATT | T-069, T-070, T-078 | E25 to E27 | S05 | TC-ATT-01, 03 | Done |
 | FR-E1 | Total number of students | DASH | T-084, T-085 | E19 | A01 | TC-DASH-01, 04 | Not started |
 | FR-E2 | Total number of courses | DASH | T-084, T-085 | E19 | A01 | TC-DASH-01, 04 | Not started |
 | FR-E3 | Total number of tests | DASH | T-084, T-085 | E19 | A01 | TC-DASH-02 | Not started |
@@ -1320,8 +1320,8 @@ M = mandatory per the project brief.
 | SR-3 | Protect APIs with authentication middleware | AUTH | T-031, T-087 | E05 to E30 | none | TC-AUTH-11 | Done |
 | SR-4 | Role-based access control | AUTH | T-031, T-037 | E06 to E30 | none | TC-AUTH-12, 13 | Done |
 | SR-5 | Students cannot access admin APIs | AUTH | T-087 | E06 to E30 | none | TC-AUTH-12, TC-DASH-04 | Done |
-| SR-6 | No correct answers in API responses before submission | ATT | T-070, T-078 | E25 to E27, E30 | none | TC-ATT-04 | Not started |
-| SR-7 | Protect against unauthorized data access | STU, ATT | T-052, T-073, T-078, T-100 | E23, E24, E29, E30 | none | TC-ATT-08, 10, TC-STU-06 | Not started |
+| SR-6 | No correct answers in API responses before submission | ATT | T-070, T-078 | E25 to E27, E30 | none | TC-ATT-04 | Done |
+| SR-7 | Protect against unauthorized data access | STU, ATT | T-052, T-073, T-078, T-100 | E23, E24, E29, E30 | none | TC-ATT-08, 10, TC-STU-06 | Done |
 | SR-8 | Credentials in environment variables | PLT | T-001, T-008, T-016, T-101 | none | none | TC-PLT-05 | Not started |
 | SR-9 | Handle authentication tokens securely | AUTH | T-028, T-030, T-035 | E02, E03, E04 | none | TC-AUTH-07, 08 | Done |
 | NF-1 | AI-first development: AI tools for planning, code, debugging, tests | PLT | T-010, T-104 | none | none | Review of `docs/ai-usage.md` | Not started |
