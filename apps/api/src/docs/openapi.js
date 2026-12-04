@@ -227,9 +227,11 @@ const ERRORS = {
 // One operation. `errors` lists the status codes the endpoint can answer besides 429 and 500.
 function op({ tag, summary, description, auth = 'bearer', params, query, body, ok, errors = [] }) {
   const [status, text, schema] = ok;
+  // The JSON parser rejects bodies over its limit on every route that takes one.
+  const codes = body && !body.multipart && !errors.includes(413) ? [...errors, 413] : errors;
   const responses = {
     [status]: schema ? json(text, schema) : { description: text },
-    ...Object.fromEntries(errors.map((code) => [code, json(ERRORS[code], error)])),
+    ...Object.fromEntries(codes.map((code) => [code, json(ERRORS[code], error)])),
     429: json('Rate limited (`RATE_LIMITED`, with `Retry-After`)', error),
     500: json('Unexpected error (`INTERNAL_ERROR`); no internal detail', error),
   };
