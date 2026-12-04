@@ -62,3 +62,30 @@ The `enrollments` model (T-049) was added here because E06 and E08 return `enrol
 **Remaining issues**
 
 - The course detail page shows "We could not find that page." in the roster section until E12 exists (module 3).
+
+## Module 3: Enrollment and roster (T-049 to T-057)
+
+Branch `feat/enrollment` (stacked on `feat/courses`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-049 | Model added in module 2: unique `{studentId, courseId}`, `{courseId}`, `{enrolledAt: -1}` |
+| T-050 | E20 catalogue (enabled, non-deleted, `enrolled` flag from one query), E21 detail (disabled course visible only to enrolled students, with `available: false`) |
+| T-051 | E22 enroll: course must be enabled and not deleted (404); the unique index decides duplicates (409 `ALREADY_ENROLLED`) |
+| T-052 | E23 my courses: one aggregation joins non-deleted courses, newest enrollment first, paged |
+| T-053, T-054, T-056 | Existing screens verified against the real API |
+| T-055 | E12 roster: name, email and date only, newest first, 404 for unknown or deleted course |
+| T-057 | `apps/api/test/enrollments.test.js`: TC-STU-01 to 06, TC-CRS-07, TC-CRS-10 |
+
+Progress (T-080, T-081) is module 6. Until then E21 and E23 return `{ completed: 0, total: 0, percent: null }` for enrolled courses, which is correct while no tests exist.
+
+**Files changed**: `apps/api/src/modules/enrollments/enrollments.service.js`, `apps/api/src/modules/courses/{course.serializer,courses.admin.routes,courses.student.service,courses.student.routes}.js`, `apps/api/src/routes/student.router.js`, `apps/api/test/enrollments.test.js`.
+
+**Tests performed**
+
+- `npm test`: API 36 passed (6 files), web 8 passed. Lint and format check pass.
+- Browser: admin creates an enabled course with an image, roster shows "No students enrolled"; a new student registers, opens the catalogue, enrolls (toast), sees the "Enrolled" badge and the course under My courses; the admin roster then lists the student. No page errors.
+
+**Remaining issues**: none for this module.

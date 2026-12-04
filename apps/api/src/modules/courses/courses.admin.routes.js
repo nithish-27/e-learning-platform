@@ -5,6 +5,7 @@ import { listBody } from '../../lib/pagination.js';
 import { thumbnailUpload } from '../../middleware/upload.js';
 import { validate } from '../../middleware/validate.js';
 import * as courses from './courses.service.js';
+import { listRoster } from '../enrollments/enrollments.service.js';
 
 export function createAdminCoursesRouter({ env }) {
   const router = express.Router();
@@ -43,6 +44,16 @@ export function createAdminCoursesRouter({ env }) {
     });
     res.json({ data });
   });
+
+  router.get(
+    '/:id/students',
+    validate({ params: idParamsSchema, query: paginationSchema }),
+    async (req, res) => {
+      const course = await courses.findLiveCourse(req.valid.params.id);
+      const { items, total } = await listRoster(course._id, req.valid.query);
+      res.json(listBody(items, req.valid.query, total));
+    },
+  );
 
   return router;
 }

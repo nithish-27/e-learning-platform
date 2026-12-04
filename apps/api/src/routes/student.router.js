@@ -3,11 +3,13 @@
 import express from 'express';
 import { ROLES } from '@elearn/shared';
 import { requireAuth, requireRole } from '../middleware/auth.js';
+import { createStudentCoursesRouter } from '../modules/courses/courses.student.routes.js';
 
 export const STUDENT_PREFIXES = ['/courses', '/me', '/tests', '/attempts'];
 
 export function createStudentRouter({ env }) {
   const router = express.Router();
   router.use(STUDENT_PREFIXES, requireAuth(env), requireRole(ROLES.STUDENT));
+  router.use(createStudentCoursesRouter());
   return router;
 }

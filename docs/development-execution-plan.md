@@ -11,7 +11,7 @@ Updated as each module is finished. "Done" means implemented, tested and verifie
 | Project initialization and platform foundation | B01 to B03 | T-001 to T-022 | Done before this phase (scaffold commit) | `main` |
 | Authentication and roles | B04, B05 | T-023 to T-039 | Done | `feat/auth` |
 | Course management | B06 | T-040 to T-048 | Done (T-048 P1 not added) | `feat/courses` |
-| Enrollment and roster | B07 | T-049 to T-057 | Not started | |
+| Enrollment and roster | B07 | T-049 to T-057 | Done (progress values arrive in module 6) | `feat/enrollment` |
 | Test authoring | B08 | T-058 to T-066 | Not started | |
 | Test taking and results | B09, B10 | T-067 to T-079 | Not started | |
 | Progress and dashboards | B11 | T-080 to T-086 | Not started | |
@@ -775,7 +775,7 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 | [x] A02 `/admin/courses` | `DataTable`, `StatusSwitch`, dialog | E06, E09, E10 | Query, page in URL | New, view, edit, toggle, delete | Skeleton; "No courses yet"; retry; toast | A | Table scrolls | T-045 |
 | [x] A03 `/admin/courses/new` | `CourseForm`, `ImageUpload` | E07, E11 | Form | Save, cancel | Loader; none; field and file errors; toast or upload warning | A | One column | T-046 |
 | [x] A04 `/admin/courses/:courseId/edit` | `CourseForm` | E08, E09, E11 | Query, form | Save, replace image | Skeleton; none; errors, 404; toast | A | One column | T-046 |
-| [ ] A05 `/admin/courses/:courseId` | Summary, `EnrolledStudentsTable` | E08, E09, E10, E12 | Query, page | Edit, toggle, delete | Skeleton; "No students enrolled"; retry; toast | A | Stacked | T-056 |
+| [x] A05 `/admin/courses/:courseId` | Summary, `EnrolledStudentsTable` | E08, E09, E10, E12 | Query, page | Edit, toggle, delete | Skeleton; "No students enrolled"; retry; toast | A | Stacked | T-056 |
 | [ ] A06 `/admin/tests` | `DataTable`, course filter | E13, E16, E17, E06 | Query, filter and page in URL | New, edit, questions, toggle, delete | Skeleton; "No tests yet"; retry; toast, incomplete reason | A | Table scrolls | T-063, T-065 |
 | [ ] A07 `/admin/tests/new` | `TestForm` | E06, E14 | Form | Create | Loader; "Create a course first"; errors; to builder | A | One column | T-063 |
 | [ ] A08 `/admin/tests/:testId/edit` | `TestForm` | E15, E16, E17 | Query, form | Save, toggle, delete | Skeleton; none; errors, locked; toast | A | One column | T-063, T-065 |
@@ -787,9 +787,9 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 |---|---|---|---|---|---|---|---|---|
 | [x] Student layout | `AppLayout` | E04 | Auth | Navigate, logout | none | S | Drawer | T-021, T-037 |
 | [ ] S01 `/student` | Stat cards, progress list, results table | E24 | Query | Open course or result | Skeleton; "Start by browsing courses"; retry; content | S | Cards stack | T-083 |
-| [ ] S02 `/student/courses` | `CourseCard` grid | E20 | Query, page | Open, paginate | Skeleton; "No courses available"; retry; grid | S | 1, 2, 3 columns | T-053 |
-| [ ] S03 `/student/courses/:courseId` | Detail, `EnrollButton`, `ProgressBar` | E21, E22 | Query, mutation | Enroll, view tests | Skeleton; none; 404, 409; enrolled toast | S | Image above text | T-053, T-081 |
-| [ ] S04 `/student/my-courses` | Cards with progress | E23 | Query, page | Open | Skeleton; "Not enrolled yet"; retry; list | S | 1, 2, 3 columns | T-054, T-081 |
+| [x] S02 `/student/courses` | `CourseCard` grid | E20 | Query, page | Open, paginate | Skeleton; "No courses available"; retry; grid | S | 1, 2, 3 columns | T-053 |
+| [x] S03 `/student/courses/:courseId` | Detail, `EnrollButton`, `ProgressBar` | E21, E22 | Query, mutation | Enroll, view tests | Skeleton; none; 404, 409; enrolled toast | S | Image above text | T-053, T-081 |
+| [x] S04 `/student/my-courses` | Cards with progress | E23 | Query, page | Open | Skeleton; "Not enrolled yet"; retry; list | S | 1, 2, 3 columns | T-054, T-081 |
 | [ ] S05 `/student/tests` | Table, start dialog | E25 | Query, page | Start, resume, view result | Skeleton; "No tests available"; 403, 404, 409; table | S | Rows as cards | T-074 |
 | [ ] S06 `/student/tests/:testId/attempt` | `QuestionCard`, `CountdownTimer` | E26, E27, E28 | Local selections, countdown | Start or resume, answer, submit, leave warning | Loader; none; "Not submitted" retry; result | S | One column, sticky header | T-075 |
 | [ ] S07 `/student/results/:attemptId` | Score card, review | E30 | Query | Back, history | Skeleton; none; 404; review | S, own | Stacked | T-076 |
@@ -812,7 +812,7 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 - [x] Authorization (T-031, T-033)
 - [x] Course APIs (T-040 to T-042, T-055)
 - [x] File upload (T-043, T-044)
-- [ ] Enrollment APIs (T-049 to T-052)
+- [x] Enrollment APIs (T-049 to T-052)
 - [ ] Test management APIs (T-058 to T-062)
 - [ ] Test attempt APIs (T-067 to T-072)
 - [ ] Result APIs (T-073)
@@ -836,7 +836,7 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 | [x] E09 | `PATCH /admin/courses/:id` | Courses | Bearer; Admin | partial fields | 200 AdminCourse | Disable blocks new activity | 404 | conditional update | T-041 | TC-CRS-06, 07, 09 |
 | [x] E10 | `DELETE /admin/courses/:id` | Courses | Bearer; Admin | id | 204 | Soft delete | 404 | set deletedAt | T-042 | TC-CRS-08, 09 |
 | [x] E11 | `PUT /admin/courses/:id/thumbnail` | Courses | Bearer; Admin | multipart `thumbnail` | 200 AdminCourse | Re-encode to WebP | 400, 404, 413 | update path; files | T-043, T-044 | TC-CRS-03, 04 |
-| [ ] E12 | `GET /admin/courses/:id/students` | Courses | Bearer; Admin | id, page | 200 Student[] | Name, email, date only | 404 | find enrollments, populate | T-055 | TC-CRS-10 |
+| [x] E12 | `GET /admin/courses/:id/students` | Courses | Bearer; Admin | id, page | 200 Student[] | Name, email, date only | 404 | find enrollments, populate | T-055 | TC-CRS-10 |
 | [ ] E13 | `GET /admin/tests` | Tests | Bearer; Admin | courseId, page | 200 TestRow[] | No question text in list | 400 | aggregate tests | T-060 | TC-TST-02 |
 | [ ] E14 | `POST /admin/tests` | Tests | Bearer; Admin | courseId, title, durationMinutes | 201 AdminTest | Created inactive | 404 | insert tests | T-059, T-060 | TC-TST-01, 06 |
 | [ ] E15 | `GET /admin/tests/:id` | Tests | Bearer; Admin | id | 200 AdminTest | Includes correct answers | 404 | find test | T-060 | TC-TST-02 |
@@ -844,10 +844,10 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 | [ ] E17 | `DELETE /admin/tests/:id` | Tests | Bearer; Admin | id | 204 | Soft delete | 404 | set deletedAt | T-060 | TC-TST-02 |
 | [ ] E18 | `PUT /admin/tests/:id/questions` | Tests | Bearer; Admin | questions[] | 200 AdminTest | Locked after first attempt; one correct | 400, 404, 409, 413 | conditional update | T-061 | TC-TST-03 to 05, 08 |
 | [ ] E19 | `GET /admin/stats` | Dashboard | Bearer; Admin | none | 200 Stats | Expire first; names only | none | counts and two queries | T-084 | TC-DASH-01 to 04 |
-| [ ] E20 | `GET /courses` | Courses | Bearer; Student | page | 200 CourseCard[] | Enabled, non-deleted | none | find courses and own enrollments | T-050 | TC-STU-01 |
-| [ ] E21 | `GET /courses/:id` | Courses | Bearer; Student | id | 200 CourseDetail | Disabled visible only if enrolled | 404 | find course, enrollment, progress | T-050, T-081 | TC-STU-02 |
-| [ ] E22 | `POST /courses/:id/enrollments` | Enrollments | Bearer; Student | id, empty body | 201 Enrollment | Once per course | 404, 409 | insert enrollment | T-049, T-051 | TC-STU-03 to 05 |
-| [ ] E23 | `GET /me/courses` | Enrollments | Bearer; Student | page | 200 MyCourse[] | Own only, with progress | none | batched reads | T-052, T-081 | TC-STU-06 to 08 |
+| [x] E20 | `GET /courses` | Courses | Bearer; Student | page | 200 CourseCard[] | Enabled, non-deleted | none | find courses and own enrollments | T-050 | TC-STU-01 |
+| [x] E21 | `GET /courses/:id` | Courses | Bearer; Student | id | 200 CourseDetail | Disabled visible only if enrolled | 404 | find course, enrollment, progress | T-050, T-081 | TC-STU-02 |
+| [x] E22 | `POST /courses/:id/enrollments` | Enrollments | Bearer; Student | id, empty body | 201 Enrollment | Once per course | 404, 409 | insert enrollment | T-049, T-051 | TC-STU-03 to 05 |
+| [x] E23 | `GET /me/courses` | Enrollments | Bearer; Student | page | 200 MyCourse[] | Own only, with progress | none | batched reads | T-052, T-081 | TC-STU-06 to 08 |
 | [ ] E24 | `GET /me/dashboard` | Dashboard | Bearer; Student | none | 200 StudentDashboard | Own only | none | batched reads | T-082 | TC-STU-09 |
 | [ ] E25 | `GET /me/tests` | Attempts | Bearer; Student | page | 200 TestSummary[] | Available plus running attempts | none | expire; tests; attempts | T-069 | TC-ATT-01, 15 |
 | [ ] E26 | `GET /tests/:id` | Attempts | Bearer; Student | id | 200 TestSummary | Never questions | 403, 404 | test, enrollment, attempt | T-069 | TC-ATT-16 |
@@ -869,7 +869,7 @@ Field rules are in ARCH 6.4. Do not copy them into code from memory: read that s
 | [x] | `users` | T-023 | T-011 | name, lowercase email, role enum | unique email; `{role}` | Duplicate email rejected |
 | [x] | `refreshTokens` | T-024 | T-011 | hash only | unique `tokenHash`; `familyId`; TTL `expiresAt` | Indexes exist |
 | [x] | `courses` | T-040 | T-023 | lengths, status enum, default disabled | `{status, deletedAt}` | Bad status rejected |
-| [ ] | `enrollments` | T-049 | T-040 | refs required | **unique `{studentId, courseId}`**; `{courseId}`; `{enrolledAt:-1}` | Duplicate rejected |
+| [x] | `enrollments` | T-049 | T-040 | refs required | **unique `{studentId, courseId}`**; `{courseId}`; `{enrolledAt:-1}` | Duplicate rejected |
 | [ ] | `tests` with embedded questions and options | T-058 | T-040 | 0 to 100 questions, 2 to 6 options, one correct, duration 1 to 300 | `{courseId, status}` | Two correct options rejected |
 | [ ] | `attempts` with embedded answers | T-067 | T-058 | status enum | **unique `{studentId, testId}`**; `{testId}`; `{submittedAt:-1}`; `{status, deadlineAt}` | Duplicate rejected |
 | [ ] | Relationships and references | In each service | models | Existence and not-deleted checks | none | Deleted course refused for new test and enrollment |
@@ -1042,7 +1042,7 @@ list them under Known limitations.
 
 - [x] B03: TC-PLT-03 to 05, 07
 - [x] B04, B05: TC-AUTH-01 to 12 automated; 13 checked in a browser; 14, 15 in Integration and QA
-- [ ] B06, B07: TC-CRS-01 to 10, TC-STU-01 to 06
+- [x] B06, B07: TC-CRS-01 to 10, TC-STU-01 to 06
 - [ ] B08: TC-TST-01 to 07
 - [ ] B09, B10: TC-ATT-01 to 16, TC-TST-08, concurrent-start test
 - [ ] B11: TC-STU-07 to 09, TC-DASH-01 to 05
@@ -1268,11 +1268,11 @@ M = mandatory per the project brief.
 | FR-B4 | Course title, description, thumbnail and status | CRS | T-040, T-043, T-044, T-046, T-048 | E07, E09, E11 | A03, A04 | TC-CRS-02 to 04 | Done |
 | FR-B5 | View all available courses (admin) | CRS | T-041, T-045, T-047 | E06 | A02 | TC-CRS-05 | Done |
 | FR-B6 | Enable or disable courses | CRS | T-041, T-045, T-057, T-088 | E09 | A02, A05 | TC-CRS-07, TC-INT-02 | Done |
-| FR-B7 | View enrolled students for each course | CRS | T-055, T-056, T-057 | E12 | A05 | TC-CRS-10 | Not started |
-| FR-C1 | View available courses | STU | T-050, T-053 | E20 | S02 | TC-STU-01 | Not started |
-| FR-C2 | View course details | STU | T-050, T-053 | E21 | S03 | TC-STU-02 | Not started |
-| FR-C3 | Enroll in available courses | STU | T-049, T-051, T-053, T-057 | E22 | S03 | TC-STU-03 to 05 | Not started |
-| FR-C4 | View enrolled courses | STU | T-052, T-054 | E23 | S04 | TC-STU-06 | Not started |
+| FR-B7 | View enrolled students for each course | CRS | T-055, T-056, T-057 | E12 | A05 | TC-CRS-10 | Done |
+| FR-C1 | View available courses | STU | T-050, T-053 | E20 | S02 | TC-STU-01 | Done |
+| FR-C2 | View course details | STU | T-050, T-053 | E21 | S03 | TC-STU-02 | Done |
+| FR-C3 | Enroll in available courses | STU | T-049, T-051, T-053, T-057 | E22 | S03 | TC-STU-03 to 05 | Done |
+| FR-C4 | View enrolled courses | STU | T-052, T-054 | E23 | S04 | TC-STU-06 | Done |
 | FR-C5 | View basic learning progress | STU | T-080, T-081, T-086 | E21, E23, E24 | S01, S03, S04 | TC-STU-07, 08 | Not started |
 | FR-C6 | Access personal dashboard | STU | T-082, T-083 | E24 | S01 | TC-STU-09 | Not started |
 | FR-D1 | Create and manage online tests | TST | T-058, T-060, T-063, T-065, T-066 | E13 to E17 | A06, A07, A08 | TC-TST-01, 02 | Not started |
