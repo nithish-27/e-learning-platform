@@ -1,0 +1,117 @@
+{
+  "id": "s4-results-and-history",
+  "title": "Results and history",
+  "duration": 83.59599995613098,
+  "frames": 418,
+  "timeline": [
+    {
+      "index": 0,
+      "section": "Introduction",
+      "start": 0.3039999008178711,
+      "end": 5.5980000495910645,
+      "card": true,
+      "say": "This video shows how a student reviews her results and follows her progress over time.",
+      "shows": null
+    },
+    {
+      "index": 1,
+      "section": "Purpose",
+      "start": 5.599999904632568,
+      "end": 14.58899998664856,
+      "card": true,
+      "say": "A score alone does not help much. Students need to see which answers were wrong, keep a record of their tests, and follow their progress in each course.",
+      "shows": null
+    },
+    {
+      "index": 2,
+      "section": "Functionality",
+      "start": 14.591000080108643,
+      "end": 23.23900008201599,
+      "card": true,
+      "say": "The student sees a summary on the dashboard, the full history of her tests, a detailed review of each result, and her progress in each course.",
+      "shows": null
+    },
+    {
+      "index": 3,
+      "section": "Live demonstration",
+      "start": 23.740999937057495,
+      "end": 29.891000032424927,
+      "card": false,
+      "say": "Her dashboard now shows one completed test, her progress in the course, and her latest result.",
+      "shows": "Dashboard: one completed test, course progress, latest results"
+    },
+    {
+      "index": 4,
+      "section": "Live demonstration",
+      "start": 29.891000032424927,
+      "end": 34.75999999046326,
+      "card": false,
+      "say": "History lists every test she has submitted, with the date, the score and the status.",
+      "shows": "History: the attempt with date, score 2 / 3 and status Submitted"
+    },
+    {
+      "index": 5,
+      "section": "Live demonstration",
+      "start": 34.75999999046326,
+      "end": 40.3510000705719,
+      "card": false,
+      "say": "View opens the full result: the score, the percentage, the course and the time she finished.",
+      "shows": "View: result page with the score and the percentage"
+    },
+    {
+      "index": 6,
+      "section": "Live demonstration",
+      "start": 40.3510000705719,
+      "end": 48.48699998855591,
+      "card": false,
+      "say": "Below, every question shows the answer she chose and the correct answer. Here she sees that the loop keyword is for, not repeat.",
+      "shows": "Question review: her answer and the correct answer for each question"
+    },
+    {
+      "index": 7,
+      "section": "Live demonstration",
+      "start": 48.48699998855591,
+      "end": 53.61199998855591,
+      "card": false,
+      "say": "My courses shows the progress: one of the one active test in the course is done.",
+      "shows": "My courses: progress 1 of 1 tests"
+    },
+    {
+      "index": 8,
+      "section": "Technical explanation",
+      "start": 53.61500000953674,
+      "end": 62.06699991226196,
+      "card": true,
+      "say": "The review with the correct answers is only returned once the attempt is finished. Before that, the correct answers never leave the server.",
+      "shows": null
+    },
+    {
+      "index": 9,
+      "section": "Technical explanation",
+      "start": 62.0699999332428,
+      "end": 73.33599996566772,
+      "card": true,
+      "say": "Each result belongs to its student, and other accounts cannot open it. Results stay in the history even if a course or test is deleted later, because deletion is soft.",
+      "shows": null
+    },
+    {
+      "index": 10,
+      "section": "Conclusion",
+      "start": 73.33800005912781,
+      "end": 81.01999998092651,
+      "card": true,
+      "say": "That completes the student journey. The next video runs the whole workflow end to end, from a new course to a student result.",
+      "shows": null
+    },
+    {
+      "index": 11,
+      "section": "Conclusion",
+      "start": 81.02300000190735,
+      "end": 82.79500007629395,
+      "card": true,
+      "say": "Thank you for watching.",
+      "shows": null
+    }
+  ],
+  "recordedOn": "2026-12-04"
+}

@@ -1,0 +1,153 @@
+{
+  "id": "a1-admin-authentication",
+  "title": "Administrator authentication",
+  "duration": 122.13199996948242,
+  "frames": 450,
+  "timeline": [
+    {
+      "index": 0,
+      "section": "Introduction",
+      "start": 0.30700016021728516,
+      "end": 8.588000059127808,
+      "card": true,
+      "say": "This video shows how the administrator signs in and out of the E-Learning Platform, and how the application protects the admin pages.",
+      "shows": null
+    },
+    {
+      "index": 1,
+      "section": "Purpose",
+      "start": 8.591000080108643,
+      "end": 12.58400011062622,
+      "card": true,
+      "say": "Course and test management must be limited to administrators.",
+      "shows": null
+    },
+    {
+      "index": 2,
+      "section": "Purpose",
+      "start": 12.587000131607056,
+      "end": 19.91100001335144,
+      "card": true,
+      "say": "Authentication proves who the user is, keeps them signed in while they work, and ends the session safely when they leave.",
+      "shows": null
+    },
+    {
+      "index": 3,
+      "section": "Functionality",
+      "start": 19.913000106811523,
+      "end": 31.820000171661377,
+      "card": true,
+      "say": "The module covers login with validation, a general error for wrong credentials, a redirect back to the requested page, a session that is restored after a reload, and logout.",
+      "shows": null
+    },
+    {
+      "index": 4,
+      "section": "Live demonstration",
+      "start": 32.32200002670288,
+      "end": 40.944000005722046,
+      "card": false,
+      "say": "First, a visitor opens the admin dashboard address directly. Without a session, the application sends them to the login page.",
+      "shows": "Visitor opens /admin directly and is sent to the login page"
+    },
+    {
+      "index": 5,
+      "section": "Live demonstration",
+      "start": 40.944000005722046,
+      "end": 45.4300000667572,
+      "card": false,
+      "say": "The administrator enters the demo email, but mistypes the password.",
+      "shows": "Demo email typed; a wrong password typed; Log in"
+    },
+    {
+      "index": 6,
+      "section": "Live demonstration",
+      "start": 45.4300000667572,
+      "end": 54.20799994468689,
+      "card": false,
+      "say": "The API answers with one general message, Email or password is incorrect, so it never reveals which accounts exist.",
+      "shows": "Error banner: \"Email or password is incorrect.\""
+    },
+    {
+      "index": 7,
+      "section": "Live demonstration",
+      "start": 54.20799994468689,
+      "end": 58.5,
+      "card": false,
+      "say": "Now with the correct password. The password field shows dots only.",
+      "shows": "Correct password typed (dots only); Log in; the dashboard opens"
+    },
+    {
+      "index": 8,
+      "section": "Live demonstration",
+      "start": 58.5,
+      "end": 64.43400001525879,
+      "card": false,
+      "say": "After login, the application returns to the page that was requested: the admin dashboard.",
+      "shows": "Admin dashboard, the page that was requested"
+    },
+    {
+      "index": 9,
+      "section": "Live demonstration",
+      "start": 64.43400001525879,
+      "end": 72.33000016212463,
+      "card": false,
+      "say": "Reloading the page does not log the administrator out. The application restores the session from a secure refresh cookie.",
+      "shows": "Browser reload; the dashboard comes back without a new login"
+    },
+    {
+      "index": 10,
+      "section": "Live demonstration",
+      "start": 72.33000016212463,
+      "end": 80.80299997329712,
+      "card": false,
+      "say": "Finally, Logout ends the session. The refresh token is revoked on the server, and the admin pages can no longer be opened.",
+      "shows": "Logout; opening /admin/courses afterwards lands on the login page"
+    },
+    {
+      "index": 11,
+      "section": "Technical explanation",
+      "start": 80.80700016021729,
+      "end": 94.12899994850159,
+      "card": true,
+      "say": "The login endpoint verifies the password hash with argon2 and returns a JWT access token that lasts fifteen minutes. The web app keeps it in memory only, never in local storage.",
+      "shows": null
+    },
+    {
+      "index": 12,
+      "section": "Technical explanation",
+      "start": 94.13100004196167,
+      "end": 106.12400007247925,
+      "card": true,
+      "say": "The refresh token travels in an HttpOnly, Secure, SameSite Strict cookie. Every refresh replaces it, and reusing an old token revokes the whole session.",
+      "shows": null
+    },
+    {
+      "index": 13,
+      "section": "Technical explanation",
+      "start": 106.12600016593933,
+      "end": 113.42700004577637,
+      "card": true,
+      "say": "Refresh and logout also check the request origin, and login attempts are limited to ten per fifteen minutes.",
+      "shows": null
+    },
+    {
+      "index": 14,
+      "section": "Conclusion",
+      "start": 113.42900013923645,
+      "end": 119.55599999427795,
+      "card": true,
+      "say": "The administrator can now sign in safely, and only administrators can reach the admin pages.",
+      "shows": null
+    },
+    {
+      "index": 15,
+      "section": "Conclusion",
+      "start": 119.55800008773804,
+      "end": 121.33100008964539,
+      "card": true,
+      "say": "Thank you for watching.",
+      "shows": null
+    }
+  ],
+  "recordedOn": "2026-12-04"
+}

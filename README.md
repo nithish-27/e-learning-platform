@@ -14,6 +14,7 @@ A web application where an administrator publishes courses and timed multiple-ch
 - [Environment variables](#environment-variables)
 - [Development commands](#development-commands)
 - [Testing](#testing)
+- [Demo videos](#demo-videos)
 - [API documentation and Swagger](#api-documentation-and-swagger)
 - [Production](#production)
 - [Documentation index](#documentation-index)
@@ -98,6 +99,7 @@ e2e/                   Playwright browser journeys
 docs/                  Architecture, API and database documentation, plans, screenshots
 docs/api/              OpenAPI file
 postman/               Postman collection, environment and upload fixture
+demo/                  Narrated demo videos, scripts and storyboards, and the recording tools
 reports/               Generated test, coverage and API testing reports
 scripts/               Report generators
 docker-compose.yml     Local MongoDB
@@ -241,6 +243,10 @@ Test reports:
 
 [docs/testing.md](docs/testing.md) explains every suite, command, report and coverage figure.
 
+## Demo videos
+
+[demo/README.md](demo/README.md) lists 11 narrated demo videos (1920 x 1080, about 20 minutes in total), recorded from the running application: an overview, four administrator videos, four student videos, an end-to-end workflow and a technical demonstration. Each video folder also has its explanation, narration script, storyboard, recording checklist and subtitles. The tools that recorded them are in [demo/tools/](demo/tools/README.md).
+
 ## API documentation and Swagger
 
 | Resource                                                            | Location                                                                                                                                                                                                                                                                                 |
@@ -290,3 +296,4 @@ In production the API serves the built frontend from the same origin, needs `UPL
 | [docs/progress-report.md](docs/progress-report.md)                       | What each module delivered and how it was checked                           |
 | [docs/ai-usage.md](docs/ai-usage.md)                                     | How AI tools were used                                                      |
 | [docs/screenshots/](docs/screenshots/)                                   | Admin and student screens at desktop and phone widths                       |
+| [demo/README.md](demo/README.md)                                         | Narrated demo videos with scripts, storyboards and subtitles                |

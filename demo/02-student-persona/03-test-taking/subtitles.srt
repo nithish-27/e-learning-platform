@@ -1,0 +1,115 @@
+1
+00:00:00,305 --> 00:00:03,919
+This video follows a student through a timed test: starting it,
+
+2
+00:00:03,919 --> 00:00:06,214
+answering the questions, and submitting.
+
+3
+00:00:06,668 --> 00:00:09,267
+Tests let students check what they learned.
+
+4
+00:00:09,267 --> 00:00:11,564
+Each test is timed, can be taken once,
+
+5
+00:00:11,564 --> 00:00:14,284
+and gives a score as soon as it is submitted.
+
+6
+00:00:14,737 --> 00:00:17,259
+The student sees the tests of her courses,
+
+7
+00:00:17,259 --> 00:00:21,102
+starts one after reading the rules, answers against a countdown,
+
+8
+00:00:21,102 --> 00:00:23,804
+confirms the submission, and gets the result.
+
+9
+00:00:24,757 --> 00:00:28,383
+Tests lists every active test in the courses Priya joined.
+
+10
+00:00:28,383 --> 00:00:30,133
+Each test can be taken once.
+
+11
+00:00:30,583 --> 00:00:34,442
+Start opens a summary: the number of questions, the time limit,
+
+12
+00:00:34,442 --> 00:00:37,260
+and a reminder that there is only one attempt.
+
+13
+00:00:37,715 --> 00:00:39,517
+Start test begins the attempt.
+
+14
+00:00:39,517 --> 00:00:43,603
+The timer counts down from the ten minutes set by the administrator.
+
+15
+00:00:44,054 --> 00:00:46,364
+She chooses one answer for each question,
+
+16
+00:00:46,364 --> 00:00:49,067
+and the counter shows how many she has answered.
+
+17
+00:00:49,518 --> 00:00:52,633
+For the last question she is not sure, and picks repeat.
+
+18
+00:00:53,083 --> 00:00:57,096
+Submit asks for confirmation, because the answers cannot be changed
+
+19
+00:00:57,096 --> 00:00:57,755
+afterwards.
+
+20
+00:00:58,206 --> 00:01:01,683
+She confirms, and the result appears at once: two out of three.
+
+21
+00:01:02,139 --> 00:01:06,088
+Starting a test creates an attempt with a deadline on the server.
+
+22
+00:01:06,088 --> 00:01:09,186
+The questions are sent without the correct answers,
+
+23
+00:01:09,186 --> 00:01:12,102
+and reopening the page resumes the same attempt.
+
+24
+00:01:12,558 --> 00:01:15,713
+On submit, the server scores the answers itself.
+
+25
+00:01:15,713 --> 00:01:18,276
+A score sent by the client is rejected,
+
+26
+00:01:18,276 --> 00:01:20,707
+and a test cannot be submitted twice.
+
+27
+00:01:21,163 --> 00:01:23,140
+Priya has finished her first test.
+
+28
+00:01:23,140 --> 00:01:26,454
+The next video looks at her result and history in detail.
+
+29
+00:01:26,907 --> 00:01:28,230
+Thank you for watching.

@@ -1,0 +1,126 @@
+{
+  "id": "s2-course-browsing-and-enrollment",
+  "title": "Course browsing and enrollment",
+  "duration": 87.59599995613098,
+  "frames": 355,
+  "timeline": [
+    {
+      "index": 0,
+      "section": "Introduction",
+      "start": 0.3040001392364502,
+      "end": 5.064000129699707,
+      "card": true,
+      "say": "This video shows how a student finds a course in the catalogue and enrolls in it.",
+      "shows": null
+    },
+    {
+      "index": 1,
+      "section": "Purpose",
+      "start": 5.065999984741211,
+      "end": 13.222000122070312,
+      "card": true,
+      "say": "Students decide which courses to take. Enrolling in a course unlocks its tests, and the platform tracks progress in each course.",
+      "shows": null
+    },
+    {
+      "index": 2,
+      "section": "Functionality",
+      "start": 13.223999977111816,
+      "end": 22.25600004196167,
+      "card": true,
+      "say": "The student browses the catalogue, opens a course to read about it, enrolls with one click, and follows the course in My courses and on the dashboard.",
+      "shows": null
+    },
+    {
+      "index": 3,
+      "section": "Live demonstration",
+      "start": 22.759000062942505,
+      "end": 29.080000162124634,
+      "card": false,
+      "say": "Priya is signed in. Her dashboard is still empty, and invites her to start by browsing courses.",
+      "shows": "Student dashboard, empty: \"Start by browsing courses.\""
+    },
+    {
+      "index": 4,
+      "section": "Live demonstration",
+      "start": 29.080000162124634,
+      "end": 35.42200016975403,
+      "card": false,
+      "say": "She opens Courses, the catalogue of every enabled course, including the new Python for Beginners.",
+      "shows": "Courses: the catalogue with the four enabled courses"
+    },
+    {
+      "index": 5,
+      "section": "Live demonstration",
+      "start": 35.42200016975403,
+      "end": 41.33400011062622,
+      "card": false,
+      "say": "Each course opens a detail page with its image, the full description, and an Enroll button.",
+      "shows": "Course detail of \"Python for Beginners\": image, description, Enroll button"
+    },
+    {
+      "index": 6,
+      "section": "Live demonstration",
+      "start": 41.33400011062622,
+      "end": 44.15499997138977,
+      "card": false,
+      "say": "Enroll adds the course to her list straight away.",
+      "shows": "Enroll; confirmation \"Enrolled.\""
+    },
+    {
+      "index": 7,
+      "section": "Live demonstration",
+      "start": 44.15499997138977,
+      "end": 49.21399998664856,
+      "card": false,
+      "say": "My courses shows her courses with their progress. She has not completed a test yet.",
+      "shows": "My courses: the course with its progress, no tests completed yet"
+    },
+    {
+      "index": 8,
+      "section": "Live demonstration",
+      "start": 49.21399998664856,
+      "end": 53.763999938964844,
+      "card": false,
+      "say": "Her dashboard now counts one enrolled course, with a progress bar for it.",
+      "shows": "Dashboard: one enrolled course and its progress bar"
+    },
+    {
+      "index": 9,
+      "section": "Technical explanation",
+      "start": 53.76699995994568,
+      "end": 67.74600005149841,
+      "card": true,
+      "say": "The catalogue endpoint returns enabled courses only, page by page. Enrolling twice is refused with a conflict, and a unique index in MongoDB guarantees one enrollment per student and course.",
+      "shows": null
+    },
+    {
+      "index": 10,
+      "section": "Technical explanation",
+      "start": 67.7480001449585,
+      "end": 79.21099996566772,
+      "card": true,
+      "say": "Progress is computed from her submitted attempts: completed tests out of the active tests in each course. After she enrolls, the app refreshes every page that shows her courses.",
+      "shows": null
+    },
+    {
+      "index": 11,
+      "section": "Conclusion",
+      "start": 79.21399998664856,
+      "end": 85.01900005340576,
+      "card": true,
+      "say": "Priya is enrolled and the course test is now open to her. In the next video she takes it.",
+      "shows": null
+    },
+    {
+      "index": 12,
+      "section": "Conclusion",
+      "start": 85.0220000743866,
+      "end": 86.7960000038147,
+      "card": true,
+      "say": "Thank you for watching.",
+      "shows": null
+    }
+  ],
+  "recordedOn": "2026-12-04"
+}

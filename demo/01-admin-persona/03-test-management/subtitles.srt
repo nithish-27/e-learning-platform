@@ -1,0 +1,155 @@
+1
+00:00:00,305 --> 00:00:04,164
+This video shows how the administrator writes a timed multiple choice
+
+2
+00:00:04,164 --> 00:00:06,961
+test and publishes it to the students of a course.
+
+3
+00:00:07,417 --> 00:00:10,016
+Tests let students check what they learned.
+
+4
+00:00:10,016 --> 00:00:13,038
+Each test belongs to one course, has a time limit,
+
+5
+00:00:13,038 --> 00:00:17,149
+and becomes visible to enrolled students only when the administrator
+
+6
+00:00:17,149 --> 00:00:17,934
+activates it.
+
+7
+00:00:18,392 --> 00:00:20,452
+The administrator creates a test,
+
+8
+00:00:20,452 --> 00:00:24,011
+writes its questions in the question builder, saves them,
+
+9
+00:00:24,011 --> 00:00:26,383
+and activates or deactivates the test.
+
+10
+00:00:26,383 --> 00:00:28,568
+The list can be filtered by course.
+
+11
+00:00:29,522 --> 00:00:32,391
+The Tests page shows every test with its course,
+
+12
+00:00:32,391 --> 00:00:35,559
+the number of questions, the duration and the status.
+
+13
+00:00:36,016 --> 00:00:39,199
+New test starts with the basics: the course, a title,
+
+14
+00:00:39,199 --> 00:00:40,880
+and the duration in minutes.
+
+15
+00:00:41,330 --> 00:00:45,443
+Create and add questions saves the test as a draft and opens the
+
+16
+00:00:45,443 --> 00:00:46,535
+question builder.
+
+17
+00:00:46,986 --> 00:00:49,905
+Each question has a text, two or more options,
+
+18
+00:00:49,905 --> 00:00:51,871
+and exactly one correct answer.
+
+19
+00:00:55,346 --> 00:00:57,906
+The second question checks Boolean values.
+
+20
+00:01:03,137 --> 00:01:04,950
+And a third question about loops.
+
+21
+00:01:11,724 --> 00:01:14,131
+Save stores all the questions at once.
+
+22
+00:01:14,131 --> 00:01:17,804
+The test is still inactive, so students cannot see it yet.
+
+23
+00:01:18,255 --> 00:01:21,767
+Activate publishes the test to the students of the course.
+
+24
+00:01:21,767 --> 00:01:24,250
+The button now offers Deactivate instead.
+
+25
+00:01:24,700 --> 00:01:27,914
+Back in the list, filtering by course shows the new test:
+
+26
+00:01:27,914 --> 00:01:30,225
+three questions, ten minutes, and active.
+
+27
+00:01:30,677 --> 00:01:33,814
+The draft test Error handling has no questions yet,
+
+28
+00:01:33,814 --> 00:01:36,458
+so its switch is disabled and explains why.
+
+29
+00:01:36,916 --> 00:01:39,631
+Questions are saved together in one request,
+
+30
+00:01:39,631 --> 00:01:42,840
+and the server checks that each question has a text,
+
+31
+00:01:42,840 --> 00:01:46,111
+at least two options, and exactly one correct option.
+
+32
+00:01:46,567 --> 00:01:49,187
+A test cannot be activated without questions,
+
+33
+00:01:49,187 --> 00:01:52,796
+and students only see active tests of the courses they joined.
+
+34
+00:01:53,252 --> 00:01:57,165
+Correct answers never leave the server while a student is taking a
+
+35
+00:01:57,165 --> 00:01:59,240
+test, and once someone has started,
+
+36
+00:01:59,240 --> 00:02:02,916
+the duration is locked so every attempt is timed the same way.
+
+37
+00:02:03,372 --> 00:02:06,924
+The test is live for the students of Python for Beginners.
+
+38
+00:02:06,924 --> 00:02:09,985
+The last administrator video covers the dashboard.
+
+39
+00:02:10,438 --> 00:02:11,761
+Thank you for watching.

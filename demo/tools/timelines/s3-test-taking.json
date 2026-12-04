@@ -1,0 +1,135 @@
+{
+  "id": "s3-test-taking",
+  "title": "Test taking",
+  "duration": 89.48099994659424,
+  "frames": 603,
+  "timeline": [
+    {
+      "index": 0,
+      "section": "Introduction",
+      "start": 0.30500006675720215,
+      "end": 6.664999961853027,
+      "card": true,
+      "say": "This video follows a student through a timed test: starting it, answering the questions, and submitting.",
+      "shows": null
+    },
+    {
+      "index": 1,
+      "section": "Purpose",
+      "start": 6.667999982833862,
+      "end": 14.733999967575073,
+      "card": true,
+      "say": "Tests let students check what they learned. Each test is timed, can be taken once, and gives a score as soon as it is submitted.",
+      "shows": null
+    },
+    {
+      "index": 2,
+      "section": "Functionality",
+      "start": 14.736999988555908,
+      "end": 24.255000114440918,
+      "card": true,
+      "say": "The student sees the tests of her courses, starts one after reading the rules, answers against a countdown, confirms the submission, and gets the result.",
+      "shows": null
+    },
+    {
+      "index": 3,
+      "section": "Live demonstration",
+      "start": 24.756999969482422,
+      "end": 30.58299994468689,
+      "card": false,
+      "say": "Tests lists every active test in the courses Priya joined. Each test can be taken once.",
+      "shows": "Tests page: \"Python basics\", not started"
+    },
+    {
+      "index": 4,
+      "section": "Live demonstration",
+      "start": 30.58299994468689,
+      "end": 37.71499991416931,
+      "card": false,
+      "say": "Start opens a summary: the number of questions, the time limit, and a reminder that there is only one attempt.",
+      "shows": "Start opens the dialog: questions, time limit, one attempt"
+    },
+    {
+      "index": 5,
+      "section": "Live demonstration",
+      "start": 37.71499991416931,
+      "end": 44.05400013923645,
+      "card": false,
+      "say": "Start test begins the attempt. The timer counts down from the ten minutes set by the administrator.",
+      "shows": "Start test; the attempt page with the timer"
+    },
+    {
+      "index": 6,
+      "section": "Live demonstration",
+      "start": 44.05400013923645,
+      "end": 49.51800012588501,
+      "card": false,
+      "say": "She chooses one answer for each question, and the counter shows how many she has answered.",
+      "shows": "Answers chosen for questions 1 and 2; the counter shows 2 of 3"
+    },
+    {
+      "index": 7,
+      "section": "Live demonstration",
+      "start": 49.51800012588501,
+      "end": 53.08299994468689,
+      "card": false,
+      "say": "For the last question she is not sure, and picks repeat.",
+      "shows": "Answer chosen for question 3 (a wrong one, on purpose)"
+    },
+    {
+      "index": 8,
+      "section": "Live demonstration",
+      "start": 53.08299994468689,
+      "end": 58.206000089645386,
+      "card": false,
+      "say": "Submit asks for confirmation, because the answers cannot be changed afterwards.",
+      "shows": "Submit; confirmation dialog"
+    },
+    {
+      "index": 9,
+      "section": "Live demonstration",
+      "start": 58.206000089645386,
+      "end": 62.13599991798401,
+      "card": false,
+      "say": "She confirms, and the result appears at once: two out of three.",
+      "shows": "Submit test; the result page with the score 2 / 3"
+    },
+    {
+      "index": 10,
+      "section": "Technical explanation",
+      "start": 62.138999938964844,
+      "end": 72.55299997329712,
+      "card": true,
+      "say": "Starting a test creates an attempt with a deadline on the server. The questions are sent without the correct answers, and reopening the page resumes the same attempt.",
+      "shows": null
+    },
+    {
+      "index": 11,
+      "section": "Technical explanation",
+      "start": 72.55800008773804,
+      "end": 81.16000008583069,
+      "card": true,
+      "say": "On submit, the server scores the answers itself. A score sent by the client is rejected, and a test cannot be submitted twice.",
+      "shows": null
+    },
+    {
+      "index": 12,
+      "section": "Conclusion",
+      "start": 81.16300010681152,
+      "end": 86.90499997138977,
+      "card": true,
+      "say": "Priya has finished her first test. The next video looks at her result and history in detail.",
+      "shows": null
+    },
+    {
+      "index": 13,
+      "section": "Conclusion",
+      "start": 86.90700006484985,
+      "end": 88.6800000667572,
+      "card": true,
+      "say": "Thank you for watching.",
+      "shows": null
+    }
+  ],
+  "recordedOn": "2026-12-04"
+}

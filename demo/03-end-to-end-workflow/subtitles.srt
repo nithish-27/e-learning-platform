@@ -1,0 +1,127 @@
+1
+00:00:00,305 --> 00:00:03,042
+This video runs the whole platform in one go:
+
+2
+00:00:03,042 --> 00:00:06,084
+the administrator publishes a new course and test,
+
+3
+00:00:06,084 --> 00:00:09,308
+and a brand new student takes it and sees her result.
+
+4
+00:00:09,763 --> 00:00:12,535
+The module videos show each feature on its own.
+
+5
+00:00:12,535 --> 00:00:14,717
+This one shows them working together,
+
+6
+00:00:14,717 --> 00:00:16,782
+without any preparation in between.
+
+7
+00:00:17,237 --> 00:00:21,727
+The administrator creates a course, then creates and activates a test.
+
+8
+00:00:21,727 --> 00:00:25,639
+A new student registers, enrolls, takes and submits the test,
+
+9
+00:00:25,639 --> 00:00:26,986
+and views her result.
+
+10
+00:00:27,943 --> 00:00:29,522
+The administrator signs in.
+
+11
+00:00:33,056 --> 00:00:35,771
+Step one: a new course, Data Visualization.
+
+12
+00:00:35,771 --> 00:00:39,307
+This time it is enabled straight away, with a thumbnail.
+
+13
+00:00:41,181 --> 00:00:42,632
+Save creates the course.
+
+14
+00:00:43,083 --> 00:00:46,774
+Step two: a five-minute test called Charts quiz for the new course.
+
+15
+00:00:49,987 --> 00:00:52,675
+Two questions, each with one correct option.
+
+16
+00:01:01,914 --> 00:01:06,095
+Save, then Activate. The test is now live for students of the course.
+
+17
+00:01:06,546 --> 00:01:08,146
+The administrator logs out.
+
+18
+00:01:08,598 --> 00:01:11,990
+Step three: a new student, Maya Patel, creates an account.
+
+19
+00:01:14,669 --> 00:01:16,973
+She logs in and lands on her dashboard.
+
+20
+00:01:17,424 --> 00:01:21,712
+Step four: she finds Data Visualization in the catalogue and enrolls.
+
+21
+00:01:22,165 --> 00:01:26,218
+Step five: the new test is waiting in her Tests page. She starts it.
+
+22
+00:01:26,669 --> 00:01:29,016
+She answers both questions and submits.
+
+23
+00:01:30,865 --> 00:01:33,062
+Step six: her result, two out of two.
+
+24
+00:01:33,515 --> 00:01:35,478
+And the attempt is saved in her history.
+
+25
+00:01:35,930 --> 00:01:40,845
+Behind the scenes, every step was a request to the REST API, validated,
+
+26
+00:01:40,845 --> 00:01:44,513
+checked against the user role, and stored in MongoDB.
+
+27
+00:01:44,513 --> 00:01:45,829
+Nothing was mocked.
+
+28
+00:01:46,285 --> 00:01:50,552
+The same journey also runs as an automated Playwright end-to-end test,
+
+29
+00:01:50,552 --> 00:01:52,685
+so it is checked on every test run.
+
+30
+00:01:53,140 --> 00:01:56,626
+From an empty course to a student result in a few minutes:
+
+31
+00:01:56,626 --> 00:02:00,713
+the administrator and student modules work together as one platform.
+
+32
+00:02:01,167 --> 00:02:02,490
+Thank you for watching.

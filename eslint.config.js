@@ -27,6 +27,11 @@ export default [
     },
   },
   { files: ['**/*.cjs'], languageOptions: { sourceType: 'commonjs' } },
+  // Demo recorder: Node scripts whose page.evaluate callbacks run in the browser.
+  {
+    files: ['demo/tools/**/*.cjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
   {
     files: ['apps/web/src/**/*.{js,jsx}'],
     languageOptions: { globals: globals.browser },
