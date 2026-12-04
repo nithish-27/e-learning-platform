@@ -22,12 +22,15 @@ export function ReviewOption({ option, selected }) {
   return (
     <Group wrap="nowrap" gap="sm" className={classes.option} data-state={state}>
       <Icon size={18} aria-hidden style={{ flexShrink: 0 }} />
-      <Text className={classes.text}>{option.text}</Text>
-      {marks.length > 0 && (
-        <Text size="sm" fw={600} ta="right">
-          {marks.join(', ')}
-        </Text>
-      )}
+      {/* The marks drop below the text when the row is narrow. */}
+      <div className={classes.review}>
+        <Text className={classes.text}>{option.text}</Text>
+        {marks.length > 0 && (
+          <Text size="sm" fw={600} className={classes.marks}>
+            {marks.join(', ')}
+          </Text>
+        )}
+      </div>
     </Group>
   );
 }

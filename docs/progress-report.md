@@ -170,3 +170,43 @@ Branch `feat/dashboards` (stacked on `feat/attempts`).
 - TC-DASH-05: with a delayed failing stats request the admin dashboard shows skeletons, then an error with Retry; Retry recovers.
 
 **Remaining issues**: none for this module. On phones the two admin tables scroll sideways inside their container (`DataTable` without `stack`), so the date and score columns sit off-screen until scrolled; the page itself does not overflow.
+
+## Module 7: Integration and QA (T-087 to T-095)
+
+Branch `feat/qa` (stacked on `feat/dashboards`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-087 | `apps/api/test/security.test.js`: every protected endpoint (E05 to E30) answers 401 with no token and with a forged token, 403 for the other role, and lets its own role through |
+| T-088 | `apps/api/test/integration.test.js`: TC-INT-02 (disabled course leaves the catalogue, stays visible to enrolled students as unavailable, blocks new attempts and enrollments, keeps the running attempt submittable, comes back when re-enabled) and TC-INT-03 (deleted course gone from every list; history, result and running attempt kept) |
+| T-089 (P1) | Not automated in the repository. TC-INT-01 run by hand in a headless browser (below) |
+| T-090 | Every screen opened with data, empty data and a failing request; loading skeletons, empty messages, error with Retry and recovery confirmed. TC-PLT-01 passes |
+| T-091 (P1) | Not done |
+| T-092 | Security headers (CSP, HSTS, nosniff, frame options, no `X-Powered-By`), no CORS for other origins, operator objects rejected (TC-PLT-03), log capture shows no password, access token, refresh cookie or secret. Secrets scan of all git history: placeholders only, `.env` never tracked. `npm audit`: see remaining issues |
+| T-093 | All 22 routes (visitor, admin, student, cross-role) at 360, 768 and 1280 px: no horizontal overflow, no page errors. Keyboard-only login works and returns to the requested page; focus rings show on links and buttons |
+| T-094 (P1) | Not done; TC-PLT-06 not run |
+| T-095 | Two defects fixed (below); full suite re-run |
+
+**Defects found and fixed**
+
+1. On the result review at 360 px, "Your answer, Correct answer" squeezed the option text to one letter per line. `ReviewOption` now lets the marks drop below the text on narrow rows (`components/AnswerOption.jsx` and `.module.css`).
+2. When the refresh limiter answered 429 during session restore, the app said "Could not reach the server". It now says "Too many requests. Wait a moment, then retry." with Retry (`AuthProvider.jsx`, `SessionLoader.jsx`, web test added). The documented limits are unchanged.
+
+**Other changes**: `createLogger(env, destination)` takes an optional destination so the log test can read the output.
+
+**Tests performed**
+
+- `npm test`: API 175 passed (13 files), web 9 passed. Lint, format check and production build pass.
+- TC-INT-01 on a clean database (admin seeded): admin creates and enables a course with a thumbnail, builds and activates a two-question test in the UI; a new student registers, enrolls, takes and submits it (1 / 2) and sees "1 of 1" on the dashboard; the admin dashboard lists the enrollment and the submission, the roster shows the student, and the test's duration is locked.
+- TC-AUTH-13: a student opening `/admin` sees the 403 page; a visitor opening a student page goes to login and returns after logging in.
+- TC-AUTH-14 (API started with `ACCESS_TOKEN_TTL=15s`): after expiry one request gets 401, one refresh succeeds, the request is retried and the page loads without a prompt.
+- TC-AUTH-15: after revoking the session in the database, one 401 and one refused refresh lead to the login page with "Your session ended"; no further requests.
+- TC-DASH-05 and TC-PLT-01: delayed and failing requests show skeletons, then an error with Retry that recovers.
+
+**Remaining issues**
+
+- `npm audit` reports one critical advisory in `cross-spawn` 7.0.6, reached through `argon2` → `cross-env`. It affects Windows only when spawning commands; the API never runs it. The fixed release was published on 2026-11-29, and the repository's `min-release-age=7` policy blocks it until 2026-12-06. Run `npm audit fix` after that date.
+- In the browser console, a visitor's page load logs one 401 from the session-restore refresh. This is the expected answer for "no session", not an error in the app.
+- P1 tasks T-089 (Playwright in the repository), T-091 (coverage) and T-094 (`explain()` check) are not done.

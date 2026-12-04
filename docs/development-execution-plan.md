@@ -15,7 +15,7 @@ Updated as each module is finished. "Done" means implemented, tested and verifie
 | Test authoring | B08 | T-058 to T-066 | Done | `feat/tests` |
 | Test taking and results | B09, B10 | T-067 to T-079 | Done (T-079 P1 checked in a browser, not automated) | `feat/attempts` |
 | Progress and dashboards | B11 | T-080 to T-086 | Done | `feat/dashboards` |
-| Integration and QA | B12 | T-087 to T-095 | Not started | |
+| Integration and QA | B12 | T-087 to T-095 | Done (P1 T-089, T-091, T-094 not automated; see progress report) | `feat/qa` |
 | Documentation and delivery | B13, B14 | T-096 to T-109 | Not started | |
 
 This plan says **what to do, in what order, and how to check it**. It does not repeat the design: for how, see [system-architecture.md](system-architecture.md) ("ARCH" below; endpoints `E01` to `E31` are in ARCH section 7).
@@ -855,7 +855,7 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 | [x] E28 | `POST /attempts/:id/submit` | Attempts | Bearer; Student | answers[] | 200 Result | Server scores; once; 30 s grace | 400, 404, 409 | conditional update | T-071 | TC-ATT-05 to 09, 12 |
 | [x] E29 | `GET /me/attempts` | Attempts | Bearer; Student | page | 200 AttemptRow[] | Own finished attempts | none | expire; attempts | T-073 | TC-ATT-11 |
 | [x] E30 | `GET /me/attempts/:id` | Attempts | Bearer; Student | id | 200 Result | No review while running | 404 | find by id and student | T-073 | TC-ATT-09 to 11 |
-| [ ] E31 | `GET /api/health` | System | none; Public | none | 200 or 503 | 503 if database down | 503 | connection state | T-018 | Smoke check |
+| [x] E31 | `GET /api/health` | System | none; Public | none | 200 or 503 | 503 if database down | 503 | connection state | T-018 | Smoke check |
 
 ---
 
@@ -1046,7 +1046,7 @@ list them under Known limitations.
 - [x] B08: TC-TST-01 to 07
 - [x] B09, B10: TC-ATT-01 to 12, 15, 16, TC-TST-08, concurrent-start test automated; TC-ATT-13, 14 checked in a browser
 - [x] B11: TC-STU-07 to 09, TC-DASH-01 to 05
-- [ ] B12: TC-INT-01 to 03, TC-PLT-01, 02, role matrix, full re-run (TC-PLT-06 only if T-094 is done)
+- [x] B12: TC-INT-01 to 03, TC-PLT-01, 02, role matrix, full re-run (TC-PLT-06 not run: T-094 is P1 and not done)
 
 ### 14.3 Execution evidence
 
@@ -1298,31 +1298,31 @@ M = mandatory per the project brief.
 | FR-E5 | Recent student enrollments | DASH | T-084, T-085 | E19 | A01 | TC-DASH-03 | Done |
 | FR-E6 | Recent test submissions | DASH | T-084, T-085 | E19 | A01 | TC-DASH-03 | Done |
 | FR-E7 | Simple, user-friendly dashboard | DASH | T-085, T-086 | E19 | A01 | TC-DASH-05 | Done |
-| TR-F1 | React.js, JavaScript ES6+, HTML5, CSS3 | PLT | T-004 | none | All | TC-INT-01 | Not started |
-| TR-F2 | Responsive UI | PLT | T-021, T-093 | none | All | TC-PLT-02 | Not started |
-| TR-F3 | Reusable components | PLT | T-021 | none | All | TC-PLT-02 | Not started |
-| TR-F4 | Form validation | PLT | T-012, T-022, T-036, T-046 | Write endpoints | All | TC-PLT-01 | Not started |
-| TR-F5 | API integration | PLT | T-020, T-035 | All | All | TC-PLT-01, TC-INT-01 | Not started |
-| TR-F6 | Loading states and error handling | PLT | T-021, T-090 | All | All | TC-PLT-01, TC-DASH-05 | Not started |
-| TR-B1 | Node.js and Express.js, REST API | PLT | T-005, T-015, T-018 | E01 to E31 | none | TC-INT-01 | Not started |
+| TR-F1 | React.js, JavaScript ES6+, HTML5, CSS3 | PLT | T-004 | none | All | TC-INT-01 | Done |
+| TR-F2 | Responsive UI | PLT | T-021, T-093 | none | All | TC-PLT-02 | Done |
+| TR-F3 | Reusable components | PLT | T-021 | none | All | TC-PLT-02 | Done |
+| TR-F4 | Form validation | PLT | T-012, T-022, T-036, T-046 | Write endpoints | All | TC-PLT-01 | Done |
+| TR-F5 | API integration | PLT | T-020, T-035 | All | All | TC-PLT-01, TC-INT-01 | Done |
+| TR-F6 | Loading states and error handling | PLT | T-021, T-090 | All | All | TC-PLT-01, TC-DASH-05 | Done |
+| TR-B1 | Node.js and Express.js, REST API | PLT | T-005, T-015, T-018 | E01 to E31 | none | TC-INT-01 | Done |
 | TR-B2 | JWT authentication | AUTH | T-028, T-031 | E05 to E30 | none | TC-AUTH-11 | Done |
 | TR-B3 | Role-based authorization | AUTH | T-031, T-087 | E06 to E30 | none | TC-AUTH-12 | Done |
-| TR-B4 | Request validation | PLT | T-013, T-017 | All with input | none | TC-PLT-03, 07 | Not started |
-| TR-B5 | Centralized error handling | PLT | T-014 | All | none | TC-PLT-04 | Not started |
-| TR-B6 | Secure API development | PLT | T-003, T-009, T-017, T-092 | All | none | TC-PLT-04, 07, TC-AUTH-06 | Not started |
+| TR-B4 | Request validation | PLT | T-013, T-017 | All with input | none | TC-PLT-03, 07 | Done |
+| TR-B5 | Centralized error handling | PLT | T-014 | All | none | TC-PLT-04 | Done |
+| TR-B6 | Secure API development | PLT | T-003, T-009, T-017, T-092 | All | none | TC-PLT-04, 07, TC-AUTH-06 | Done |
 | TR-D1 | Proper schema and relationships (MongoDB chosen) | PLT | T-011, T-023, T-040, T-049, T-058, T-067, T-098 | All | none | TC-PLT-06 | Not started |
-| TR-D2 | Data validation | PLT | T-013, T-058 | All | none | TC-PLT-03, TC-TST-05 | Not started |
-| TR-D3 | No duplicate records | PLT | T-023, T-034, T-049, T-067 | E01, E22, E27 | none | TC-AUTH-02, TC-STU-04, TC-ATT-06 | Not started |
-| TR-D4 | Data consistency | PLT | T-006, T-042, T-061, T-071, T-088 | All | none | TC-TST-08, TC-INT-03 | Not started |
-| TR-D5 | Efficient queries | PLT | T-015, T-094 | All | none | TC-PLT-06 | Not started |
+| TR-D2 | Data validation | PLT | T-013, T-058 | All | none | TC-PLT-03, TC-TST-05 | Done |
+| TR-D3 | No duplicate records | PLT | T-023, T-034, T-049, T-067 | E01, E22, E27 | none | TC-AUTH-02, TC-STU-04, TC-ATT-06 | Done |
+| TR-D4 | Data consistency | PLT | T-006, T-042, T-061, T-071, T-088 | All | none | TC-TST-08, TC-INT-03 | Done |
+| TR-D5 | Efficient queries | PLT | T-015, T-094 | All | none | TC-PLT-06 | Partly done (TC-PLT-06 needs P1 T-094) |
 | SR-1 | Hash passwords securely | AUTH | T-026 | E01, E02 | none | TC-AUTH-09 | Done |
-| SR-2 | Validate and sanitize inputs | PLT | T-013, T-092 | All with input | none | TC-PLT-03, 07 | Not started |
+| SR-2 | Validate and sanitize inputs | PLT | T-013, T-092 | All with input | none | TC-PLT-03, 07 | Done |
 | SR-3 | Protect APIs with authentication middleware | AUTH | T-031, T-087 | E05 to E30 | none | TC-AUTH-11 | Done |
 | SR-4 | Role-based access control | AUTH | T-031, T-037 | E06 to E30 | none | TC-AUTH-12, 13 | Done |
 | SR-5 | Students cannot access admin APIs | AUTH | T-087 | E06 to E30 | none | TC-AUTH-12, TC-DASH-04 | Done |
 | SR-6 | No correct answers in API responses before submission | ATT | T-070, T-078 | E25 to E27, E30 | none | TC-ATT-04 | Done |
 | SR-7 | Protect against unauthorized data access | STU, ATT | T-052, T-073, T-078, T-100 | E23, E24, E29, E30 | none | TC-ATT-08, 10, TC-STU-06 | Done |
-| SR-8 | Credentials in environment variables | PLT | T-001, T-008, T-016, T-101 | none | none | TC-PLT-05 | Not started |
+| SR-8 | Credentials in environment variables | PLT | T-001, T-008, T-016, T-101 | none | none | TC-PLT-05 | Done |
 | SR-9 | Handle authentication tokens securely | AUTH | T-028, T-030, T-035 | E02, E03, E04 | none | TC-AUTH-07, 08 | Done |
 | NF-1 | AI-first development: AI tools for planning, code, debugging, tests | PLT | T-010, T-104 | none | none | Review of `docs/ai-usage.md` | Not started |
 | NF-2 | Write test cases and deliver working software | PLT | T-019, T-089, T-095, T-103, T-104 | All | none | TC-INT-01 | Not started |

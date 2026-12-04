@@ -15,12 +15,12 @@ export function AuthProvider({ children }) {
     () =>
       refreshSession().then(
         ({ user }) => setState({ status: 'authed', user }),
-        // A network failure is not a refusal: offer Retry (UX-12).
+        // A network failure or a rate limit is not a refusal: offer Retry (UX-12).
         (error) =>
           setState(
             error.status === 401 || error.status === 403
               ? anonymous()
-              : { status: 'offline', user: null },
+              : { status: 'offline', user: null, limited: error.status === 429 },
           ),
       ),
     [],
