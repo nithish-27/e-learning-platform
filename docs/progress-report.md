@@ -144,3 +144,29 @@ Branch `feat/attempts` (stacked on `feat/tests`).
 - Browser: opening an attempt URL directly shows the summary with a Start control; the start dialog leads to the attempt; the page source contains no `isCorrect`; changing a selection keeps the latest; Back shows "Leave the test?"; submitting shows 2 / 2, 100 % and the review; History and the tests list show the result. A 1-minute test submitted itself at zero with exactly one submit request.
 
 **Remaining issues**: none for this module.
+
+## Module 6: Progress and dashboards (T-080 to T-086)
+
+Branch `feat/dashboards` (stacked on `feat/attempts`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-080 | Pure `dashboard/progress.js`: finished (submitted or expired) over tests the student could take now or has attempted; total 0 gives `percent: null` ("No tests yet"). Unit tests in `progress.test.js` |
+| T-081 | `progressByCourse()` reads tests and own attempts in two queries; E21 (when enrolled) and E23 now return real progress after expiring overdue attempts. The placeholder from module 3 is gone |
+| T-082 | E24 `GET /me/dashboard`: `enrolledCount` (non-deleted courses), `completedTests`, up to 100 courses `{id, title, available, progress}`, latest 5 results; reuses the my-courses and history services |
+| T-083 | Existing S01 screen verified against the real API |
+| T-084 | E19 `GET /admin/stats`: `expireOverdue()`, then four counts (students; non-deleted courses and tests; every attempt) and the 5 latest enrollments and submissions in parallel, names only |
+| T-085 | Existing A01 screen verified against the real API |
+| T-086 | `apps/api/test/dashboard.test.js`: TC-STU-07 to 09, TC-DASH-01 to 04, expiry before counting, own data only |
+
+**Files changed**: `apps/api/src/modules/dashboard/` (new), `apps/api/src/modules/courses/courses.student.service.js`, `apps/api/src/routes/{admin,student}.router.js`, `apps/api/test/dashboard.test.js`.
+
+**Tests performed**
+
+- `npm test`: API 85 passed (11 files), web 8 passed. Lint and format check pass.
+- Browser at 1280 and 360 px: a new student sees "Start by browsing courses."; after enrolling and submitting one of two tests, the dashboard, My courses and the course page all show "1 of 2"; the admin dashboard numbers equal the API totals; no horizontal overflow; no page errors.
+- TC-DASH-05: with a delayed failing stats request the admin dashboard shows skeletons, then an error with Retry; Retry recovers.
+
+**Remaining issues**: none for this module. On phones the two admin tables scroll sideways inside their container (`DataTable` without `stack`), so the date and score columns sit off-screen until scrolled; the page itself does not overflow.

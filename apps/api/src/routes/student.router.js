@@ -5,6 +5,7 @@ import { ROLES } from '@elearn/shared';
 import { requireAuth, requireRole } from '../middleware/auth.js';
 import { createAttemptsRouter } from '../modules/attempts/attempts.routes.js';
 import { createStudentCoursesRouter } from '../modules/courses/courses.student.routes.js';
+import { createStudentDashboardRouter } from '../modules/dashboard/dashboard.routes.js';
 
 export const STUDENT_PREFIXES = ['/courses', '/me', '/tests', '/attempts'];
 
@@ -13,5 +14,6 @@ export function createStudentRouter({ env }) {
   router.use(STUDENT_PREFIXES, requireAuth(env), requireRole(ROLES.STUDENT));
   router.use(createStudentCoursesRouter());
   router.use(createAttemptsRouter());
+  router.use(createStudentDashboardRouter());
   return router;
 }

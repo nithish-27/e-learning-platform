@@ -11,10 +11,10 @@ Updated as each module is finished. "Done" means implemented, tested and verifie
 | Project initialization and platform foundation | B01 to B03 | T-001 to T-022 | Done before this phase (scaffold commit) | `main` |
 | Authentication and roles | B04, B05 | T-023 to T-039 | Done | `feat/auth` |
 | Course management | B06 | T-040 to T-048 | Done (T-048 P1 not added) | `feat/courses` |
-| Enrollment and roster | B07 | T-049 to T-057 | Done (progress values arrive in module 6) | `feat/enrollment` |
+| Enrollment and roster | B07 | T-049 to T-057 | Done (progress values added in module 6) | `feat/enrollment` |
 | Test authoring | B08 | T-058 to T-066 | Done | `feat/tests` |
 | Test taking and results | B09, B10 | T-067 to T-079 | Done (T-079 P1 checked in a browser, not automated) | `feat/attempts` |
-| Progress and dashboards | B11 | T-080 to T-086 | Not started | |
+| Progress and dashboards | B11 | T-080 to T-086 | Done | `feat/dashboards` |
 | Integration and QA | B12 | T-087 to T-095 | Not started | |
 | Documentation and delivery | B13, B14 | T-096 to T-109 | Not started | |
 
@@ -771,7 +771,7 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 | Screen, route | Components | API | State | Interactions | States | Access | Responsive | Tasks |
 |---|---|---|---|---|---|---|---|---|
 | [x] Admin layout | `AppLayout` | E04 | Auth | Navigate, logout | none | A | Drawer under 768 px | T-021, T-037 |
-| [ ] A01 `/admin` | 4 `StatCard`, 2 tables | E19 | Query | Retry | Skeleton; "No activity yet"; retry; content | A | 1, 2, 4 cards | T-085 |
+| [x] A01 `/admin` | 4 `StatCard`, 2 tables | E19 | Query | Retry | Skeleton; "No activity yet"; retry; content | A | 1, 2, 4 cards | T-085 |
 | [x] A02 `/admin/courses` | `DataTable`, `StatusSwitch`, dialog | E06, E09, E10 | Query, page in URL | New, view, edit, toggle, delete | Skeleton; "No courses yet"; retry; toast | A | Table scrolls | T-045 |
 | [x] A03 `/admin/courses/new` | `CourseForm`, `ImageUpload` | E07, E11 | Form | Save, cancel | Loader; none; field and file errors; toast or upload warning | A | One column | T-046 |
 | [x] A04 `/admin/courses/:courseId/edit` | `CourseForm` | E08, E09, E11 | Query, form | Save, replace image | Skeleton; none; errors, 404; toast | A | One column | T-046 |
@@ -786,7 +786,7 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 | Screen, route | Components | API | State | Interactions | States | Access | Responsive | Tasks |
 |---|---|---|---|---|---|---|---|---|
 | [x] Student layout | `AppLayout` | E04 | Auth | Navigate, logout | none | S | Drawer | T-021, T-037 |
-| [ ] S01 `/student` | Stat cards, progress list, results table | E24 | Query | Open course or result | Skeleton; "Start by browsing courses"; retry; content | S | Cards stack | T-083 |
+| [x] S01 `/student` | Stat cards, progress list, results table | E24 | Query | Open course or result | Skeleton; "Start by browsing courses"; retry; content | S | Cards stack | T-083 |
 | [x] S02 `/student/courses` | `CourseCard` grid | E20 | Query, page | Open, paginate | Skeleton; "No courses available"; retry; grid | S | 1, 2, 3 columns | T-053 |
 | [x] S03 `/student/courses/:courseId` | Detail, `EnrollButton`, `ProgressBar` | E21, E22 | Query, mutation | Enroll, view tests | Skeleton; none; 404, 409; enrolled toast | S | Image above text | T-053, T-081 |
 | [x] S04 `/student/my-courses` | Cards with progress | E23 | Query, page | Open | Skeleton; "Not enrolled yet"; retry; list | S | 1, 2, 3 columns | T-054, T-081 |
@@ -843,12 +843,12 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 | [x] E16 | `PATCH /admin/tests/:id` | Tests | Bearer; Admin | title, durationMinutes, status | 200 AdminTest | Duration locked; activation needs a question | 404, 409 | conditional update | T-060, T-062 | TC-TST-06 to 08 |
 | [x] E17 | `DELETE /admin/tests/:id` | Tests | Bearer; Admin | id | 204 | Soft delete | 404 | set deletedAt | T-060 | TC-TST-02 |
 | [x] E18 | `PUT /admin/tests/:id/questions` | Tests | Bearer; Admin | questions[] | 200 AdminTest | Locked after first attempt; one correct | 400, 404, 409, 413 | conditional update | T-061 | TC-TST-03 to 05, 08 |
-| [ ] E19 | `GET /admin/stats` | Dashboard | Bearer; Admin | none | 200 Stats | Expire first; names only | none | counts and two queries | T-084 | TC-DASH-01 to 04 |
+| [x] E19 | `GET /admin/stats` | Dashboard | Bearer; Admin | none | 200 Stats | Expire first; names only | none | counts and two queries | T-084 | TC-DASH-01 to 04 |
 | [x] E20 | `GET /courses` | Courses | Bearer; Student | page | 200 CourseCard[] | Enabled, non-deleted | none | find courses and own enrollments | T-050 | TC-STU-01 |
 | [x] E21 | `GET /courses/:id` | Courses | Bearer; Student | id | 200 CourseDetail | Disabled visible only if enrolled | 404 | find course, enrollment, progress | T-050, T-081 | TC-STU-02 |
 | [x] E22 | `POST /courses/:id/enrollments` | Enrollments | Bearer; Student | id, empty body | 201 Enrollment | Once per course | 404, 409 | insert enrollment | T-049, T-051 | TC-STU-03 to 05 |
 | [x] E23 | `GET /me/courses` | Enrollments | Bearer; Student | page | 200 MyCourse[] | Own only, with progress | none | batched reads | T-052, T-081 | TC-STU-06 to 08 |
-| [ ] E24 | `GET /me/dashboard` | Dashboard | Bearer; Student | none | 200 StudentDashboard | Own only | none | batched reads | T-082 | TC-STU-09 |
+| [x] E24 | `GET /me/dashboard` | Dashboard | Bearer; Student | none | 200 StudentDashboard | Own only | none | batched reads | T-082 | TC-STU-09 |
 | [x] E25 | `GET /me/tests` | Attempts | Bearer; Student | page | 200 TestSummary[] | Available plus running attempts | none | expire; tests; attempts | T-069 | TC-ATT-01, 15 |
 | [x] E26 | `GET /tests/:id` | Attempts | Bearer; Student | id | 200 TestSummary | Never questions | 403, 404 | test, enrollment, attempt | T-069 | TC-ATT-16 |
 | [x] E27 | `POST /tests/:id/attempts` | Attempts | Bearer; Student | id, empty body | 201 or 200 ActiveAttempt | Resume before availability; no answers | 403, 404, 409 | transaction: test, attempt | T-070 | TC-ATT-02 to 04, 06, 15 |
@@ -1045,7 +1045,7 @@ list them under Known limitations.
 - [x] B06, B07: TC-CRS-01 to 10, TC-STU-01 to 06
 - [x] B08: TC-TST-01 to 07
 - [x] B09, B10: TC-ATT-01 to 12, 15, 16, TC-TST-08, concurrent-start test automated; TC-ATT-13, 14 checked in a browser
-- [ ] B11: TC-STU-07 to 09, TC-DASH-01 to 05
+- [x] B11: TC-STU-07 to 09, TC-DASH-01 to 05
 - [ ] B12: TC-INT-01 to 03, TC-PLT-01, 02, role matrix, full re-run (TC-PLT-06 only if T-094 is done)
 
 ### 14.3 Execution evidence
@@ -1273,8 +1273,8 @@ M = mandatory per the project brief.
 | FR-C2 | View course details | STU | T-050, T-053 | E21 | S03 | TC-STU-02 | Done |
 | FR-C3 | Enroll in available courses | STU | T-049, T-051, T-053, T-057 | E22 | S03 | TC-STU-03 to 05 | Done |
 | FR-C4 | View enrolled courses | STU | T-052, T-054 | E23 | S04 | TC-STU-06 | Done |
-| FR-C5 | View basic learning progress | STU | T-080, T-081, T-086 | E21, E23, E24 | S01, S03, S04 | TC-STU-07, 08 | Not started |
-| FR-C6 | Access personal dashboard | STU | T-082, T-083 | E24 | S01 | TC-STU-09 | Not started |
+| FR-C5 | View basic learning progress | STU | T-080, T-081, T-086 | E21, E23, E24 | S01, S03, S04 | TC-STU-07, 08 | Done |
+| FR-C6 | Access personal dashboard | STU | T-082, T-083 | E24 | S01 | TC-STU-09 | Done |
 | FR-D1 | Create and manage online tests | TST | T-058, T-060, T-063, T-065, T-066 | E13 to E17 | A06, A07, A08 | TC-TST-01, 02 | Done |
 | FR-D2 | Add multiple-choice questions | TST | T-059, T-061, T-064 | E15, E18 | A09 | TC-TST-03, 08 | Done |
 | FR-D3 | Add multiple answer options per question | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-04 | Done |
@@ -1291,13 +1291,13 @@ M = mandatory per the project brief.
 | BR-2 | No access to correct answers before submission | ATT | T-070, T-078 | E25 to E27, E30 | S06 | TC-ATT-04 | Done |
 | BR-3 | Scores calculated securely on the backend | ATT | T-068, T-071 | E28, E30 | S07 | TC-ATT-09 | Done |
 | BR-4 | Only enrolled students attend a course's tests | ATT | T-069, T-070, T-078 | E25 to E27 | S05 | TC-ATT-01, 03 | Done |
-| FR-E1 | Total number of students | DASH | T-084, T-085 | E19 | A01 | TC-DASH-01, 04 | Not started |
-| FR-E2 | Total number of courses | DASH | T-084, T-085 | E19 | A01 | TC-DASH-01, 04 | Not started |
-| FR-E3 | Total number of tests | DASH | T-084, T-085 | E19 | A01 | TC-DASH-02 | Not started |
-| FR-E4 | Total number of test attempts | DASH | T-084, T-085 | E19 | A01 | TC-DASH-02 | Not started |
-| FR-E5 | Recent student enrollments | DASH | T-084, T-085 | E19 | A01 | TC-DASH-03 | Not started |
-| FR-E6 | Recent test submissions | DASH | T-084, T-085 | E19 | A01 | TC-DASH-03 | Not started |
-| FR-E7 | Simple, user-friendly dashboard | DASH | T-085, T-086 | E19 | A01 | TC-DASH-05 | Not started |
+| FR-E1 | Total number of students | DASH | T-084, T-085 | E19 | A01 | TC-DASH-01, 04 | Done |
+| FR-E2 | Total number of courses | DASH | T-084, T-085 | E19 | A01 | TC-DASH-01, 04 | Done |
+| FR-E3 | Total number of tests | DASH | T-084, T-085 | E19 | A01 | TC-DASH-02 | Done |
+| FR-E4 | Total number of test attempts | DASH | T-084, T-085 | E19 | A01 | TC-DASH-02 | Done |
+| FR-E5 | Recent student enrollments | DASH | T-084, T-085 | E19 | A01 | TC-DASH-03 | Done |
+| FR-E6 | Recent test submissions | DASH | T-084, T-085 | E19 | A01 | TC-DASH-03 | Done |
+| FR-E7 | Simple, user-friendly dashboard | DASH | T-085, T-086 | E19 | A01 | TC-DASH-05 | Done |
 | TR-F1 | React.js, JavaScript ES6+, HTML5, CSS3 | PLT | T-004 | none | All | TC-INT-01 | Not started |
 | TR-F2 | Responsive UI | PLT | T-021, T-093 | none | All | TC-PLT-02 | Not started |
 | TR-F3 | Reusable components | PLT | T-021 | none | All | TC-PLT-02 | Not started |
