@@ -1,0 +1,540 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="E-Learning Platform API" tests="84" time="0.732">
+  <testsuite name="00 Setup and health / E31 Health check" id="d8b92675-fdf5-4993-a768-49b33d882edc" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.023">
+    <testcase name="Response has an X-Request-Id" time="0.023" classname="00SetupAndHealthE31HealthCheck"/>
+    <testcase name="Success envelope has data" time="0.023" classname="00SetupAndHealthE31HealthCheck"/>
+    <testcase name="Status is 200" time="0.023" classname="00SetupAndHealthE31HealthCheck"/>
+    <testcase name="Database is connected" time="0.023" classname="00SetupAndHealthE31HealthCheck"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E02 Login as admin" id="66f1995b-4555-4c8c-b36e-536af8909d7f" timestamp="2026-12-04T17:46:28.348Z" tests="7" failures="0" errors="0" time="0.083">
+    <testcase name="Response has an X-Request-Id" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+    <testcase name="Success envelope has data" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+    <testcase name="Status is 200" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+    <testcase name="Has accessToken, user" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+    <testcase name="User is the admin" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+    <testcase name="Access token is a JWT" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+    <testcase name="Refresh cookie is HttpOnly, Secure, SameSite=Strict and scoped to /api/v1/auth" time="0.083" classname="01AuthenticationE02LoginAsAdmin"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E05 Current user (admin)" id="a9f91854-7baf-4858-b9a5-fc3f7bed2a75" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="01AuthenticationE05CurrentUserAdmin"/>
+    <testcase name="Success envelope has data" time="0.006" classname="01AuthenticationE05CurrentUserAdmin"/>
+    <testcase name="Status is 200" time="0.006" classname="01AuthenticationE05CurrentUserAdmin"/>
+    <testcase name="Has id, name, email, role" time="0.006" classname="01AuthenticationE05CurrentUserAdmin"/>
+    <testcase name="Role is admin" time="0.006" classname="01AuthenticationE05CurrentUserAdmin"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E01 Register a student" id="92af2b12-6910-4d03-be4f-909dbdf0dc46" timestamp="2026-12-04T17:46:28.348Z" tests="7" failures="0" errors="0" time="0.028">
+    <testcase name="Response has an X-Request-Id" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+    <testcase name="Success envelope has data" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+    <testcase name="Status is 201" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+    <testcase name="Has id, name, email, role" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+    <testcase name="Always a student" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+    <testcase name="Email stored lowercased" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+    <testcase name="No password or hash returned" time="0.028" classname="01AuthenticationE01RegisterAStudent"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E01 Register with the same email (409)" id="1bdbb995-9321-4cd3-b6fa-c37be3c06e43" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.033">
+    <testcase name="Response has an X-Request-Id" time="0.033" classname="01AuthenticationE01RegisterWithTheSameEmail409"/>
+    <testcase name="Error envelope: code, message, details" time="0.033" classname="01AuthenticationE01RegisterWithTheSameEmail409"/>
+    <testcase name="Status is 409" time="0.033" classname="01AuthenticationE01RegisterWithTheSameEmail409"/>
+    <testcase name="Error code is EMAIL_TAKEN" time="0.033" classname="01AuthenticationE01RegisterWithTheSameEmail409"/>
+    <testcase name="details name the email field" time="0.033" classname="01AuthenticationE01RegisterWithTheSameEmail409"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E01 Register with invalid fields and a role (400)" id="a240fffc-f869-4f91-99f6-2b3dc656bfa7" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="01AuthenticationE01RegisterWithInvalidFieldsAndARole400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="01AuthenticationE01RegisterWithInvalidFieldsAndARole400"/>
+    <testcase name="Status is 400" time="0.003" classname="01AuthenticationE01RegisterWithInvalidFieldsAndARole400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="01AuthenticationE01RegisterWithInvalidFieldsAndARole400"/>
+    <testcase name="Each problem is listed in details" time="0.003" classname="01AuthenticationE01RegisterWithInvalidFieldsAndARole400"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E02 Login with a wrong password (401)" id="1301f354-fc79-412c-835b-840342ed89ef" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.031">
+    <testcase name="Response has an X-Request-Id" time="0.031" classname="01AuthenticationE02LoginWithAWrongPassword401"/>
+    <testcase name="Error envelope: code, message, details" time="0.031" classname="01AuthenticationE02LoginWithAWrongPassword401"/>
+    <testcase name="Status is 401" time="0.031" classname="01AuthenticationE02LoginWithAWrongPassword401"/>
+    <testcase name="Error code is INVALID_CREDENTIALS" time="0.031" classname="01AuthenticationE02LoginWithAWrongPassword401"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E02 Login with a missing password (400)" id="7b70ffba-2b58-4499-955b-165e259917a9" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="01AuthenticationE02LoginWithAMissingPassword400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="01AuthenticationE02LoginWithAMissingPassword400"/>
+    <testcase name="Status is 400" time="0.003" classname="01AuthenticationE02LoginWithAMissingPassword400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="01AuthenticationE02LoginWithAMissingPassword400"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E02 Login as the student" id="55366a10-af01-4a0b-8f96-3870e61b5d48" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.029">
+    <testcase name="Response has an X-Request-Id" time="0.029" classname="01AuthenticationE02LoginAsTheStudent"/>
+    <testcase name="Success envelope has data" time="0.029" classname="01AuthenticationE02LoginAsTheStudent"/>
+    <testcase name="Status is 200" time="0.029" classname="01AuthenticationE02LoginAsTheStudent"/>
+    <testcase name="User is a student" time="0.029" classname="01AuthenticationE02LoginAsTheStudent"/>
+    <testcase name="Refresh cookie is HttpOnly, Secure, SameSite=Strict and scoped to /api/v1/auth" time="0.029" classname="01AuthenticationE02LoginAsTheStudent"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E05 Current user (student)" id="c4cee927-3959-463a-bc37-552fbf41c8c6" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="01AuthenticationE05CurrentUserStudent"/>
+    <testcase name="Success envelope has data" time="0.004" classname="01AuthenticationE05CurrentUserStudent"/>
+    <testcase name="Status is 200" time="0.004" classname="01AuthenticationE05CurrentUserStudent"/>
+    <testcase name="Role is student" time="0.004" classname="01AuthenticationE05CurrentUserStudent"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E05 Current user without a token (401)" id="b30aca9d-afcc-48a8-8b80-fe8913d04e7c" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="01AuthenticationE05CurrentUserWithoutAToken401"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="01AuthenticationE05CurrentUserWithoutAToken401"/>
+    <testcase name="Status is 401" time="0.002" classname="01AuthenticationE05CurrentUserWithoutAToken401"/>
+    <testcase name="Error code is UNAUTHENTICATED" time="0.002" classname="01AuthenticationE05CurrentUserWithoutAToken401"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E05 Current user with a tampered token (401)" id="5174b31f-1b78-4b32-8840-350e5d64529f" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="01AuthenticationE05CurrentUserWithATamperedToken401"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="01AuthenticationE05CurrentUserWithATamperedToken401"/>
+    <testcase name="Status is 401" time="0.003" classname="01AuthenticationE05CurrentUserWithATamperedToken401"/>
+    <testcase name="Error code is UNAUTHENTICATED" time="0.003" classname="01AuthenticationE05CurrentUserWithATamperedToken401"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E03 Refresh without an Origin header (403)" id="71f2a8d5-3344-41b2-96e7-37bb17abfd2f" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="01AuthenticationE03RefreshWithoutAnOriginHeader403"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="01AuthenticationE03RefreshWithoutAnOriginHeader403"/>
+    <testcase name="Status is 403" time="0.002" classname="01AuthenticationE03RefreshWithoutAnOriginHeader403"/>
+    <testcase name="Error code is ORIGIN_NOT_ALLOWED" time="0.002" classname="01AuthenticationE03RefreshWithoutAnOriginHeader403"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E03 Refresh the student session" id="282f34c4-4ca9-4f00-9de4-5fec1a5b1cc7" timestamp="2026-12-04T17:46:28.348Z" tests="6" failures="0" errors="0" time="0.013">
+    <testcase name="Response has an X-Request-Id" time="0.013" classname="01AuthenticationE03RefreshTheStudentSession"/>
+    <testcase name="Success envelope has data" time="0.013" classname="01AuthenticationE03RefreshTheStudentSession"/>
+    <testcase name="Status is 200" time="0.013" classname="01AuthenticationE03RefreshTheStudentSession"/>
+    <testcase name="Has accessToken, user" time="0.013" classname="01AuthenticationE03RefreshTheStudentSession"/>
+    <testcase name="Refresh cookie is HttpOnly, Secure, SameSite=Strict and scoped to /api/v1/auth" time="0.013" classname="01AuthenticationE03RefreshTheStudentSession"/>
+    <testcase name="Refresh token rotated" time="0.013" classname="01AuthenticationE03RefreshTheStudentSession"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E04 Log out" id="e0d10b5a-bc4a-4b53-86c7-eb49b1988d70" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="01AuthenticationE04LogOut"/>
+    <testcase name="204 has no body" time="0.007" classname="01AuthenticationE04LogOut"/>
+    <testcase name="Status is 204" time="0.007" classname="01AuthenticationE04LogOut"/>
+    <testcase name="Cookie cleared" time="0.007" classname="01AuthenticationE04LogOut"/>
+  </testsuite>
+  <testsuite name="01 Authentication / E03 Refresh after logout (401)" id="2ede41bc-5860-4862-abe7-17e05f761511" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="01AuthenticationE03RefreshAfterLogout401"/>
+    <testcase name="Error envelope: code, message, details" time="0.004" classname="01AuthenticationE03RefreshAfterLogout401"/>
+    <testcase name="Status is 401" time="0.004" classname="01AuthenticationE03RefreshAfterLogout401"/>
+    <testcase name="Error code is UNAUTHENTICATED" time="0.004" classname="01AuthenticationE03RefreshAfterLogout401"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E07 Create a course" id="b53e768b-09cf-4d5c-ac13-c73ae4f30311" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="02CourseManagementAdminE07CreateACourse"/>
+    <testcase name="Success envelope has data" time="0.005" classname="02CourseManagementAdminE07CreateACourse"/>
+    <testcase name="Status is 201" time="0.005" classname="02CourseManagementAdminE07CreateACourse"/>
+    <testcase name="Has id, title, description, status, thumbnailUrl, enrolledCount, createdAt, updatedAt" time="0.005" classname="02CourseManagementAdminE07CreateACourse"/>
+    <testcase name="New course has no students and no thumbnail" time="0.005" classname="02CourseManagementAdminE07CreateACourse"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E07 Create a course with invalid fields (400)" id="10862c3f-9910-4b92-8705-5d243433aac2" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="02CourseManagementAdminE07CreateACourseWithInvalidFields400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="02CourseManagementAdminE07CreateACourseWithInvalidFields400"/>
+    <testcase name="Status is 400" time="0.003" classname="02CourseManagementAdminE07CreateACourseWithInvalidFields400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="02CourseManagementAdminE07CreateACourseWithInvalidFields400"/>
+    <testcase name="details list title, description and status" time="0.003" classname="02CourseManagementAdminE07CreateACourseWithInvalidFields400"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E07 Create a course as a student (403)" id="e28fe9bb-0771-4b40-90e3-d0b51499b473" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="02CourseManagementAdminE07CreateACourseAsAStudent403"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="02CourseManagementAdminE07CreateACourseAsAStudent403"/>
+    <testcase name="Status is 403" time="0.003" classname="02CourseManagementAdminE07CreateACourseAsAStudent403"/>
+    <testcase name="Error code is FORBIDDEN" time="0.003" classname="02CourseManagementAdminE07CreateACourseAsAStudent403"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E07 Create a course without a token (401)" id="3072a345-ab8e-4733-b82b-ec5b654dc081" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="02CourseManagementAdminE07CreateACourseWithoutAToken401"/>
+    <testcase name="Error envelope: code, message, details" time="0.004" classname="02CourseManagementAdminE07CreateACourseWithoutAToken401"/>
+    <testcase name="Status is 401" time="0.004" classname="02CourseManagementAdminE07CreateACourseWithoutAToken401"/>
+    <testcase name="Error code is UNAUTHENTICATED" time="0.004" classname="02CourseManagementAdminE07CreateACourseWithoutAToken401"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E06 List courses" id="f18a91d1-623d-4aae-9fd7-efd7f9f68a0b" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.011">
+    <testcase name="Response has an X-Request-Id" time="0.011" classname="02CourseManagementAdminE06ListCourses"/>
+    <testcase name="Success envelope has data" time="0.011" classname="02CourseManagementAdminE06ListCourses"/>
+    <testcase name="Status is 200" time="0.011" classname="02CourseManagementAdminE06ListCourses"/>
+    <testcase name="List with paging meta" time="0.011" classname="02CourseManagementAdminE06ListCourses"/>
+    <testcase name="Contains the new course" time="0.011" classname="02CourseManagementAdminE06ListCourses"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E06 List courses with pageSize over 100 (400)" id="4e60a405-7f79-47ca-9139-048be033430c" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="02CourseManagementAdminE06ListCoursesWithPageSizeOver100400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="02CourseManagementAdminE06ListCoursesWithPageSizeOver100400"/>
+    <testcase name="Status is 400" time="0.003" classname="02CourseManagementAdminE06ListCoursesWithPageSizeOver100400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="02CourseManagementAdminE06ListCoursesWithPageSizeOver100400"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E08 Get the course" id="4b9902a6-7676-454c-b035-c8904dbd56d5" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="02CourseManagementAdminE08GetTheCourse"/>
+    <testcase name="Success envelope has data" time="0.007" classname="02CourseManagementAdminE08GetTheCourse"/>
+    <testcase name="Status is 200" time="0.007" classname="02CourseManagementAdminE08GetTheCourse"/>
+    <testcase name="Same course" time="0.007" classname="02CourseManagementAdminE08GetTheCourse"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E08 Get a course with a malformed id (400)" id="07091c26-f44d-41de-888f-a23c02214367" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="02CourseManagementAdminE08GetACourseWithAMalformedId400"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="02CourseManagementAdminE08GetACourseWithAMalformedId400"/>
+    <testcase name="Status is 400" time="0.002" classname="02CourseManagementAdminE08GetACourseWithAMalformedId400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.002" classname="02CourseManagementAdminE08GetACourseWithAMalformedId400"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E08 Get an unknown course (404)" id="d9ef91b3-66ec-47e3-9067-a5cb9bcdeba2" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="02CourseManagementAdminE08GetAnUnknownCourse404"/>
+    <testcase name="Error envelope: code, message, details" time="0.005" classname="02CourseManagementAdminE08GetAnUnknownCourse404"/>
+    <testcase name="Status is 404" time="0.005" classname="02CourseManagementAdminE08GetAnUnknownCourse404"/>
+    <testcase name="Error code is NOT_FOUND" time="0.005" classname="02CourseManagementAdminE08GetAnUnknownCourse404"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E09 Update the description" id="5f119d92-49ad-4cd7-b2db-c0e61e2e3940" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.014">
+    <testcase name="Response has an X-Request-Id" time="0.014" classname="02CourseManagementAdminE09UpdateTheDescription"/>
+    <testcase name="Success envelope has data" time="0.014" classname="02CourseManagementAdminE09UpdateTheDescription"/>
+    <testcase name="Status is 200" time="0.014" classname="02CourseManagementAdminE09UpdateTheDescription"/>
+    <testcase name="Description changed" time="0.014" classname="02CourseManagementAdminE09UpdateTheDescription"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E09 Update with an empty body (400)" id="43c81eac-10ab-4d6a-a4f9-59b0dc53226c" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="02CourseManagementAdminE09UpdateWithAnEmptyBody400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="02CourseManagementAdminE09UpdateWithAnEmptyBody400"/>
+    <testcase name="Status is 400" time="0.003" classname="02CourseManagementAdminE09UpdateWithAnEmptyBody400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="02CourseManagementAdminE09UpdateWithAnEmptyBody400"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E11 Upload the thumbnail" id="e28fa318-ebc4-43e6-83f9-a7dd33b7b099" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.062">
+    <testcase name="Response has an X-Request-Id" time="0.062" classname="02CourseManagementAdminE11UploadTheThumbnail"/>
+    <testcase name="Success envelope has data" time="0.062" classname="02CourseManagementAdminE11UploadTheThumbnail"/>
+    <testcase name="Status is 200" time="0.062" classname="02CourseManagementAdminE11UploadTheThumbnail"/>
+    <testcase name="Stored as a WebP under /uploads/courses" time="0.062" classname="02CourseManagementAdminE11UploadTheThumbnail"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E11 Upload without a file (400)" id="662f5da5-8cd1-40ed-91d4-ae96de8428d7" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="02CourseManagementAdminE11UploadWithoutAFile400"/>
+    <testcase name="Error envelope: code, message, details" time="0.005" classname="02CourseManagementAdminE11UploadWithoutAFile400"/>
+    <testcase name="Status is 400" time="0.005" classname="02CourseManagementAdminE11UploadWithoutAFile400"/>
+    <testcase name="Error code is INVALID_FILE" time="0.005" classname="02CourseManagementAdminE11UploadWithoutAFile400"/>
+  </testsuite>
+  <testsuite name="02 Course management (admin) / E12 Enrolled students (none yet)" id="8b0c8f7d-45ce-477f-92f6-5c437a6f4131" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="02CourseManagementAdminE12EnrolledStudentsNoneYet"/>
+    <testcase name="Success envelope has data" time="0.006" classname="02CourseManagementAdminE12EnrolledStudentsNoneYet"/>
+    <testcase name="Status is 200" time="0.006" classname="02CourseManagementAdminE12EnrolledStudentsNoneYet"/>
+    <testcase name="List with paging meta" time="0.006" classname="02CourseManagementAdminE12EnrolledStudentsNoneYet"/>
+    <testcase name="No students yet" time="0.006" classname="02CourseManagementAdminE12EnrolledStudentsNoneYet"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E14 Create a test" id="d4a8ec89-169b-4bc8-99f8-d5ff35abeaae" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.008">
+    <testcase name="Response has an X-Request-Id" time="0.008" classname="03TestManagementAdminE14CreateATest"/>
+    <testcase name="Success envelope has data" time="0.008" classname="03TestManagementAdminE14CreateATest"/>
+    <testcase name="Status is 201" time="0.008" classname="03TestManagementAdminE14CreateATest"/>
+    <testcase name="Created inactive with no questions" time="0.008" classname="03TestManagementAdminE14CreateATest"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E14 Create a test with duration 0 (400)" id="c458933b-5a83-4542-ae28-002782ad96e6" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="03TestManagementAdminE14CreateATestWithDuration0400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="03TestManagementAdminE14CreateATestWithDuration0400"/>
+    <testcase name="Status is 400" time="0.003" classname="03TestManagementAdminE14CreateATestWithDuration0400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="03TestManagementAdminE14CreateATestWithDuration0400"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E14 Create a test for an unknown course (404)" id="5b39c1ef-fb8d-4e2d-98e8-af815fcb1b76" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="03TestManagementAdminE14CreateATestForAnUnknownCourse404"/>
+    <testcase name="Error envelope: code, message, details" time="0.004" classname="03TestManagementAdminE14CreateATestForAnUnknownCourse404"/>
+    <testcase name="Status is 404" time="0.004" classname="03TestManagementAdminE14CreateATestForAnUnknownCourse404"/>
+    <testcase name="Error code is NOT_FOUND" time="0.004" classname="03TestManagementAdminE14CreateATestForAnUnknownCourse404"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E16 Activate a test without questions (409)" id="cace0c5c-b54b-4cac-9342-9d27bbda98ed" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="03TestManagementAdminE16ActivateATestWithoutQuestions409"/>
+    <testcase name="Error envelope: code, message, details" time="0.006" classname="03TestManagementAdminE16ActivateATestWithoutQuestions409"/>
+    <testcase name="Status is 409" time="0.006" classname="03TestManagementAdminE16ActivateATestWithoutQuestions409"/>
+    <testcase name="Error code is TEST_INCOMPLETE" time="0.006" classname="03TestManagementAdminE16ActivateATestWithoutQuestions409"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E18 Save questions with two correct options (400)" id="17d54531-039e-40c8-b8cc-05f72b9b61af" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="03TestManagementAdminE18SaveQuestionsWithTwoCorrectOptions400"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="03TestManagementAdminE18SaveQuestionsWithTwoCorrectOptions400"/>
+    <testcase name="Status is 400" time="0.003" classname="03TestManagementAdminE18SaveQuestionsWithTwoCorrectOptions400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.003" classname="03TestManagementAdminE18SaveQuestionsWithTwoCorrectOptions400"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E18 Save three questions" id="459d22a5-4481-4b2d-8cbf-b2569f0bb164" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.012">
+    <testcase name="Response has an X-Request-Id" time="0.012" classname="03TestManagementAdminE18SaveThreeQuestions"/>
+    <testcase name="Success envelope has data" time="0.012" classname="03TestManagementAdminE18SaveThreeQuestions"/>
+    <testcase name="Status is 200" time="0.012" classname="03TestManagementAdminE18SaveThreeQuestions"/>
+    <testcase name="Three questions with ids" time="0.012" classname="03TestManagementAdminE18SaveThreeQuestions"/>
+    <testcase name="Admin view includes the correct answers" time="0.012" classname="03TestManagementAdminE18SaveThreeQuestions"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E16 Activate the test" id="a57d3731-cd09-4bc5-866f-2acf0d4967f7" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="03TestManagementAdminE16ActivateTheTest"/>
+    <testcase name="Success envelope has data" time="0.007" classname="03TestManagementAdminE16ActivateTheTest"/>
+    <testcase name="Status is 200" time="0.007" classname="03TestManagementAdminE16ActivateTheTest"/>
+    <testcase name="Active and complete" time="0.007" classname="03TestManagementAdminE16ActivateTheTest"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E16 Deactivate the test" id="febbb1e3-a86e-4f5d-836a-e6f6ffee6fe5" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="03TestManagementAdminE16DeactivateTheTest"/>
+    <testcase name="Success envelope has data" time="0.006" classname="03TestManagementAdminE16DeactivateTheTest"/>
+    <testcase name="Status is 200" time="0.006" classname="03TestManagementAdminE16DeactivateTheTest"/>
+    <testcase name="Inactive" time="0.006" classname="03TestManagementAdminE16DeactivateTheTest"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E16 Rename and reactivate" id="03f84736-a932-490b-bc0c-e1845d2b2791" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="03TestManagementAdminE16RenameAndReactivate"/>
+    <testcase name="Success envelope has data" time="0.006" classname="03TestManagementAdminE16RenameAndReactivate"/>
+    <testcase name="Status is 200" time="0.006" classname="03TestManagementAdminE16RenameAndReactivate"/>
+    <testcase name="Active again" time="0.006" classname="03TestManagementAdminE16RenameAndReactivate"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E16 Change the course of a test (400)" id="f415adbb-069c-463e-8650-4c349127c784" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="03TestManagementAdminE16ChangeTheCourseOfATest400"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="03TestManagementAdminE16ChangeTheCourseOfATest400"/>
+    <testcase name="Status is 400" time="0.002" classname="03TestManagementAdminE16ChangeTheCourseOfATest400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.002" classname="03TestManagementAdminE16ChangeTheCourseOfATest400"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E13 List tests of the course" id="2a82b960-a7b5-46bd-9bb7-6a27b6ffe33d" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="03TestManagementAdminE13ListTestsOfTheCourse"/>
+    <testcase name="Success envelope has data" time="0.006" classname="03TestManagementAdminE13ListTestsOfTheCourse"/>
+    <testcase name="Status is 200" time="0.006" classname="03TestManagementAdminE13ListTestsOfTheCourse"/>
+    <testcase name="List with paging meta" time="0.006" classname="03TestManagementAdminE13ListTestsOfTheCourse"/>
+    <testcase name="One test, without questions" time="0.006" classname="03TestManagementAdminE13ListTestsOfTheCourse"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E15 Get the test" id="106f645f-7b88-4b49-8aec-c760a6e22e88" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="03TestManagementAdminE15GetTheTest"/>
+    <testcase name="Success envelope has data" time="0.005" classname="03TestManagementAdminE15GetTheTest"/>
+    <testcase name="Status is 200" time="0.005" classname="03TestManagementAdminE15GetTheTest"/>
+    <testcase name="Has the three questions" time="0.005" classname="03TestManagementAdminE15GetTheTest"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E13 List tests as a student (403)" id="61b9bbc7-72a1-4674-af21-4cd0ff2f2dff" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="03TestManagementAdminE13ListTestsAsAStudent403"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="03TestManagementAdminE13ListTestsAsAStudent403"/>
+    <testcase name="Status is 403" time="0.002" classname="03TestManagementAdminE13ListTestsAsAStudent403"/>
+    <testcase name="Error code is FORBIDDEN" time="0.002" classname="03TestManagementAdminE13ListTestsAsAStudent403"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E14 Create a draft test to delete" id="ae98ec80-5e37-4b6c-80a1-08f423f9e39f" timestamp="2026-12-04T17:46:28.348Z" tests="3" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="03TestManagementAdminE14CreateADraftTestToDelete"/>
+    <testcase name="Success envelope has data" time="0.007" classname="03TestManagementAdminE14CreateADraftTestToDelete"/>
+    <testcase name="Status is 201" time="0.007" classname="03TestManagementAdminE14CreateADraftTestToDelete"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E17 Delete the draft test" id="ceaa4fd6-3d6d-40b6-be69-e16d588ca1cf" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="03TestManagementAdminE17DeleteTheDraftTest"/>
+    <testcase name="204 has no body" time="0.005" classname="03TestManagementAdminE17DeleteTheDraftTest"/>
+    <testcase name="Status is 204" time="0.005" classname="03TestManagementAdminE17DeleteTheDraftTest"/>
+    <testcase name="No body" time="0.005" classname="03TestManagementAdminE17DeleteTheDraftTest"/>
+  </testsuite>
+  <testsuite name="03 Test management (admin) / E15 Get the deleted test (404)" id="945ea135-d331-4ad0-9543-010252b95313" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="03TestManagementAdminE15GetTheDeletedTest404"/>
+    <testcase name="Error envelope: code, message, details" time="0.004" classname="03TestManagementAdminE15GetTheDeletedTest404"/>
+    <testcase name="Status is 404" time="0.004" classname="03TestManagementAdminE15GetTheDeletedTest404"/>
+    <testcase name="Error code is NOT_FOUND" time="0.004" classname="03TestManagementAdminE15GetTheDeletedTest404"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E20 Browse the catalogue" id="833a92a7-574d-4ba8-8442-91b0d535e72f" timestamp="2026-12-04T17:46:28.348Z" tests="6" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="04StudentAndEnrollmentE20BrowseTheCatalogue"/>
+    <testcase name="Success envelope has data" time="0.006" classname="04StudentAndEnrollmentE20BrowseTheCatalogue"/>
+    <testcase name="Status is 200" time="0.006" classname="04StudentAndEnrollmentE20BrowseTheCatalogue"/>
+    <testcase name="List with paging meta" time="0.006" classname="04StudentAndEnrollmentE20BrowseTheCatalogue"/>
+    <testcase name="The new course is listed, not enrolled" time="0.006" classname="04StudentAndEnrollmentE20BrowseTheCatalogue"/>
+    <testcase name="Catalogue cards have no admin fields" time="0.006" classname="04StudentAndEnrollmentE20BrowseTheCatalogue"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E21 Course details before enrolling" id="7686f72d-01dd-4772-a17c-05845cf7b5af" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="04StudentAndEnrollmentE21CourseDetailsBeforeEnrolling"/>
+    <testcase name="Success envelope has data" time="0.005" classname="04StudentAndEnrollmentE21CourseDetailsBeforeEnrolling"/>
+    <testcase name="Status is 200" time="0.005" classname="04StudentAndEnrollmentE21CourseDetailsBeforeEnrolling"/>
+    <testcase name="Not enrolled, no progress" time="0.005" classname="04StudentAndEnrollmentE21CourseDetailsBeforeEnrolling"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E26 Open a test before enrolling (403)" id="6631ac1b-1774-498c-80d2-4353ca4b3adb" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="04StudentAndEnrollmentE26OpenATestBeforeEnrolling403"/>
+    <testcase name="Error envelope: code, message, details" time="0.007" classname="04StudentAndEnrollmentE26OpenATestBeforeEnrolling403"/>
+    <testcase name="Status is 403" time="0.007" classname="04StudentAndEnrollmentE26OpenATestBeforeEnrolling403"/>
+    <testcase name="Error code is NOT_ENROLLED" time="0.007" classname="04StudentAndEnrollmentE26OpenATestBeforeEnrolling403"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E22 Enroll in the course" id="a527ecad-9917-4284-9d4c-373972ad3c6f" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="04StudentAndEnrollmentE22EnrollInTheCourse"/>
+    <testcase name="Success envelope has data" time="0.006" classname="04StudentAndEnrollmentE22EnrollInTheCourse"/>
+    <testcase name="Status is 201" time="0.006" classname="04StudentAndEnrollmentE22EnrollInTheCourse"/>
+    <testcase name="Has courseId, enrolledAt" time="0.006" classname="04StudentAndEnrollmentE22EnrollInTheCourse"/>
+    <testcase name="Enrolled in this course" time="0.006" classname="04StudentAndEnrollmentE22EnrollInTheCourse"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E22 Enroll again (409)" id="ade75935-d37d-433e-8133-55324cc54d86" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="04StudentAndEnrollmentE22EnrollAgain409"/>
+    <testcase name="Error envelope: code, message, details" time="0.005" classname="04StudentAndEnrollmentE22EnrollAgain409"/>
+    <testcase name="Status is 409" time="0.005" classname="04StudentAndEnrollmentE22EnrollAgain409"/>
+    <testcase name="Error code is ALREADY_ENROLLED" time="0.005" classname="04StudentAndEnrollmentE22EnrollAgain409"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E22 Enroll in an unknown course (404)" id="ed14362f-dd00-4813-9827-fb858750c2d5" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="04StudentAndEnrollmentE22EnrollInAnUnknownCourse404"/>
+    <testcase name="Error envelope: code, message, details" time="0.004" classname="04StudentAndEnrollmentE22EnrollInAnUnknownCourse404"/>
+    <testcase name="Status is 404" time="0.004" classname="04StudentAndEnrollmentE22EnrollInAnUnknownCourse404"/>
+    <testcase name="Error code is NOT_FOUND" time="0.004" classname="04StudentAndEnrollmentE22EnrollInAnUnknownCourse404"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E22 Enroll as the admin (403)" id="13a9ed38-b879-4098-b1af-8c18e9f3e5f4" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="04StudentAndEnrollmentE22EnrollAsTheAdmin403"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="04StudentAndEnrollmentE22EnrollAsTheAdmin403"/>
+    <testcase name="Status is 403" time="0.002" classname="04StudentAndEnrollmentE22EnrollAsTheAdmin403"/>
+    <testcase name="Error code is FORBIDDEN" time="0.002" classname="04StudentAndEnrollmentE22EnrollAsTheAdmin403"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E23 My courses with progress" id="dbc72895-0cb1-4acf-b6a5-d301459e387f" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.008">
+    <testcase name="Response has an X-Request-Id" time="0.008" classname="04StudentAndEnrollmentE23MyCoursesWithProgress"/>
+    <testcase name="Success envelope has data" time="0.008" classname="04StudentAndEnrollmentE23MyCoursesWithProgress"/>
+    <testcase name="Status is 200" time="0.008" classname="04StudentAndEnrollmentE23MyCoursesWithProgress"/>
+    <testcase name="List with paging meta" time="0.008" classname="04StudentAndEnrollmentE23MyCoursesWithProgress"/>
+    <testcase name="Progress 0 of 1 before the test" time="0.008" classname="04StudentAndEnrollmentE23MyCoursesWithProgress"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E21 Course details after enrolling" id="605ca640-e96d-47c1-aad4-1f91d0309e89" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="04StudentAndEnrollmentE21CourseDetailsAfterEnrolling"/>
+    <testcase name="Success envelope has data" time="0.007" classname="04StudentAndEnrollmentE21CourseDetailsAfterEnrolling"/>
+    <testcase name="Status is 200" time="0.007" classname="04StudentAndEnrollmentE21CourseDetailsAfterEnrolling"/>
+    <testcase name="Enrolled, available, with progress" time="0.007" classname="04StudentAndEnrollmentE21CourseDetailsAfterEnrolling"/>
+  </testsuite>
+  <testsuite name="04 Student and enrollment / E24 Student dashboard" id="36ff322c-63a5-4e20-a17f-7da1ad2b27fb" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.009">
+    <testcase name="Response has an X-Request-Id" time="0.009" classname="04StudentAndEnrollmentE24StudentDashboard"/>
+    <testcase name="Success envelope has data" time="0.009" classname="04StudentAndEnrollmentE24StudentDashboard"/>
+    <testcase name="Status is 200" time="0.009" classname="04StudentAndEnrollmentE24StudentDashboard"/>
+    <testcase name="Has enrolledCount, completedTests, courses, latestResults" time="0.009" classname="04StudentAndEnrollmentE24StudentDashboard"/>
+    <testcase name="One course, no results yet" time="0.009" classname="04StudentAndEnrollmentE24StudentDashboard"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E25 Available tests" id="441b0800-e161-43b9-bd4c-fa7e8fa55732" timestamp="2026-12-04T17:46:28.348Z" tests="7" failures="0" errors="0" time="0.010">
+    <testcase name="Response has an X-Request-Id" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+    <testcase name="Success envelope has data" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+    <testcase name="Status is 200" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+    <testcase name="List with paging meta" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+    <testcase name="The test is available and not started" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+    <testcase name="The list does not expose correct answers" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+    <testcase name="No questions in the list" time="0.010" classname="05TestAttemptsAndResultsE25AvailableTests"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E26 Test summary" id="a1515387-9254-4695-ac46-a9b272890508" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="05TestAttemptsAndResultsE26TestSummary"/>
+    <testcase name="Success envelope has data" time="0.007" classname="05TestAttemptsAndResultsE26TestSummary"/>
+    <testcase name="Status is 200" time="0.007" classname="05TestAttemptsAndResultsE26TestSummary"/>
+    <testcase name="10 minutes, 3 questions, not started" time="0.007" classname="05TestAttemptsAndResultsE26TestSummary"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E27 Start the test" id="431a9857-e10c-479b-859c-ca940941fbf4" timestamp="2026-12-04T17:46:28.348Z" tests="6" failures="0" errors="0" time="0.013">
+    <testcase name="Response has an X-Request-Id" time="0.013" classname="05TestAttemptsAndResultsE27StartTheTest"/>
+    <testcase name="Success envelope has data" time="0.013" classname="05TestAttemptsAndResultsE27StartTheTest"/>
+    <testcase name="Status is 201" time="0.013" classname="05TestAttemptsAndResultsE27StartTheTest"/>
+    <testcase name="Has attemptId, testId, title, startedAt, deadlineAt, serverTime, questions" time="0.013" classname="05TestAttemptsAndResultsE27StartTheTest"/>
+    <testcase name="The running attempt does not expose correct answers" time="0.013" classname="05TestAttemptsAndResultsE27StartTheTest"/>
+    <testcase name="Deadline is start plus 10 minutes" time="0.013" classname="05TestAttemptsAndResultsE27StartTheTest"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E27 Start again resumes the same attempt" id="6d920201-248f-475c-917a-2fb1ade57999" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="05TestAttemptsAndResultsE27StartAgainResumesTheSameAttempt"/>
+    <testcase name="Success envelope has data" time="0.005" classname="05TestAttemptsAndResultsE27StartAgainResumesTheSameAttempt"/>
+    <testcase name="Status is 200" time="0.005" classname="05TestAttemptsAndResultsE27StartAgainResumesTheSameAttempt"/>
+    <testcase name="The resumed attempt does not expose correct answers" time="0.005" classname="05TestAttemptsAndResultsE27StartAgainResumesTheSameAttempt"/>
+    <testcase name="Same attempt" time="0.005" classname="05TestAttemptsAndResultsE27StartAgainResumesTheSameAttempt"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E16 Admin changes the duration of a started test (409)" id="6483b228-533d-40ce-84c1-b7860879cef9" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="05TestAttemptsAndResultsE16AdminChangesTheDurationOfAStartedTest409"/>
+    <testcase name="Error envelope: code, message, details" time="0.005" classname="05TestAttemptsAndResultsE16AdminChangesTheDurationOfAStartedTest409"/>
+    <testcase name="Status is 409" time="0.005" classname="05TestAttemptsAndResultsE16AdminChangesTheDurationOfAStartedTest409"/>
+    <testcase name="Error code is TEST_LOCKED" time="0.005" classname="05TestAttemptsAndResultsE16AdminChangesTheDurationOfAStartedTest409"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E30 Result while the attempt runs" id="c0128533-fb27-4e73-ae53-e90da7924268" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="05TestAttemptsAndResultsE30ResultWhileTheAttemptRuns"/>
+    <testcase name="Success envelope has data" time="0.005" classname="05TestAttemptsAndResultsE30ResultWhileTheAttemptRuns"/>
+    <testcase name="Status is 200" time="0.005" classname="05TestAttemptsAndResultsE30ResultWhileTheAttemptRuns"/>
+    <testcase name="Only the status and deadline" time="0.005" classname="05TestAttemptsAndResultsE30ResultWhileTheAttemptRuns"/>
+    <testcase name="The running result does not expose correct answers" time="0.005" classname="05TestAttemptsAndResultsE30ResultWhileTheAttemptRuns"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E28 Submit with a score field (400)" id="97c7d3be-80dd-413b-b97a-41e86fba51d3" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="05TestAttemptsAndResultsE28SubmitWithAScoreField400"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="05TestAttemptsAndResultsE28SubmitWithAScoreField400"/>
+    <testcase name="Status is 400" time="0.002" classname="05TestAttemptsAndResultsE28SubmitWithAScoreField400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.002" classname="05TestAttemptsAndResultsE28SubmitWithAScoreField400"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E28 Submit an answer from another test (400)" id="0a1fd755-6255-40cb-9319-c240dab395ee" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="05TestAttemptsAndResultsE28SubmitAnAnswerFromAnotherTest400"/>
+    <testcase name="Error envelope: code, message, details" time="0.005" classname="05TestAttemptsAndResultsE28SubmitAnAnswerFromAnotherTest400"/>
+    <testcase name="Status is 400" time="0.005" classname="05TestAttemptsAndResultsE28SubmitAnAnswerFromAnotherTest400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.005" classname="05TestAttemptsAndResultsE28SubmitAnAnswerFromAnotherTest400"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E28 Submit the same question twice (400)" id="bdb815df-73e6-4198-9915-46c2af277e9b" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="05TestAttemptsAndResultsE28SubmitTheSameQuestionTwice400"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="05TestAttemptsAndResultsE28SubmitTheSameQuestionTwice400"/>
+    <testcase name="Status is 400" time="0.002" classname="05TestAttemptsAndResultsE28SubmitTheSameQuestionTwice400"/>
+    <testcase name="Error code is VALIDATION_ERROR" time="0.002" classname="05TestAttemptsAndResultsE28SubmitTheSameQuestionTwice400"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E28 Submit two right answers and one wrong" id="49c6b0c7-0691-4297-be21-360db3cbab4c" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.009">
+    <testcase name="Response has an X-Request-Id" time="0.009" classname="05TestAttemptsAndResultsE28SubmitTwoRightAnswersAndOneWrong"/>
+    <testcase name="Success envelope has data" time="0.009" classname="05TestAttemptsAndResultsE28SubmitTwoRightAnswersAndOneWrong"/>
+    <testcase name="Status is 200" time="0.009" classname="05TestAttemptsAndResultsE28SubmitTwoRightAnswersAndOneWrong"/>
+    <testcase name="Scored on the server: 2 of 3, 67%" time="0.009" classname="05TestAttemptsAndResultsE28SubmitTwoRightAnswersAndOneWrong"/>
+    <testcase name="Review shows the chosen and the correct options" time="0.009" classname="05TestAttemptsAndResultsE28SubmitTwoRightAnswersAndOneWrong"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E28 Submit again (409)" id="b501d0ce-dbd1-4b43-9b74-2e473bba389f" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="05TestAttemptsAndResultsE28SubmitAgain409"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="05TestAttemptsAndResultsE28SubmitAgain409"/>
+    <testcase name="Status is 409" time="0.003" classname="05TestAttemptsAndResultsE28SubmitAgain409"/>
+    <testcase name="Error code is ATTEMPT_ALREADY_COMPLETED" time="0.003" classname="05TestAttemptsAndResultsE28SubmitAgain409"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E27 Start the finished test again (409)" id="cd103212-8626-44ee-9656-d37a1e5c27b1" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="05TestAttemptsAndResultsE27StartTheFinishedTestAgain409"/>
+    <testcase name="Error envelope: code, message, details" time="0.005" classname="05TestAttemptsAndResultsE27StartTheFinishedTestAgain409"/>
+    <testcase name="Status is 409" time="0.005" classname="05TestAttemptsAndResultsE27StartTheFinishedTestAgain409"/>
+    <testcase name="Error code is ATTEMPT_ALREADY_COMPLETED" time="0.005" classname="05TestAttemptsAndResultsE27StartTheFinishedTestAgain409"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E30 Result with correct answers" id="1984233e-bd58-43da-a974-d0c9f70de18f" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="05TestAttemptsAndResultsE30ResultWithCorrectAnswers"/>
+    <testcase name="Success envelope has data" time="0.006" classname="05TestAttemptsAndResultsE30ResultWithCorrectAnswers"/>
+    <testcase name="Status is 200" time="0.006" classname="05TestAttemptsAndResultsE30ResultWithCorrectAnswers"/>
+    <testcase name="Finished result, 2 of 3" time="0.006" classname="05TestAttemptsAndResultsE30ResultWithCorrectAnswers"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E30 Result of an unknown attempt (404)" id="fd3c984a-b0c5-44f0-bad3-fa7f064ef1fd" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="Response has an X-Request-Id" time="0.006" classname="05TestAttemptsAndResultsE30ResultOfAnUnknownAttempt404"/>
+    <testcase name="Error envelope: code, message, details" time="0.006" classname="05TestAttemptsAndResultsE30ResultOfAnUnknownAttempt404"/>
+    <testcase name="Status is 404" time="0.006" classname="05TestAttemptsAndResultsE30ResultOfAnUnknownAttempt404"/>
+    <testcase name="Error code is NOT_FOUND" time="0.006" classname="05TestAttemptsAndResultsE30ResultOfAnUnknownAttempt404"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E30 Result read by the admin (403)" id="7a42b4fb-c198-400e-bb3f-adcabb5591fc" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="Response has an X-Request-Id" time="0.003" classname="05TestAttemptsAndResultsE30ResultReadByTheAdmin403"/>
+    <testcase name="Error envelope: code, message, details" time="0.003" classname="05TestAttemptsAndResultsE30ResultReadByTheAdmin403"/>
+    <testcase name="Status is 403" time="0.003" classname="05TestAttemptsAndResultsE30ResultReadByTheAdmin403"/>
+    <testcase name="Error code is FORBIDDEN" time="0.003" classname="05TestAttemptsAndResultsE30ResultReadByTheAdmin403"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E29 History" id="46880ca2-eb4b-485a-9acf-a4671a5d9ac1" timestamp="2026-12-04T17:46:28.348Z" tests="5" failures="0" errors="0" time="0.009">
+    <testcase name="Response has an X-Request-Id" time="0.009" classname="05TestAttemptsAndResultsE29History"/>
+    <testcase name="Success envelope has data" time="0.009" classname="05TestAttemptsAndResultsE29History"/>
+    <testcase name="Status is 200" time="0.009" classname="05TestAttemptsAndResultsE29History"/>
+    <testcase name="List with paging meta" time="0.009" classname="05TestAttemptsAndResultsE29History"/>
+    <testcase name="The submitted attempt is listed" time="0.009" classname="05TestAttemptsAndResultsE29History"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E23 Progress after the test" id="33989412-436b-4125-88a8-aea67b954f51" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="05TestAttemptsAndResultsE23ProgressAfterTheTest"/>
+    <testcase name="Success envelope has data" time="0.007" classname="05TestAttemptsAndResultsE23ProgressAfterTheTest"/>
+    <testcase name="Status is 200" time="0.007" classname="05TestAttemptsAndResultsE23ProgressAfterTheTest"/>
+    <testcase name="Progress 1 of 1, 100%" time="0.007" classname="05TestAttemptsAndResultsE23ProgressAfterTheTest"/>
+  </testsuite>
+  <testsuite name="05 Test attempts and results / E24 Dashboard after the test" id="d5700d92-9d49-4978-ba1f-eb02823dfc89" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="05TestAttemptsAndResultsE24DashboardAfterTheTest"/>
+    <testcase name="Success envelope has data" time="0.007" classname="05TestAttemptsAndResultsE24DashboardAfterTheTest"/>
+    <testcase name="Status is 200" time="0.007" classname="05TestAttemptsAndResultsE24DashboardAfterTheTest"/>
+    <testcase name="One completed test in the latest results" time="0.007" classname="05TestAttemptsAndResultsE24DashboardAfterTheTest"/>
+  </testsuite>
+  <testsuite name="06 Admin dashboard / E19 Platform statistics" id="7c15e2d6-c9ce-489a-9398-5714b2595d14" timestamp="2026-12-04T17:46:28.348Z" tests="8" failures="0" errors="0" time="0.018">
+    <testcase name="Response has an X-Request-Id" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Success envelope has data" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Status is 200" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Has totals, recentEnrollments, recentSubmissions" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Totals are counts" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Latest enrollment is this student in this course" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Latest submission is this test, 2 of 3" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+    <testcase name="Names only, no emails" time="0.018" classname="06AdminDashboardE19PlatformStatistics"/>
+  </testsuite>
+  <testsuite name="06 Admin dashboard / E12 Enrolled students" id="9be5c648-b943-41b1-b0ec-8f2dce43b206" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="Response has an X-Request-Id" time="0.007" classname="06AdminDashboardE12EnrolledStudents"/>
+    <testcase name="Success envelope has data" time="0.007" classname="06AdminDashboardE12EnrolledStudents"/>
+    <testcase name="Status is 200" time="0.007" classname="06AdminDashboardE12EnrolledStudents"/>
+    <testcase name="The student is enrolled" time="0.007" classname="06AdminDashboardE12EnrolledStudents"/>
+  </testsuite>
+  <testsuite name="06 Admin dashboard / E19 Statistics as a student (403)" id="d0e5af07-2b3c-4532-a4cf-ed067ff9d977" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="Response has an X-Request-Id" time="0.002" classname="06AdminDashboardE19StatisticsAsAStudent403"/>
+    <testcase name="Error envelope: code, message, details" time="0.002" classname="06AdminDashboardE19StatisticsAsAStudent403"/>
+    <testcase name="Status is 403" time="0.002" classname="06AdminDashboardE19StatisticsAsAStudent403"/>
+    <testcase name="Error code is FORBIDDEN" time="0.002" classname="06AdminDashboardE19StatisticsAsAStudent403"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E09 Disable the course" id="806d8358-245a-458c-b121-c8e478058f9b" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.008">
+    <testcase name="Response has an X-Request-Id" time="0.008" classname="07DisableAndCleanUpE09DisableTheCourse"/>
+    <testcase name="Success envelope has data" time="0.008" classname="07DisableAndCleanUpE09DisableTheCourse"/>
+    <testcase name="Status is 200" time="0.008" classname="07DisableAndCleanUpE09DisableTheCourse"/>
+    <testcase name="Disabled" time="0.008" classname="07DisableAndCleanUpE09DisableTheCourse"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E20 Catalogue no longer lists it" id="767d166d-4f93-43e9-ab1a-badb82505e14" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="07DisableAndCleanUpE20CatalogueNoLongerListsIt"/>
+    <testcase name="Success envelope has data" time="0.005" classname="07DisableAndCleanUpE20CatalogueNoLongerListsIt"/>
+    <testcase name="Status is 200" time="0.005" classname="07DisableAndCleanUpE20CatalogueNoLongerListsIt"/>
+    <testcase name="Not in the catalogue" time="0.005" classname="07DisableAndCleanUpE20CatalogueNoLongerListsIt"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E21 Enrolled student still sees it as unavailable" id="8652bd65-796a-4b5f-ab41-0c733c1acee1" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="Response has an X-Request-Id" time="0.009" classname="07DisableAndCleanUpE21EnrolledStudentStillSeesItAsUnavailable"/>
+    <testcase name="Success envelope has data" time="0.009" classname="07DisableAndCleanUpE21EnrolledStudentStillSeesItAsUnavailable"/>
+    <testcase name="Status is 200" time="0.009" classname="07DisableAndCleanUpE21EnrolledStudentStillSeesItAsUnavailable"/>
+    <testcase name="available is false" time="0.009" classname="07DisableAndCleanUpE21EnrolledStudentStillSeesItAsUnavailable"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E17 Delete the test" id="6a0d2c40-f6e4-4b0d-a3b9-733c854c7ed3" timestamp="2026-12-04T17:46:28.348Z" tests="3" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="07DisableAndCleanUpE17DeleteTheTest"/>
+    <testcase name="204 has no body" time="0.005" classname="07DisableAndCleanUpE17DeleteTheTest"/>
+    <testcase name="Status is 204" time="0.005" classname="07DisableAndCleanUpE17DeleteTheTest"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E10 Delete the course" id="c77bd565-caed-401d-a874-c29321a6acce" timestamp="2026-12-04T17:46:28.348Z" tests="3" failures="0" errors="0" time="0.005">
+    <testcase name="Response has an X-Request-Id" time="0.005" classname="07DisableAndCleanUpE10DeleteTheCourse"/>
+    <testcase name="204 has no body" time="0.005" classname="07DisableAndCleanUpE10DeleteTheCourse"/>
+    <testcase name="Status is 204" time="0.005" classname="07DisableAndCleanUpE10DeleteTheCourse"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E08 Get the deleted course (404)" id="72be1525-0bc9-4338-baa4-dc704704d3e7" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Response has an X-Request-Id" time="0.004" classname="07DisableAndCleanUpE08GetTheDeletedCourse404"/>
+    <testcase name="Error envelope: code, message, details" time="0.004" classname="07DisableAndCleanUpE08GetTheDeletedCourse404"/>
+    <testcase name="Status is 404" time="0.004" classname="07DisableAndCleanUpE08GetTheDeletedCourse404"/>
+    <testcase name="Error code is NOT_FOUND" time="0.004" classname="07DisableAndCleanUpE08GetTheDeletedCourse404"/>
+  </testsuite>
+  <testsuite name="07 Disable and clean up / E29 History keeps the result" id="1b3a2d27-c32c-449f-9b1b-315d9bbae794" timestamp="2026-12-04T17:46:28.348Z" tests="4" failures="0" errors="0" time="0.008">
+    <testcase name="Response has an X-Request-Id" time="0.008" classname="07DisableAndCleanUpE29HistoryKeepsTheResult"/>
+    <testcase name="Success envelope has data" time="0.008" classname="07DisableAndCleanUpE29HistoryKeepsTheResult"/>
+    <testcase name="Status is 200" time="0.008" classname="07DisableAndCleanUpE29HistoryKeepsTheResult"/>
+    <testcase name="Result still listed with its titles" time="0.008" classname="07DisableAndCleanUpE29HistoryKeepsTheResult"/>
+  </testsuite>
+</testsuites>

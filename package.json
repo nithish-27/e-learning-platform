@@ -29,7 +29,8 @@
     "format:check": "prettier --check .",
     "db:indexes": "npm run db:indexes -w @elearn/api",
     "db:seed": "npm run db:seed -w @elearn/api",
-    "docs:openapi": "npm run docs:openapi -w @elearn/api"
+    "docs:openapi": "npm run docs:openapi -w @elearn/api",
+    "postman:build": "node scripts/postman-collection.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

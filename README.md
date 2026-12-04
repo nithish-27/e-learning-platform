@@ -96,7 +96,8 @@ packages/
   shared/              Zod schemas and constants (@elearn/shared)
 e2e/                   Playwright browser journeys
 docs/                  Architecture, API and database documentation, plans, screenshots
-docs/api/              OpenAPI file and Postman collection
+docs/api/              OpenAPI file
+postman/               Postman collection, environment and upload fixture
 reports/               Generated test, coverage and API testing reports
 scripts/               Report generators
 docker-compose.yml     Local MongoDB
@@ -242,13 +243,13 @@ Test reports:
 
 ## API documentation and Swagger
 
-| Resource                                                            | Location                                                                                                                                                                             |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| API documentation (every endpoint, with examples, errors and rules) | [docs/api-documentation.md](docs/api-documentation.md)                                                                                                                               |
-| Interactive reference (Swagger/OpenAPI UI)                          | http://localhost:4000/api/docs                                                                                                                                                       |
-| OpenAPI 3.1 document                                                | http://localhost:4000/api/openapi.json, and the committed copy [docs/api/openapi.json](docs/api/openapi.json)                                                                        |
-| Postman collection and environment                                  | [docs/api/elearning.postman_collection.json](docs/api/elearning.postman_collection.json), [docs/api/elearning.postman_environment.json](docs/api/elearning.postman_environment.json) |
-| Database schema                                                     | [docs/database-schema.md](docs/database-schema.md)                                                                                                                                   |
+| Resource                                                            | Location                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API documentation (every endpoint, with examples, errors and rules) | [docs/api-documentation.md](docs/api-documentation.md)                                                                                                                                                                                                                                   |
+| Interactive reference (Swagger/OpenAPI UI)                          | http://localhost:4000/api/docs                                                                                                                                                                                                                                                           |
+| OpenAPI 3.1 document                                                | http://localhost:4000/api/openapi.json, and the committed copy [docs/api/openapi.json](docs/api/openapi.json)                                                                                                                                                                            |
+| Postman collection, environment and guide                           | [postman/E-Learning-Platform.postman_collection.json](postman/E-Learning-Platform.postman_collection.json), [postman/E-Learning-Platform.postman_environment.json](postman/E-Learning-Platform.postman_environment.json), [docs/postman-testing-guide.md](docs/postman-testing-guide.md) |
+| Database schema                                                     | [docs/database-schema.md](docs/database-schema.md)                                                                                                                                                                                                                                       |
 
 Using the interactive reference:
 
@@ -258,7 +259,7 @@ Using the interactive reference:
 
 The document is built in `apps/api/src/docs/openapi.js` from the same Zod schemas the routes validate with, and `apps/api/test/openapi.test.js` checks every example in it against its schema. After changing an endpoint, update that file and run `npm run docs:openapi`.
 
-To use Postman, import the two files, set `adminEmail` and `adminPassword` in the environment, and run the folders in order. If your Postman does not send the `Secure` refresh cookie to `http://localhost`, the refresh and logout requests answer 401 and 204; everything else still runs.
+To use Postman, import the collection and environment from `postman/`, set `adminEmail` and `adminPassword`, and run the collection in order. [docs/postman-testing-guide.md](docs/postman-testing-guide.md) explains setup, authentication, the run order and running it from the command line.
 
 ![API reference](docs/screenshots/api-reference.png)
 

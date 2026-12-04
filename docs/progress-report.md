@@ -223,7 +223,7 @@ Branch `docs/delivery` (stacked on `feat/qa`).
 | T-097 | `README.md`: requirements, setup, run, mock mode, tests, API files, production notes, layout |
 | T-098 (P1) | `docs/database.md` (now `docs/database-schema.md`): collections, fields, rules, indexes, relationships |
 | T-104 | `docs/ai-usage.md` updated for modules 2 to 8; test report and handover below |
-| T-105 | `docs/api/elearning.postman_collection.json` and `elearning.postman_environment.json`: every endpoint in run order, ids and tokens saved between requests, no credentials stored |
+| T-105 | `docs/api/elearning.postman_collection.json` and `elearning.postman_environment.json` (since replaced by `postman/E-Learning-Platform.postman_collection.json` and its environment): every endpoint in run order, ids and tokens saved between requests, no credentials stored |
 | T-106 | `docs/test-report.md`: 73 test cases, 72 Pass, 1 Not run (TC-PLT-06) |
 | T-107 | `docs/screenshots/`: 18 screenshots of the admin and student journeys at 1280 and 360 px, demo data only |
 | T-089 (P1, from module 7) | `e2e/journeys.spec.js`: TC-INT-01 in Playwright; `playwright.config.js` accepts an optional `PLAYWRIGHT_CHROMIUM_PATH` |

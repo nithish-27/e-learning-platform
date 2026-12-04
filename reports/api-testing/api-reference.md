@@ -1,6 +1,6 @@
 # API reference
 
-Generated 2026-12-04T17:40:12.059Z by `npm run api:test:report`. Endpoint list and rules from the contract table in `docs/system-architecture.md`; request schemas and documented responses from the OpenAPI document (`docs/api/openapi.json`, built from the same Zod schemas the routes validate with); every example below is a real request and response recorded while the API tests ran against the running server. Tokens, cookies and passwords are replaced with placeholders.
+Generated 2026-12-04T17:48:17.632Z by `npm run api:test:report`. Endpoint list and rules from the contract table in `docs/system-architecture.md`; request schemas and documented responses from the OpenAPI document (`docs/api/openapi.json`, built from the same Zod schemas the routes validate with); every example below is a real request and response recorded while the API tests ran against the running server. Tokens, cookies and passwords are replaced with placeholders.
 
 All paths except `/api/health` are under `/api/v1`. Success bodies are `{ data }` or `{ data, meta }`; errors are `{ error: { code, message, details } }`.
 

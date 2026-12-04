@@ -10,7 +10,7 @@ How the project is tested, how to run each suite, where the reports go and how t
 | Backend               | Routes through Express in the same process (supertest), services, models and database rules, password hashing, tokens, scoring, error mapping                                                                    | Vitest, supertest, MongoDB                                                                | `apps/api/test/*.test.js`, `apps/api/src/**/*.test.js` |
 | API (HTTP)            | Every contract endpoint (E01 to E31) called over HTTP on the real server process: success, validation, ids, auth, roles, duplicates, business rules, error envelopes, rate limits                                 | Vitest and `fetch` against `node apps/api/src/server.js`                                  | `apps/api/api-tests/*.api.test.js`                      |
 | End-to-end            | Admin and student journeys in a real browser                                                                                                                                                                      | Playwright                                                                                | `e2e/`                                                  |
-| Postman (manual tool) | All 31 endpoints in order, plus negative and security cases                                                                                                                                                       | Postman                                                                                   | `docs/api/elearning.postman_collection.json`            |
+| Postman | All 31 endpoints as admin and student journeys, with 369 assertions: validation, auth, roles, ids, duplicates, scoring, answer secrecy (see [postman-testing-guide.md](postman-testing-guide.md)) | Postman or Newman | `postman/E-Learning-Platform.postman_collection.json` |
 
 No tool was added for this setup: Vitest, Testing Library, MSW, supertest and `@vitest/coverage-v8` were already dependencies.
 
@@ -119,7 +119,6 @@ Every command exits with a non-zero code when a test fails or a coverage thresho
 | `endpoint-results.json`    | Per-endpoint results: documented, implemented, tested, counts, statuses                                                                                |
 | `calls.jsonl`              | Every recorded HTTP call: test, endpoint, request (secrets replaced), expected and actual status, response, duration                                  |
 | `api-test-cases.csv`       | Test case sheet for the HTTP suite                                                                                                                     |
-| `postman-run.txt`          | Output of the last Postman collection run                                                                                                              |
 
 The summary, the sheets and the API report are built only from the results files of the run. If a suite did not run, the summary says "no results"; nothing is filled in by hand except `apps/api/api-tests/FINDINGS.md`, which the API report includes under its own heading as investigation notes.
 

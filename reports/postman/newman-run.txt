@@ -1,0 +1,652 @@
+newman
+
+E-Learning Platform API
+
+❏ 00 Setup and health
+↳ E31 Health check
+  GET http://localhost:4100/api/health [200 OK, 1.06kB, 23ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Database is connected
+
+❏ 01 Authentication
+↳ E02 Login as admin
+  POST http://localhost:4100/api/v1/auth/login [200 OK, 1.7kB, 83ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Has accessToken, user
+  ✓  User is the admin
+  ✓  Access token is a JWT
+  ✓  Refresh cookie is HttpOnly, Secure, SameSite=Strict and scoped to /api/v1/auth
+
+↳ E05 Current user (admin)
+  GET http://localhost:4100/api/v1/auth/me [200 OK, 1.16kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Has id, name, email, role
+  ✓  Role is admin
+
+↳ E01 Register a student
+  POST http://localhost:4100/api/v1/auth/register [201 Created, 1.29kB, 28ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 201
+  ✓  Has id, name, email, role
+  ✓  Always a student
+  ✓  Email stored lowercased
+  ✓  No password or hash returned
+
+↳ E01 Register with the same email (409)
+  POST http://localhost:4100/api/v1/auth/register [409 Conflict, 1.31kB, 33ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 409
+  ✓  Error code is EMAIL_TAKEN
+  ✓  details name the email field
+
+↳ E01 Register with invalid fields and a role (400)
+  POST http://localhost:4100/api/v1/auth/register [400 Bad Request, 1.49kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+  ✓  Each problem is listed in details
+
+↳ E02 Login with a wrong password (401)
+  POST http://localhost:4100/api/v1/auth/login [401 Unauthorized, 1.25kB, 31ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 401
+  ✓  Error code is INVALID_CREDENTIALS
+
+↳ E02 Login with a missing password (400)
+  POST http://localhost:4100/api/v1/auth/login [400 Bad Request, 1.33kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E02 Login as the student
+  POST http://localhost:4100/api/v1/auth/login [200 OK, 1.72kB, 29ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  User is a student
+  ✓  Refresh cookie is HttpOnly, Secure, SameSite=Strict and scoped to /api/v1/auth
+
+↳ E05 Current user (student)
+  GET http://localhost:4100/api/v1/auth/me [200 OK, 1.18kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Role is student
+
+↳ E05 Current user without a token (401)
+  GET http://localhost:4100/api/v1/auth/me [401 Unauthorized, 1.13kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 401
+  ✓  Error code is UNAUTHENTICATED
+
+↳ E05 Current user with a tampered token (401)
+  GET http://localhost:4100/api/v1/auth/me [401 Unauthorized, 1.13kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 401
+  ✓  Error code is UNAUTHENTICATED
+
+↳ E03 Refresh without an Origin header (403)
+  POST http://localhost:4100/api/v1/auth/refresh [403 Forbidden, 1.15kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is ORIGIN_NOT_ALLOWED
+
+↳ E03 Refresh the student session
+  POST http://localhost:4100/api/v1/auth/refresh [200 OK, 1.72kB, 13ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Has accessToken, user
+  ✓  Refresh cookie is HttpOnly, Secure, SameSite=Strict and scoped to /api/v1/auth
+  ✓  Refresh token rotated
+
+↳ E04 Log out
+  POST http://localhost:4100/api/v1/auth/logout [204 No Content, 1.06kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  204 has no body
+  ✓  Status is 204
+  ✓  Cookie cleared
+
+↳ E03 Refresh after logout (401)
+  POST http://localhost:4100/api/v1/auth/refresh [401 Unauthorized, 1.24kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 401
+  ✓  Error code is UNAUTHENTICATED
+
+❏ 02 Course management (admin)
+↳ E07 Create a course
+  POST http://localhost:4100/api/v1/admin/courses [201 Created, 1.34kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 201
+  ✓  Has id, title, description, status, thumbnailUrl, enrolledCount, createdAt, updatedAt
+  ✓  New course has no students and no thumbnail
+
+↳ E07 Create a course with invalid fields (400)
+  POST http://localhost:4100/api/v1/admin/courses [400 Bad Request, 1.35kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+  ✓  details list title, description and status
+
+↳ E07 Create a course as a student (403)
+  POST http://localhost:4100/api/v1/admin/courses [403 Forbidden, 1.14kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is FORBIDDEN
+
+↳ E07 Create a course without a token (401)
+  POST http://localhost:4100/api/v1/admin/courses [401 Unauthorized, 1.13kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 401
+  ✓  Error code is UNAUTHENTICATED
+
+↳ E06 List courses
+  GET http://localhost:4100/api/v1/admin/courses?page=1&pageSize=20 [200 OK, 1.38kB, 11ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  Contains the new course
+
+↳ E06 List courses with pageSize over 100 (400)
+  GET http://localhost:4100/api/v1/admin/courses?pageSize=101 [400 Bad Request, 1.21kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E08 Get the course
+  GET http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa [200 OK, 1.33kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Same course
+
+↳ E08 Get a course with a malformed id (400)
+  GET http://localhost:4100/api/v1/admin/courses/not-an-id [400 Bad Request, 1.18kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E08 Get an unknown course (404)
+  GET http://localhost:4100/api/v1/admin/courses/0123456789abcdef01234567 [404 Not Found, 1.13kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 404
+  ✓  Error code is NOT_FOUND
+
+↳ E09 Update the description
+  PATCH http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa [200 OK, 1.33kB, 14ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Description changed
+
+↳ E09 Update with an empty body (400)
+  PATCH http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa [400 Bad Request, 1.19kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E11 Upload the thumbnail
+[200 OK, 1.37kB, 62ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Stored as a WebP under /uploads/courses
+
+↳ E11 Upload without a file (400)
+  PUT http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa/thumbnail [400 Bad Request, 1.15kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is INVALID_FILE
+
+↳ E12 Enrolled students (none yet)
+  GET http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa/students [200 OK, 1.09kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  No students yet
+
+❏ 03 Test management (admin)
+↳ E14 Create a test
+  POST http://localhost:4100/api/v1/admin/tests [201 Created, 1.35kB, 8ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 201
+  ✓  Created inactive with no questions
+
+↳ E14 Create a test with duration 0 (400)
+  POST http://localhost:4100/api/v1/admin/tests [400 Bad Request, 1.23kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E14 Create a test for an unknown course (404)
+  POST http://localhost:4100/api/v1/admin/tests [404 Not Found, 1.13kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 404
+  ✓  Error code is NOT_FOUND
+
+↳ E16 Activate a test without questions (409)
+  PATCH http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [409 Conflict, 1.15kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 409
+  ✓  Error code is TEST_INCOMPLETE
+
+↳ E18 Save questions with two correct options (400)
+  PUT http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab/questions [400 Bad Request, 1.22kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E18 Save three questions
+  PUT http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab/questions [200 OK, 2.17kB, 12ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Three questions with ids
+  ✓  Admin view includes the correct answers
+
+↳ E16 Activate the test
+  PATCH http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [200 OK, 2.17kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Active and complete
+
+↳ E16 Deactivate the test
+  PATCH http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [200 OK, 2.17kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Inactive
+
+↳ E16 Rename and reactivate
+  PATCH http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [200 OK, 2.17kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Active again
+
+↳ E16 Change the course of a test (400)
+  PATCH http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [400 Bad Request, 1.24kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E13 List tests of the course
+  GET http://localhost:4100/api/v1/admin/tests?courseId=6b12fc74ceadef2f8f680baa [200 OK, 1.37kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  One test, without questions
+
+↳ E15 Get the test
+  GET http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [200 OK, 2.17kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Has the three questions
+
+↳ E13 List tests as a student (403)
+  GET http://localhost:4100/api/v1/admin/tests [403 Forbidden, 1.14kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is FORBIDDEN
+
+↳ E14 Create a draft test to delete
+  POST http://localhost:4100/api/v1/admin/tests [201 Created, 1.35kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 201
+
+↳ E17 Delete the draft test
+  DELETE http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bc2 [204 No Content, 937B, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  204 has no body
+  ✓  Status is 204
+  ✓  No body
+
+↳ E15 Get the deleted test (404)
+  GET http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bc2 [404 Not Found, 1.13kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 404
+  ✓  Error code is NOT_FOUND
+
+❏ 04 Student and enrollment
+↳ E20 Browse the catalogue
+  GET http://localhost:4100/api/v1/courses?pageSize=100 [200 OK, 1.32kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  The new course is listed, not enrolled
+  ✓  Catalogue cards have no admin fields
+
+↳ E21 Course details before enrolling
+  GET http://localhost:4100/api/v1/courses/6b12fc74ceadef2f8f680baa [200 OK, 1.3kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Not enrolled, no progress
+
+↳ E26 Open a test before enrolling (403)
+  GET http://localhost:4100/api/v1/tests/6b12fc75ceadef2f8f680bab [403 Forbidden, 1.14kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is NOT_ENROLLED
+
+↳ E22 Enroll in the course
+  POST http://localhost:4100/api/v1/courses/6b12fc74ceadef2f8f680baa/enrollments [201 Created, 1.13kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 201
+  ✓  Has courseId, enrolledAt
+  ✓  Enrolled in this course
+
+↳ E22 Enroll again (409)
+  POST http://localhost:4100/api/v1/courses/6b12fc74ceadef2f8f680baa/enrollments [409 Conflict, 1.15kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 409
+  ✓  Error code is ALREADY_ENROLLED
+
+↳ E22 Enroll in an unknown course (404)
+  POST http://localhost:4100/api/v1/courses/0123456789abcdef01234567/enrollments [404 Not Found, 1.13kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 404
+  ✓  Error code is NOT_FOUND
+
+↳ E22 Enroll as the admin (403)
+  POST http://localhost:4100/api/v1/courses/6b12fc74ceadef2f8f680baa/enrollments [403 Forbidden, 1.14kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is FORBIDDEN
+
+↳ E23 My courses with progress
+  GET http://localhost:4100/api/v1/me/courses [200 OK, 1.32kB, 8ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  Progress 0 of 1 before the test
+
+↳ E21 Course details after enrolling
+  GET http://localhost:4100/api/v1/courses/6b12fc74ceadef2f8f680baa [200 OK, 1.34kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Enrolled, available, with progress
+
+↳ E24 Student dashboard
+  GET http://localhost:4100/api/v1/me/dashboard [200 OK, 1.25kB, 9ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Has enrolledCount, completedTests, courses, latestResults
+  ✓  One course, no results yet
+
+❏ 05 Test attempts and results
+↳ E25 Available tests
+  GET http://localhost:4100/api/v1/me/tests [200 OK, 1.33kB, 10ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  The test is available and not started
+  ✓  The list does not expose correct answers
+  ✓  No questions in the list
+
+↳ E26 Test summary
+  GET http://localhost:4100/api/v1/tests/6b12fc75ceadef2f8f680bab [200 OK, 1.29kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  10 minutes, 3 questions, not started
+
+↳ E27 Start the test
+  POST http://localhost:4100/api/v1/tests/6b12fc75ceadef2f8f680bab/attempts [201 Created, 1.98kB, 13ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 201
+  ✓  Has attemptId, testId, title, startedAt, deadlineAt, serverTime, questions
+  ✓  The running attempt does not expose correct answers
+  ✓  Deadline is start plus 10 minutes
+
+↳ E27 Start again resumes the same attempt
+  POST http://localhost:4100/api/v1/tests/6b12fc75ceadef2f8f680bab/attempts [200 OK, 1.97kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  The resumed attempt does not expose correct answers
+  ✓  Same attempt
+
+↳ E16 Admin changes the duration of a started test (409)
+  PATCH http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [409 Conflict, 1.16kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 409
+  ✓  Error code is TEST_LOCKED
+
+↳ E30 Result while the attempt runs
+  GET http://localhost:4100/api/v1/me/attempts/6b12fc75ceadef2f8f680bc5 [200 OK, 1.19kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Only the status and deadline
+  ✓  The running result does not expose correct answers
+
+↳ E28 Submit with a score field (400)
+  POST http://localhost:4100/api/v1/attempts/6b12fc75ceadef2f8f680bc5/submit [400 Bad Request, 1.19kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E28 Submit an answer from another test (400)
+  POST http://localhost:4100/api/v1/attempts/6b12fc75ceadef2f8f680bc5/submit [400 Bad Request, 1.15kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E28 Submit the same question twice (400)
+  POST http://localhost:4100/api/v1/attempts/6b12fc75ceadef2f8f680bc5/submit [400 Bad Request, 1.2kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 400
+  ✓  Error code is VALIDATION_ERROR
+
+↳ E28 Submit two right answers and one wrong
+  POST http://localhost:4100/api/v1/attempts/6b12fc75ceadef2f8f680bc5/submit [200 OK, 2.28kB, 9ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Scored on the server: 2 of 3, 67%
+  ✓  Review shows the chosen and the correct options
+
+↳ E28 Submit again (409)
+  POST http://localhost:4100/api/v1/attempts/6b12fc75ceadef2f8f680bc5/submit [409 Conflict, 1.15kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 409
+  ✓  Error code is ATTEMPT_ALREADY_COMPLETED
+
+↳ E27 Start the finished test again (409)
+  POST http://localhost:4100/api/v1/tests/6b12fc75ceadef2f8f680bab/attempts [409 Conflict, 1.15kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 409
+  ✓  Error code is ATTEMPT_ALREADY_COMPLETED
+
+↳ E30 Result with correct answers
+  GET http://localhost:4100/api/v1/me/attempts/6b12fc75ceadef2f8f680bc5 [200 OK, 2.28kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Finished result, 2 of 3
+
+↳ E30 Result of an unknown attempt (404)
+  GET http://localhost:4100/api/v1/me/attempts/0123456789abcdef01234567 [404 Not Found, 1.13kB, 6ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 404
+  ✓  Error code is NOT_FOUND
+
+↳ E30 Result read by the admin (403)
+  GET http://localhost:4100/api/v1/me/attempts/6b12fc75ceadef2f8f680bc5 [403 Forbidden, 1.14kB, 3ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is FORBIDDEN
+
+↳ E29 History
+  GET http://localhost:4100/api/v1/me/attempts [200 OK, 1.31kB, 9ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  List with paging meta
+  ✓  The submitted attempt is listed
+
+↳ E23 Progress after the test
+  GET http://localhost:4100/api/v1/me/courses [200 OK, 1.32kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Progress 1 of 1, 100%
+
+↳ E24 Dashboard after the test
+  GET http://localhost:4100/api/v1/me/dashboard [200 OK, 1.47kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  One completed test in the latest results
+
+❏ 06 Admin dashboard
+↳ E19 Platform statistics
+  GET http://localhost:4100/api/v1/admin/stats [200 OK, 1.65kB, 18ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Has totals, recentEnrollments, recentSubmissions
+  ✓  Totals are counts
+  ✓  Latest enrollment is this student in this course
+  ✓  Latest submission is this test, 2 of 3
+  ✓  Names only, no emails
+
+↳ E12 Enrolled students
+  GET http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa/students [200 OK, 1.25kB, 7ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  The student is enrolled
+
+↳ E19 Statistics as a student (403)
+  GET http://localhost:4100/api/v1/admin/stats [403 Forbidden, 1.14kB, 2ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 403
+  ✓  Error code is FORBIDDEN
+
+❏ 07 Disable and clean up
+↳ E09 Disable the course
+  PATCH http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa [200 OK, 1.37kB, 8ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Disabled
+
+↳ E20 Catalogue no longer lists it
+  GET http://localhost:4100/api/v1/courses?pageSize=100 [200 OK, 1.09kB, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Not in the catalogue
+
+↳ E21 Enrolled student still sees it as unavailable
+  GET http://localhost:4100/api/v1/courses/6b12fc74ceadef2f8f680baa [200 OK, 1.34kB, 9ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  available is false
+
+↳ E17 Delete the test
+  DELETE http://localhost:4100/api/v1/admin/tests/6b12fc75ceadef2f8f680bab [204 No Content, 937B, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  204 has no body
+  ✓  Status is 204
+
+↳ E10 Delete the course
+  DELETE http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa [204 No Content, 937B, 5ms]
+  ✓  Response has an X-Request-Id
+  ✓  204 has no body
+  ✓  Status is 204
+
+↳ E08 Get the deleted course (404)
+  GET http://localhost:4100/api/v1/admin/courses/6b12fc74ceadef2f8f680baa [404 Not Found, 1.13kB, 4ms]
+  ✓  Response has an X-Request-Id
+  ✓  Error envelope: code, message, details
+  ✓  Status is 404
+  ✓  Error code is NOT_FOUND
+
+↳ E29 History keeps the result
+  GET http://localhost:4100/api/v1/me/attempts [200 OK, 1.31kB, 8ms]
+  ✓  Response has an X-Request-Id
+  ✓  Success envelope has data
+  ✓  Status is 200
+  ✓  Result still listed with its titles
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               84 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │              168 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │               91 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │              369 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 2.1s                                     │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 23.51kB (approx)                        │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 2ms, max: 83ms, s.d.: 11ms] │
+└──────────────────────────────────────────────────────────────┘

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Project | E-Learning Platform API (`apps/api`) |
-| Date | 2026-12-04T17:40:12.059Z |
+| Date | 2026-12-04T17:48:17.632Z |
 | Environment | node apps/api/src/server.js, NODE_ENV=test, one process per test file on a free local port; MongoDB 8 replica set, database elearn_api_test (dropped and re-created per test file); Node v24.22.3; Linux 6.18.44-fc-v1252 |
 | Test data | Admin seeded with the db:seed function; all other data created through the API; test-only credentials |
 | Contract (source of truth) | `docs/system-architecture.md`, endpoints E01 to E31 |
@@ -646,5 +646,5 @@ These notes are written by hand after investigating each failure and gap seen wh
 | `reports/api-testing/results.json` | Vitest results, machine-readable |
 | `reports/api-testing/calls.jsonl` | Every recorded request and response |
 | `reports/api-testing/api-test-cases.csv` | Test case sheet |
-| `docs/api/elearning.postman_collection.json` | Postman collection (all 31 endpoints plus negative and security cases) |
-| `reports/api-testing/postman-run.txt` | Output of the last collection run against a running server |
+| `postman/E-Learning-Platform.postman_collection.json` | Postman collection (all 31 endpoints, admin and student journeys, negative and security cases) |
+| `reports/postman/newman-run.txt` | Output of the last collection run against a running server |

@@ -6,7 +6,7 @@ The same information in machine-readable form:
 
 - **Interactive reference (Swagger/OpenAPI UI):** http://localhost:4000/api/docs while the API runs in development. It lists every endpoint with schemas and examples, and can send requests after you paste an access token into **Authorize**.
 - **OpenAPI 3.1 file:** [docs/api/openapi.json](api/openapi.json), generated from `apps/api/src/docs/openapi.js` with `npm run docs:openapi`. The live server also serves it at `/api/openapi.json`.
-- **Postman:** [docs/api/elearning.postman_collection.json](api/elearning.postman_collection.json) with [docs/api/elearning.postman_environment.json](api/elearning.postman_environment.json).
+- **Postman:** [postman/E-Learning-Platform.postman_collection.json](../postman/E-Learning-Platform.postman_collection.json) with [postman/E-Learning-Platform.postman_environment.json](../postman/E-Learning-Platform.postman_environment.json); see the [Postman testing guide](postman-testing-guide.md).
 
 ## Contents
 
