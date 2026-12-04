@@ -23,7 +23,8 @@ export function Providers({ children }) {
   return (
     <MantineProvider theme={theme}>
       <ModalsProvider>
-        <Notifications />
+        {/* Bottom toasts covered the sticky save bar; top right covered Logout. */}
+        <Notifications position="top-center" />
         <QueryClientProvider client={queryClient}>
           <AuthProvider>{children}</AuthProvider>
         </QueryClientProvider>

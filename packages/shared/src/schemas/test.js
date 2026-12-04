@@ -16,10 +16,18 @@ export const testCreateSchema = z.strictObject({
   durationMinutes: duration,
 });
 
-export const testUpdateSchema = z.strictObject({
-  title: text('Title', 3, 120).optional(),
-  durationMinutes: duration.optional(),
-  status: z.enum([TEST_STATUS.ACTIVE, TEST_STATUS.INACTIVE]).optional(),
+export const testUpdateSchema = z
+  .strictObject({
+    title: text('Title', 3, 120).optional(),
+    durationMinutes: duration.optional(),
+    status: z.enum([TEST_STATUS.ACTIVE, TEST_STATUS.INACTIVE]).optional(),
+  })
+  .refine((value) => Object.keys(value).length > 0, { message: 'Send at least one field.' });
+
+export const testListQuerySchema = z.strictObject({
+  courseId: idSchema.optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  pageSize: z.coerce.number().int().min(1).max(LIMITS.MAX_PAGE_SIZE).default(LIMITS.PAGE_SIZE),
 });
 
 const optionSchema = z.strictObject({

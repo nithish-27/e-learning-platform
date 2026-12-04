@@ -89,3 +89,30 @@ Progress (T-080, T-081) is module 6. Until then E21 and E23 return `{ completed:
 - Browser: admin creates an enabled course with an image, roster shows "No students enrolled"; a new student registers, opens the catalogue, enrolls (toast), sees the "Enrolled" badge and the course under My courses; the admin roster then lists the student. No page errors.
 
 **Remaining issues**: none for this module.
+
+## Module 4: Test authoring (T-058 to T-066)
+
+Branch `feat/tests` (stacked on `feat/enrollment`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-058 | `tests` model with embedded questions and options: 0 to 100 questions, 2 to 6 options, exactly one correct, whole-minute duration 1 to 300, immutable `courseId`, `{courseId, status}` index |
+| T-059 | Shared `testUpdateSchema` now needs at least one field; `testListQuerySchema` added |
+| T-060 | E13 list (aggregation with `$size`, no question text, course title, status and `courseDeleted`), E14 create (inactive; 404 for unknown or deleted course), E15 view with answers, E16 update, E17 soft delete |
+| T-061 | E18 replace questions: ids kept on edit, unknown or repeated ids give 400 with the field path, filter `hasAttempts: false` (409 `TEST_LOCKED`), an active test cannot be emptied (409 `TEST_INCOMPLETE`); 1 MB parser on this route only |
+| T-062 | Activation filters on `questions.0` existing; one conditional update, then a re-read picks 404 or 409; the whole request fails together |
+| T-063 to T-065 | Existing screens verified against the real API |
+| T-066 | `apps/api/test/tests.test.js`: TC-TST-01 to 07; the lock of TC-TST-08 with the flag set directly (the full case runs with real attempts in module 5) |
+
+**UI fix**: notifications moved from bottom-right to top-center (`apps/web/src/app/providers.jsx`). At the bottom they covered the question builder's sticky Save and Activate bar, and hovering a toast pauses its timer; top-right would cover Logout.
+
+**Files changed**: `packages/shared/src/schemas/test.js`, `apps/api/src/modules/tests/`, `apps/api/src/routes/admin.router.js`, `apps/api/src/app.js`, `apps/api/src/db/models.js`, `apps/api/test/{helpers,tests.test}.js`, `apps/web/src/app/providers.jsx`.
+
+**Tests performed**
+
+- `npm test`: API 45 passed (7 files), web 8 passed. Lint and format check pass.
+- Browser: test form refuses duration 0 with the shared message; create leads to the builder; saving a question with no correct option shows "Mark exactly one option as correct."; two questions saved; Activate turns the test active. No page errors.
+
+**Remaining issues**: none for this module.

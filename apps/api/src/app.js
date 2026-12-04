@@ -51,6 +51,8 @@ export function createApp({ env, logger, docsRouter, rateLimits: overrides }) {
   if (isProduction) app.use(express.static(webDist));
 
   app.use('/api', createLimiter({ limit: rateLimits.general }));
+  // A full test of 100 questions needs more than 100 kB; the global parser then skips it.
+  app.put('/api/v1/admin/tests/:id/questions', express.json({ limit: '1mb' }));
   app.use('/api', express.json({ limit: '100kb' }), cookieParser());
 
   app.get('/api/health', (req, res) => {

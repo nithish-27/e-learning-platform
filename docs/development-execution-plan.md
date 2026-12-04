@@ -12,7 +12,7 @@ Updated as each module is finished. "Done" means implemented, tested and verifie
 | Authentication and roles | B04, B05 | T-023 to T-039 | Done | `feat/auth` |
 | Course management | B06 | T-040 to T-048 | Done (T-048 P1 not added) | `feat/courses` |
 | Enrollment and roster | B07 | T-049 to T-057 | Done (progress values arrive in module 6) | `feat/enrollment` |
-| Test authoring | B08 | T-058 to T-066 | Not started | |
+| Test authoring | B08 | T-058 to T-066 | Done | `feat/tests` |
 | Test taking and results | B09, B10 | T-067 to T-079 | Not started | |
 | Progress and dashboards | B11 | T-080 to T-086 | Not started | |
 | Integration and QA | B12 | T-087 to T-095 | Not started | |
@@ -776,10 +776,10 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 | [x] A03 `/admin/courses/new` | `CourseForm`, `ImageUpload` | E07, E11 | Form | Save, cancel | Loader; none; field and file errors; toast or upload warning | A | One column | T-046 |
 | [x] A04 `/admin/courses/:courseId/edit` | `CourseForm` | E08, E09, E11 | Query, form | Save, replace image | Skeleton; none; errors, 404; toast | A | One column | T-046 |
 | [x] A05 `/admin/courses/:courseId` | Summary, `EnrolledStudentsTable` | E08, E09, E10, E12 | Query, page | Edit, toggle, delete | Skeleton; "No students enrolled"; retry; toast | A | Stacked | T-056 |
-| [ ] A06 `/admin/tests` | `DataTable`, course filter | E13, E16, E17, E06 | Query, filter and page in URL | New, edit, questions, toggle, delete | Skeleton; "No tests yet"; retry; toast, incomplete reason | A | Table scrolls | T-063, T-065 |
-| [ ] A07 `/admin/tests/new` | `TestForm` | E06, E14 | Form | Create | Loader; "Create a course first"; errors; to builder | A | One column | T-063 |
-| [ ] A08 `/admin/tests/:testId/edit` | `TestForm` | E15, E16, E17 | Query, form | Save, toggle, delete | Skeleton; none; errors, locked; toast | A | One column | T-063, T-065 |
-| [ ] A09 `/admin/tests/:testId/questions` | `QuestionEditor`, `QuestionCard` | E15, E16, E18 | Form lists | Add, remove, mark correct, save, activate | Skeleton; "Add the first question"; per-question, locked; toast | A | Cards stack, sticky save | T-064, T-065 |
+| [x] A06 `/admin/tests` | `DataTable`, course filter | E13, E16, E17, E06 | Query, filter and page in URL | New, edit, questions, toggle, delete | Skeleton; "No tests yet"; retry; toast, incomplete reason | A | Table scrolls | T-063, T-065 |
+| [x] A07 `/admin/tests/new` | `TestForm` | E06, E14 | Form | Create | Loader; "Create a course first"; errors; to builder | A | One column | T-063 |
+| [x] A08 `/admin/tests/:testId/edit` | `TestForm` | E15, E16, E17 | Query, form | Save, toggle, delete | Skeleton; none; errors, locked; toast | A | One column | T-063, T-065 |
+| [x] A09 `/admin/tests/:testId/questions` | `QuestionEditor`, `QuestionCard` | E15, E16, E18 | Form lists | Add, remove, mark correct, save, activate | Skeleton; "Add the first question"; per-question, locked; toast | A | Cards stack, sticky save | T-064, T-065 |
 
 ### 9.4 Student screens
 
@@ -813,7 +813,7 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 - [x] Course APIs (T-040 to T-042, T-055)
 - [x] File upload (T-043, T-044)
 - [x] Enrollment APIs (T-049 to T-052)
-- [ ] Test management APIs (T-058 to T-062)
+- [x] Test management APIs (T-058 to T-062)
 - [ ] Test attempt APIs (T-067 to T-072)
 - [ ] Result APIs (T-073)
 - [ ] Dashboard APIs (T-080 to T-082, T-084)
@@ -837,12 +837,12 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 | [x] E10 | `DELETE /admin/courses/:id` | Courses | Bearer; Admin | id | 204 | Soft delete | 404 | set deletedAt | T-042 | TC-CRS-08, 09 |
 | [x] E11 | `PUT /admin/courses/:id/thumbnail` | Courses | Bearer; Admin | multipart `thumbnail` | 200 AdminCourse | Re-encode to WebP | 400, 404, 413 | update path; files | T-043, T-044 | TC-CRS-03, 04 |
 | [x] E12 | `GET /admin/courses/:id/students` | Courses | Bearer; Admin | id, page | 200 Student[] | Name, email, date only | 404 | find enrollments, populate | T-055 | TC-CRS-10 |
-| [ ] E13 | `GET /admin/tests` | Tests | Bearer; Admin | courseId, page | 200 TestRow[] | No question text in list | 400 | aggregate tests | T-060 | TC-TST-02 |
-| [ ] E14 | `POST /admin/tests` | Tests | Bearer; Admin | courseId, title, durationMinutes | 201 AdminTest | Created inactive | 404 | insert tests | T-059, T-060 | TC-TST-01, 06 |
-| [ ] E15 | `GET /admin/tests/:id` | Tests | Bearer; Admin | id | 200 AdminTest | Includes correct answers | 404 | find test | T-060 | TC-TST-02 |
-| [ ] E16 | `PATCH /admin/tests/:id` | Tests | Bearer; Admin | title, durationMinutes, status | 200 AdminTest | Duration locked; activation needs a question | 404, 409 | conditional update | T-060, T-062 | TC-TST-06 to 08 |
-| [ ] E17 | `DELETE /admin/tests/:id` | Tests | Bearer; Admin | id | 204 | Soft delete | 404 | set deletedAt | T-060 | TC-TST-02 |
-| [ ] E18 | `PUT /admin/tests/:id/questions` | Tests | Bearer; Admin | questions[] | 200 AdminTest | Locked after first attempt; one correct | 400, 404, 409, 413 | conditional update | T-061 | TC-TST-03 to 05, 08 |
+| [x] E13 | `GET /admin/tests` | Tests | Bearer; Admin | courseId, page | 200 TestRow[] | No question text in list | 400 | aggregate tests | T-060 | TC-TST-02 |
+| [x] E14 | `POST /admin/tests` | Tests | Bearer; Admin | courseId, title, durationMinutes | 201 AdminTest | Created inactive | 404 | insert tests | T-059, T-060 | TC-TST-01, 06 |
+| [x] E15 | `GET /admin/tests/:id` | Tests | Bearer; Admin | id | 200 AdminTest | Includes correct answers | 404 | find test | T-060 | TC-TST-02 |
+| [x] E16 | `PATCH /admin/tests/:id` | Tests | Bearer; Admin | title, durationMinutes, status | 200 AdminTest | Duration locked; activation needs a question | 404, 409 | conditional update | T-060, T-062 | TC-TST-06 to 08 |
+| [x] E17 | `DELETE /admin/tests/:id` | Tests | Bearer; Admin | id | 204 | Soft delete | 404 | set deletedAt | T-060 | TC-TST-02 |
+| [x] E18 | `PUT /admin/tests/:id/questions` | Tests | Bearer; Admin | questions[] | 200 AdminTest | Locked after first attempt; one correct | 400, 404, 409, 413 | conditional update | T-061 | TC-TST-03 to 05, 08 |
 | [ ] E19 | `GET /admin/stats` | Dashboard | Bearer; Admin | none | 200 Stats | Expire first; names only | none | counts and two queries | T-084 | TC-DASH-01 to 04 |
 | [x] E20 | `GET /courses` | Courses | Bearer; Student | page | 200 CourseCard[] | Enabled, non-deleted | none | find courses and own enrollments | T-050 | TC-STU-01 |
 | [x] E21 | `GET /courses/:id` | Courses | Bearer; Student | id | 200 CourseDetail | Disabled visible only if enrolled | 404 | find course, enrollment, progress | T-050, T-081 | TC-STU-02 |
@@ -870,7 +870,7 @@ Field rules are in ARCH 6.4. Do not copy them into code from memory: read that s
 | [x] | `refreshTokens` | T-024 | T-011 | hash only | unique `tokenHash`; `familyId`; TTL `expiresAt` | Indexes exist |
 | [x] | `courses` | T-040 | T-023 | lengths, status enum, default disabled | `{status, deletedAt}` | Bad status rejected |
 | [x] | `enrollments` | T-049 | T-040 | refs required | **unique `{studentId, courseId}`**; `{courseId}`; `{enrolledAt:-1}` | Duplicate rejected |
-| [ ] | `tests` with embedded questions and options | T-058 | T-040 | 0 to 100 questions, 2 to 6 options, one correct, duration 1 to 300 | `{courseId, status}` | Two correct options rejected |
+| [x] | `tests` with embedded questions and options | T-058 | T-040 | 0 to 100 questions, 2 to 6 options, one correct, duration 1 to 300 | `{courseId, status}` | Two correct options rejected |
 | [ ] | `attempts` with embedded answers | T-067 | T-058 | status enum | **unique `{studentId, testId}`**; `{testId}`; `{submittedAt:-1}`; `{status, deadlineAt}` | Duplicate rejected |
 | [ ] | Relationships and references | In each service | models | Existence and not-deleted checks | none | Deleted course refused for new test and enrollment |
 | [ ] | Index script | T-034 | models | `autoIndex` off in production | creates, never drops | `npm run db:indexes` is repeatable |
@@ -1043,7 +1043,7 @@ list them under Known limitations.
 - [x] B03: TC-PLT-03 to 05, 07
 - [x] B04, B05: TC-AUTH-01 to 12 automated; 13 checked in a browser; 14, 15 in Integration and QA
 - [x] B06, B07: TC-CRS-01 to 10, TC-STU-01 to 06
-- [ ] B08: TC-TST-01 to 07
+- [x] B08: TC-TST-01 to 07
 - [ ] B09, B10: TC-ATT-01 to 16, TC-TST-08, concurrent-start test
 - [ ] B11: TC-STU-07 to 09, TC-DASH-01 to 05
 - [ ] B12: TC-INT-01 to 03, TC-PLT-01, 02, role matrix, full re-run (TC-PLT-06 only if T-094 is done)
@@ -1275,12 +1275,12 @@ M = mandatory per the project brief.
 | FR-C4 | View enrolled courses | STU | T-052, T-054 | E23 | S04 | TC-STU-06 | Done |
 | FR-C5 | View basic learning progress | STU | T-080, T-081, T-086 | E21, E23, E24 | S01, S03, S04 | TC-STU-07, 08 | Not started |
 | FR-C6 | Access personal dashboard | STU | T-082, T-083 | E24 | S01 | TC-STU-09 | Not started |
-| FR-D1 | Create and manage online tests | TST | T-058, T-060, T-063, T-065, T-066 | E13 to E17 | A06, A07, A08 | TC-TST-01, 02 | Not started |
-| FR-D2 | Add multiple-choice questions | TST | T-059, T-061, T-064 | E15, E18 | A09 | TC-TST-03, 08 | Not started |
-| FR-D3 | Add multiple answer options per question | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-04 | Not started |
-| FR-D4 | Define the correct answer | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-05 | Not started |
+| FR-D1 | Create and manage online tests | TST | T-058, T-060, T-063, T-065, T-066 | E13 to E17 | A06, A07, A08 | TC-TST-01, 02 | Done |
+| FR-D2 | Add multiple-choice questions | TST | T-059, T-061, T-064 | E15, E18 | A09 | TC-TST-03, 08 | Done |
+| FR-D3 | Add multiple answer options per question | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-04 | Done |
+| FR-D4 | Define the correct answer | TST | T-058, T-064 | E15, E18 | A09 | TC-TST-05 | Done |
 | FR-D5 | Set the test duration | TST, ATT | T-063, T-068, T-072, T-075 | E14, E16, E27, E28 | A07, A08, S06 | TC-TST-06, TC-ATT-12, 14 | Not started |
-| FR-D6 | Activate or deactivate tests | TST | T-062, T-065 | E16 | A06, A08, A09 | TC-TST-07 | Not started |
+| FR-D6 | Activate or deactivate tests | TST | T-062, T-065 | E16 | A06, A08, A09 | TC-TST-07 | Done |
 | FR-D7 | Student: view available tests | ATT | T-069, T-074 | E25, E26 | S05 | TC-ATT-01, 16 | Not started |
 | FR-D8 | Attend an online test | ATT | T-070, T-075 | E27 | S06 | TC-ATT-02, 03, 15 | Not started |
 | FR-D9 | Select answers for each question | ATT | T-075, T-079 | E28 | S06 | TC-ATT-13 | Not started |

@@ -64,3 +64,21 @@ export async function makeCourse(overrides = {}) {
     createdBy,
   });
 }
+
+export const question = (n = 1, correct = 0) => ({
+  text: `Question ${n}`,
+  options: [0, 1, 2].map((i) => ({ text: `Option ${n}.${i}`, isCorrect: i === correct })),
+});
+
+export async function makeTest(overrides = {}) {
+  const { Test } = await import('../src/modules/tests/test.model.js');
+  const courseId = overrides.courseId ?? (await makeCourse())._id;
+  return Test.create({
+    title: 'Functions quiz',
+    durationMinutes: 15,
+    status: 'active',
+    questions: [question(1, 0), question(2, 1)],
+    ...overrides,
+    courseId,
+  });
+}
