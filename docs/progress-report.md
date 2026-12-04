@@ -210,3 +210,35 @@ Branch `feat/qa` (stacked on `feat/dashboards`).
 - `npm audit` reports one critical advisory in `cross-spawn` 7.0.6, reached through `argon2` → `cross-env`. It affects Windows only when spawning commands; the API never runs it. The fixed release was published on 2026-11-29, and the repository's `min-release-age=7` policy blocks it until 2026-12-06. Run `npm audit fix` after that date.
 - In the browser console, a visitor's page load logs one 401 from the session-restore refresh. This is the expected answer for "no session", not an error in the app.
 - P1 tasks T-089 (Playwright in the repository), T-091 (coverage) and T-094 (`explain()` check) are not done.
+
+## Module 8: Documentation and delivery (T-096 to T-109)
+
+Branch `docs/delivery` (stacked on `feat/qa`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-096 | `apps/api/src/docs/openapi.js` documents all 31 endpoints (request schemas are the shared Zod schemas; response schemas follow the serializers), served at `/api/docs` outside production and exported to `docs/api/openapi.json` with `npm run docs:openapi`. A test checks that E01 to E31 are all present |
+| T-097 | `README.md`: requirements, setup, run, mock mode, tests, API files, production notes, layout |
+| T-098 (P1) | `docs/database.md`: collections, fields, rules, indexes, relationships |
+| T-104 | `docs/ai-usage.md` updated for modules 2 to 8; test report and handover below |
+| T-105 | `docs/api/elearning.postman_collection.json` and `elearning.postman_environment.json`: every endpoint in run order, ids and tokens saved between requests, no credentials stored |
+| T-106 | `docs/test-report.md`: 73 test cases, 72 Pass, 1 Not run (TC-PLT-06) |
+| T-107 | `docs/screenshots/`: 18 screenshots of the admin and student journeys at 1280 and 360 px, demo data only |
+| T-089 (P1, from module 7) | `e2e/journeys.spec.js`: TC-INT-01 in Playwright; `playwright.config.js` accepts an optional `PLAYWRIGHT_CHROMIUM_PATH` |
+| T-109 | Clean-clone check, secrets scan and link check (below). Repository access for the assessor is blocked: branches could not be pushed |
+| T-099 to T-103, T-108 (P1/P2) | Not done: no deployment, no demo data script |
+
+**Defect found and fixed**: the Inter font's contextual alternates drew `->` in quiz text as an arrow. `apps/web/src/app/global.css` turns them off for body text and inputs.
+
+**Tests performed**
+
+- `npm test`: API 175 passed, web 9 passed. Lint, format check and build pass. `npm run test:e2e`: 3 passed.
+- The Postman collection ran in order against the local API: 33 requests, 36 of 36 assertions passed (with a local runner; `newman` could not be downloaded in this session).
+- A `<script>` course title and an `<img onerror>` description render as text with no dialog (TC-PLT-07, manual part).
+
+**Remaining issues**
+
+- GitHub push is refused (403): the Claude GitHub App has no access to `nithish-27/e-learning-platform`, so no branch is on GitHub and no pull request exists.
+- See the known issues in `docs/test-report.md`.

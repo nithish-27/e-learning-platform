@@ -16,7 +16,7 @@ Updated as each module is finished. "Done" means implemented, tested and verifie
 | Test taking and results | B09, B10 | T-067 to T-079 | Done (T-079 P1 checked in a browser, not automated) | `feat/attempts` |
 | Progress and dashboards | B11 | T-080 to T-086 | Done | `feat/dashboards` |
 | Integration and QA | B12 | T-087 to T-095 | Done (P1 T-089, T-091, T-094 not automated; see progress report) | `feat/qa` |
-| Documentation and delivery | B13, B14 | T-096 to T-109 | Not started | |
+| Documentation and delivery | B13, B14 | T-096 to T-109 | Done except publishing: branches not pushed (GitHub access, see progress report); P1 deployment tasks T-099 to T-103 and T-108 not done | `docs/delivery` |
 
 This plan says **what to do, in what order, and how to check it**. It does not repeat the design: for how, see [system-architecture.md](system-architecture.md) ("ARCH" below; endpoints `E01` to `E31` are in ARCH section 7).
 
@@ -1310,7 +1310,7 @@ M = mandatory per the project brief.
 | TR-B4 | Request validation | PLT | T-013, T-017 | All with input | none | TC-PLT-03, 07 | Done |
 | TR-B5 | Centralized error handling | PLT | T-014 | All | none | TC-PLT-04 | Done |
 | TR-B6 | Secure API development | PLT | T-003, T-009, T-017, T-092 | All | none | TC-PLT-04, 07, TC-AUTH-06 | Done |
-| TR-D1 | Proper schema and relationships (MongoDB chosen) | PLT | T-011, T-023, T-040, T-049, T-058, T-067, T-098 | All | none | TC-PLT-06 | Not started |
+| TR-D1 | Proper schema and relationships (MongoDB chosen) | PLT | T-011, T-023, T-040, T-049, T-058, T-067, T-098 | All | none | TC-PLT-06 | Done |
 | TR-D2 | Data validation | PLT | T-013, T-058 | All | none | TC-PLT-03, TC-TST-05 | Done |
 | TR-D3 | No duplicate records | PLT | T-023, T-034, T-049, T-067 | E01, E22, E27 | none | TC-AUTH-02, TC-STU-04, TC-ATT-06 | Done |
 | TR-D4 | Data consistency | PLT | T-006, T-042, T-061, T-071, T-088 | All | none | TC-TST-08, TC-INT-03 | Done |
@@ -1324,16 +1324,16 @@ M = mandatory per the project brief.
 | SR-7 | Protect against unauthorized data access | STU, ATT | T-052, T-073, T-078, T-100 | E23, E24, E29, E30 | none | TC-ATT-08, 10, TC-STU-06 | Done |
 | SR-8 | Credentials in environment variables | PLT | T-001, T-008, T-016, T-101 | none | none | TC-PLT-05 | Done |
 | SR-9 | Handle authentication tokens securely | AUTH | T-028, T-030, T-035 | E02, E03, E04 | none | TC-AUTH-07, 08 | Done |
-| NF-1 | AI-first development: AI tools for planning, code, debugging, tests | PLT | T-010, T-104 | none | none | Review of `docs/ai-usage.md` | Not started |
-| NF-2 | Write test cases and deliver working software | PLT | T-019, T-089, T-095, T-103, T-104 | All | none | TC-INT-01 | Not started |
-| AD-1 | Frontend and backend source | Delivery | T-004, T-005, T-109 | none | none | Clean clone runs | Not started |
-| AD-2 | Database models or schema | Delivery | T-023, T-040, T-049, T-058, T-067 | none | none | Index tests | Not started |
-| AD-3 | API documentation | Delivery | T-096 | none | none | Every endpoint listed | Not started |
-| AD-4 | Postman collection or API test documentation | Delivery | T-105 | none | none | Import and run | Not started |
-| AD-5 | Test cases and results | Delivery | T-106 | none | none | Report reviewed | Not started |
-| AD-6 | README | Delivery | T-097 | none | none | Follow it from a clean clone | Not started |
-| AD-7 | AI prompts and workflow | Delivery | T-010, T-104 | none | none | Required contents present | Not started |
-| AD-8 | GitHub repository link | Delivery | T-001, T-109 | none | none | Link opens for the assessor | Not started |
-| AD-9 | Screenshots or demo video | Delivery | T-107 | none | none | Both journeys shown | Not started |
+| NF-1 | AI-first development: AI tools for planning, code, debugging, tests | PLT | T-010, T-104 | none | none | Review of `docs/ai-usage.md` | Done |
+| NF-2 | Write test cases and deliver working software | PLT | T-019, T-089, T-095, T-103, T-104 | All | none | TC-INT-01 | Done |
+| AD-1 | Frontend and backend source | Delivery | T-004, T-005, T-109 | none | none | Clean clone runs | Done |
+| AD-2 | Database models or schema | Delivery | T-023, T-040, T-049, T-058, T-067 | none | none | Index tests | Done |
+| AD-3 | API documentation | Delivery | T-096 | none | none | Every endpoint listed | Done |
+| AD-4 | Postman collection or API test documentation | Delivery | T-105 | none | none | Import and run | Done |
+| AD-5 | Test cases and results | Delivery | T-106 | none | none | Report reviewed | Done |
+| AD-6 | README | Delivery | T-097 | none | none | Follow it from a clean clone | Done |
+| AD-7 | AI prompts and workflow | Delivery | T-010, T-104 | none | none | Required contents present | Done |
+| AD-8 | GitHub repository link | Delivery | T-001, T-109 | none | none | Link opens for the assessor | Blocked (GitHub App has no access; push refused) |
+| AD-9 | Screenshots or demo video | Delivery | T-107 | none | none | Both journeys shown | Done |
 
 Coverage check (by script): every row has at least one task and a verification method, and every source requirement has a P0 task. Weak points: FR-C5 rests on assumption U-02; requirements marked "Review" and the AD rows are verified by review, not by a test ID; 10 test cases are run by hand unless P1 automation is done.
