@@ -14,5 +14,14 @@ export default defineConfig({
       UPLOAD_DIR: path.join(os.tmpdir(), 'elearn-test-uploads'),
     },
     fileParallelism: false,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.js'],
+      // Entry points that only wire things together and start a process.
+      exclude: ['src/**/*.test.js', 'src/server.js', 'src/docs/export.js', 'src/db/syncIndexes.js'],
+      reportsDirectory: '../../reports/api/coverage',
+      reporter: ['text', 'html', 'json-summary', 'lcov'],
+      thresholds: { statements: 88, branches: 80, functions: 90, lines: 88 },
+    },
   },
 });

@@ -12,6 +12,7 @@ export default [
       'uploads/',
       'docs/',
       'playwright-report/',
+      'reports/',
       '**/mockServiceWorker.js',
     ],
   },

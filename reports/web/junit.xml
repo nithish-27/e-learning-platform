@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="136" failures="0" errors="0" time="33.828503054">
+    <testsuite name="src/app/app.test.jsx" timestamp="2026-12-04T13:49:50.398Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="2.540521518">
+        <testcase classname="src/app/app.test.jsx" name="rules &gt; honours only return paths inside the own area" time="0.002083941">
+        </testcase>
+        <testcase classname="src/app/app.test.jsx" name="rules &gt; counts down against server time and stops at zero" time="0.000418476">
+        </testcase>
+        <testcase classname="src/app/app.test.jsx" name="rules &gt; asks for a course and for exactly one correct option" time="0.004399013">
+        </testcase>
+        <testcase classname="src/app/app.test.jsx" name="workflows &gt; explains a rate-limited session restore instead of blaming the network" time="0.238648322">
+        </testcase>
+        <testcase classname="src/app/app.test.jsx" name="workflows &gt; sends a visitor to login, returns them, and forbids the other role" time="0.591020955">
+        </testcase>
+        <testcase classname="src/app/app.test.jsx" name="workflows &gt; lets a student take a test and see the result" time="0.704052142">
+        </testcase>
+        <testcase classname="src/app/app.test.jsx" name="workflows &gt; validates the course form and creates a course for an admin" time="0.990792575">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/components/components.test.jsx" timestamp="2026-12-04T13:49:50.400Z" hostname="vm" tests="19" failures="0" errors="0" skipped="0" time="0.360544532">
+        <testcase classname="src/components/components.test.jsx" name="StatusBadge &gt; labels not_started as &quot;Not started&quot;" time="0.080796407">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StatusBadge &gt; labels in_progress as &quot;In progress&quot;" time="0.009913804">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StatusBadge &gt; labels submitted as &quot;Submitted&quot;" time="0.00615021">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StatusBadge &gt; labels expired as &quot;Expired&quot;" time="0.006795097">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StatusBadge &gt; labels unavailable as &quot;Unavailable&quot;" time="0.007493138">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="ProgressBar &gt; shows completed of total with an accessible bar" time="0.041323608">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="ProgressBar &gt; says there are no tests when the total is zero" time="0.007005448">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StateBoundary &gt; shows a loading status" time="0.013613918">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StateBoundary &gt; shows not found for 404" time="0.029708521">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StateBoundary &gt; shows the error with a working Retry" time="0.037696236">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StateBoundary &gt; shows the empty message and action" time="0.007593117">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="StateBoundary &gt; renders its children on success" time="0.003625944">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="Pager &gt; is hidden for a single page" time="0.00656616">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="Pager &gt; changes page" time="0.030576311">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="Pager &gt; offers page 1 when the page is past the end" time="0.017300459">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="ReviewOption &gt; marks a wrong choice and the correct one in text, not only colour" time="0.013266466">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="ReviewOption &gt; combines both marks when the choice was right" time="0.006446876">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="countdown &gt; computes seconds left from the server deadline and clock offset" time="0.000420088">
+        </testcase>
+        <testcase classname="src/components/components.test.jsx" name="countdown &gt; renders the clock and announces thresholds" time="0.025540648">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/auth/auth.test.jsx" timestamp="2026-12-04T13:49:50.403Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="3.511334266">
+        <testcase classname="src/features/auth/auth.test.jsx" name="login &gt; renders the form with a link to registration" time="0.29825181">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="login &gt; shows field errors for an empty form without calling the API" time="0.109135114">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="login &gt; rejects wrong credentials with one generic message and clears the password" time="0.319034647">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="login &gt; sends a student to the student dashboard" time="0.375652382">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="login &gt; sends an admin to the admin dashboard" time="0.31147888">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="login &gt; explains a server failure in a banner" time="0.335705142">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="registration &gt; validates name, email and password length" time="0.243064218">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="registration &gt; creates an account and sends the user to login with the email filled in" time="0.376166774">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="registration &gt; puts a duplicate email error under the email field" time="0.415713292">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; restores a session from the refresh cookie" time="0.054201788">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; sends a visitor from a protected page to login and back after logging in" time="0.27983592">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; redirects a logged-in user away from login" time="0.051644542">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; shows the 403 page when a student opens an admin page" time="0.044347207">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; shows the 403 page when an admin opens a student page" time="0.056337526">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; shows the not-found page for an unknown path" time="0.031890892">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; sends / to the dashboard of the role" time="0.048513114">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; logs out and returns to login" time="0.12576356">
+        </testcase>
+        <testcase classname="src/features/auth/auth.test.jsx" name="session and protected routes &gt; offers Retry when the server cannot be reached during restore" time="0.025371234">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/courses/courses.test.jsx" timestamp="2026-12-04T13:49:50.406Z" hostname="vm" tests="22" failures="0" errors="0" skipped="0" time="9.736902442">
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; lists courses with status, enrolled count and actions" time="0.516684892">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; shows skeletons while loading" time="0.087694209">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; shows the empty state with a create action" time="0.083063066">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; shows an error with Retry when loading fails" time="1.072469849">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; enables a disabled course without confirmation" time="0.16242581">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; asks before disabling, and keeps the course when cancelled" time="0.170174114">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; disables after confirmation" time="0.232288744">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course list &gt; deletes a course after confirmation" time="0.247198024">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course form &gt; validates title and description before sending" time="0.30333847">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course form &gt; creates a disabled course by default and opens it" time="0.616517645">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course form &gt; shows server field errors under the field" time="0.374242508">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course form &gt; keeps Save disabled until something changes, then saves an edit" time="0.465412096">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course detail &gt; shows the description and the enrolled students" time="0.092560592">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course detail &gt; shows the empty roster message" time="0.080367014">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course detail &gt; shows not-found for an unknown course" time="0.056851061">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="course detail &gt; returns to the list after deleting from the detail page" time="0.20713085">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="thumbnail, paging and unsaved changes &gt; rejects an image of the wrong type before uploading" time="0.110588311">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="thumbnail, paging and unsaved changes &gt; rejects an image larger than 2 MB" time="0.124963959">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="thumbnail, paging and unsaved changes &gt; uploads a chosen image with the save and shows a preview" time="0.158982925">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="thumbnail, paging and unsaved changes &gt; keeps the course saved when only the image upload fails" time="4.075892665">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="thumbnail, paging and unsaved changes &gt; asks before leaving a form with unsaved changes" time="0.333636146">
+        </testcase>
+        <testcase classname="src/features/courses/courses.test.jsx" name="thumbnail, paging and unsaved changes &gt; pages through the list with the page number in the URL" time="0.153052269">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/student/student.test.jsx" timestamp="2026-12-04T13:49:50.411Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="3.834374428">
+        <testcase classname="src/features/student/student.test.jsx" name="catalogue &gt; lists enabled courses only, marking the enrolled one" time="0.48197412">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="catalogue &gt; shows the empty state" time="0.078244305">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="catalogue &gt; shows a network error with Retry, and Retry recovers" time="1.144378507">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="course detail and enrollment &gt; shows progress and a link to tests for an enrolled course" time="0.098679183">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="course detail and enrollment &gt; enrolls in a course and then shows the enrolled state" time="0.117387374">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="course detail and enrollment &gt; refreshes to the enrolled state when the server says already enrolled" time="0.120722935">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="course detail and enrollment &gt; explains when the course disappeared before enrolling" time="0.105076654">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="course detail and enrollment &gt; hides a disabled course from a student who is not enrolled" time="0.056294895">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="my courses &gt; lists enrolled courses with progress" time="0.123825768">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="my courses &gt; marks a course that became unavailable" time="0.079596589">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="my courses &gt; shows the empty state with a link to the catalogue" time="0.075980435">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="student dashboard &gt; shows counts, progress and latest results" time="0.165258338">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="student dashboard &gt; greets a new student with the empty state" time="0.073052578">
+        </testcase>
+        <testcase classname="src/features/student/student.test.jsx" name="student dashboard &gt; shows an error when the dashboard fails" time="1.100152837">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/tests/admin/tests-admin.test.jsx" timestamp="2026-12-04T13:49:50.413Z" hostname="vm" tests="21" failures="0" errors="0" skipped="0" time="10.161419843">
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; lists tests with course, question count, duration and status" time="0.561392373">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; filters by course" time="0.210710024">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; shows the empty state" time="0.061341471">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; shows an error with Retry when the list fails" time="1.078972002">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; deactivates after confirmation" time="0.314431211">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; deletes after confirmation" time="0.294524061">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="test list &gt; reports a test that another admin already deleted" time="0.215987599">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="create test &gt; validates course, title and duration" time="0.288779909">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="create test &gt; creates a test and opens its question builder" time="0.414402226">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="create test &gt; asks for a course first when none exist" time="0.054211825">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="edit test &gt; saves a new title" time="0.238272353">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="edit test &gt; locks the duration once students have started" time="0.077850176">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="edit test &gt; cannot activate a test without questions" time="0.06953205">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="edit test &gt; shows not found for an unknown test" time="0.052755093">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="question builder &gt; requires text, option text and exactly one correct option" time="0.221074068">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="question builder &gt; saves questions, then activates the test" time="4.128912439">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="question builder &gt; removes and reorders questions" time="0.318119559">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="question builder &gt; is read-only when students have started the test" time="0.08437608">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="question builder &gt; shows the server error when saving fails" time="0.314833879">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="admin dashboard &gt; shows totals and recent activity" time="0.081745008">
+        </testcase>
+        <testcase classname="src/features/tests/admin/tests-admin.test.jsx" name="admin dashboard &gt; shows an error when statistics fail" time="1.065994481">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/features/tests/student/tests-student.test.jsx" timestamp="2026-12-04T13:49:50.416Z" hostname="vm" tests="17" failures="0" errors="0" skipped="0" time="3.52635062">
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="available tests &gt; lists open tests to start and finished tests to review" time="0.323744013">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="available tests &gt; shows the empty state" time="0.065074446">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="available tests &gt; does not start the test when the dialog is cancelled" time="0.365951415">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; shows the timer and questions without revealing correct answers" time="0.257747756">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; scores a fully correct submission on the server" time="0.354742894">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; warns about unanswered questions and scores them as wrong" time="0.266344241">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; keeps the answers and offers Retry when the server fails" time="0.240672539">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; shows the expired result when time ran out on the server" time="0.2156733">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; does not start the timer when the attempt URL is opened directly" time="0.035340325">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; blocks a second attempt of a finished test" time="0.038863709">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; shows not found for an inactive test" time="0.029049647">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="taking a test &gt; asks to enroll before taking a test of another course" time="0.044099195">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="results and history &gt; shows the score with the student and correct answers" time="0.063377895">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="results and history &gt; shows not found for a result that does not exist" time="0.047186238">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="results and history &gt; lists finished attempts in history" time="0.05590655">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="results and history &gt; shows the empty history" time="0.06016981">
+        </testcase>
+        <testcase classname="src/features/tests/student/tests-student.test.jsx" name="results and history &gt; shows an error when history fails" time="1.053390123">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/apiClient.test.js" timestamp="2026-12-04T13:49:50.418Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.116155021">
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch &gt; throws the error envelope as ApiError" time="0.04628587">
+        </testcase>
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch &gt; returns data and meta, skipping empty query values" time="0.005482195">
+        </testcase>
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch refresh on 401 &gt; refreshes once and retries with the new token" time="0.014517912">
+        </testcase>
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch refresh on 401 &gt; ends the session when the refresh is refused" time="0.005887063">
+        </testcase>
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch refresh on 401 &gt; keeps the session when the refresh fails on the network" time="0.018875463">
+        </testcase>
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch refresh on 401 &gt; never refreshes for a failed login" time="0.013059779">
+        </testcase>
+        <testcase classname="src/lib/apiClient.test.js" name="apiFetch refresh on 401 &gt; treats a non-JSON answer as an error" time="0.004306741">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/errors.test.js" timestamp="2026-12-04T13:49:50.420Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.017001089">
+        <testcase classname="src/lib/errors.test.js" name="errorMessage &gt; explains network failures" time="0.002202037">
+        </testcase>
+        <testcase classname="src/lib/errors.test.js" name="errorMessage &gt; hides server error details" time="0.000539094">
+        </testcase>
+        <testcase classname="src/lib/errors.test.js" name="errorMessage &gt; shows client error messages as sent" time="0.00029248">
+        </testcase>
+        <testcase classname="src/lib/errors.test.js" name="applyFormError &gt; puts each detail under its field and returns the summary" time="0.00144761">
+        </testcase>
+        <testcase classname="src/lib/errors.test.js" name="applyFormError &gt; returns the general message when there are no details" time="0.000676596">
+        </testcase>
+        <testcase classname="src/lib/errors.test.js" name="fieldErrors &gt; returns nothing for valid values" time="0.002627968">
+        </testcase>
+        <testcase classname="src/lib/errors.test.js" name="fieldErrors &gt; keys the first message by dotted path" time="0.000973157">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/lib/format.test.js" timestamp="2026-12-04T13:49:50.421Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.023899295">
+        <testcase classname="src/lib/format.test.js" name="format &gt; formats the clock with and without hours" time="0.002125732">
+        </testcase>
+        <testcase classname="src/lib/format.test.js" name="format &gt; rounds percentages and treats zero questions as 0%" time="0.000756115">
+        </testcase>
+        <testcase classname="src/lib/format.test.js" name="format &gt; pluralises" time="0.000333981">
+        </testcase>
+        <testcase classname="src/lib/format.test.js" name="format &gt; returns an empty string for missing dates" time="0.010659691">
+        </testcase>
+    </testsuite>
+</testsuites>
