@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Project | E-Learning Platform API (`apps/api`) |
-| Date | 2026-12-04T17:48:17.632Z |
+| Date | 2026-12-04T18:53:24.680Z |
 | Environment | node apps/api/src/server.js, NODE_ENV=test, one process per test file on a free local port; MongoDB 8 replica set, database elearn_api_test (dropped and re-created per test file); Node v24.22.3; Linux 6.18.44-fc-v1252 |
 | Test data | Admin seeded with the db:seed function; all other data created through the API; test-only credentials |
 | Contract (source of truth) | `docs/system-architecture.md`, endpoints E01 to E31 |
@@ -18,7 +18,7 @@
 | Skipped | 0 |
 | Pass rate | 100.0% |
 | HTTP requests made | 686 recorded (plus unrecorded bulk requests in the 300-request rate limit test) |
-| Duration | 13.19 s |
+| Duration | 14.44 s |
 
 Every number and example in this report comes from the run above: the tests started the real server, sent the requests over HTTP and recorded each response.
 
@@ -102,59 +102,59 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| creates a student and never returns the password or hash | success | `POST /api/v1/auth/register` 201 → 201 | PASS | 49 ms |
-| refuses an email that exists in any letter case | duplicate | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` – → 409 | PASS | 64 ms |
+| creates a student and never returns the password or hash | success | `POST /api/v1/auth/register` 201 → 201 | PASS | 50 ms |
+| refuses an email that exists in any letter case | duplicate | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` – → 409 | PASS | 63 ms |
 | reports every missing field | validation | `POST /api/v1/auth/register` – → 400 | PASS | 4 ms |
 | rejects a short password, a bad email and a one-letter name | validation | `POST /api/v1/auth/register` – → 400 | PASS | 3 ms |
-| cannot register as an admin: unknown fields such as role are rejected | security | `POST /api/v1/auth/register` – → 400 | PASS | 3 ms |
-| accepts a password of exactly 8 and rejects 129 characters | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` – → 400 | PASS | 28 ms |
-| E01 register allows 10 accounts, then answers 429 | security | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` – → 429 | PASS | 218 ms |
+| cannot register as an admin: unknown fields such as role are rejected | security | `POST /api/v1/auth/register` – → 400 | PASS | 2 ms |
+| accepts a password of exactly 8 and rejects 129 characters | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` – → 400 | PASS | 26 ms |
+| E01 register allows 10 accounts, then answers 429 | security | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/register` – → 429 | PASS | 246 ms |
 
 ### E02 POST /api/v1/auth/login
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| returns an access token, the user and a locked-down refresh cookie | success | `POST /api/v1/auth/login` 200 → 200 | PASS | 65 ms |
-| gives the same 401 for a wrong password and an unknown email | auth | `POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401 | PASS | 65 ms |
-| needs an email and a password | validation | `POST /api/v1/auth/login` – → 400 | PASS | 3 ms |
-| rejects query operators instead of an email | security | `POST /api/v1/auth/login` – → 400 | PASS | 3 ms |
-| E02 login allows 10 attempts, then answers 429 even with the right password | security | `POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 429 | PASS | 277 ms |
+| returns an access token, the user and a locked-down refresh cookie | success | `POST /api/v1/auth/login` 200 → 200 | PASS | 66 ms |
+| gives the same 401 for a wrong password and an unknown email | auth | `POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401 | PASS | 52 ms |
+| needs an email and a password | validation | `POST /api/v1/auth/login` – → 400 | PASS | 2 ms |
+| rejects query operators instead of an email | security | `POST /api/v1/auth/login` – → 400 | PASS | 2 ms |
+| E02 login allows 10 attempts, then answers 429 even with the right password | security | `POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 401<br>`POST /api/v1/auth/login` – → 429 | PASS | 307 ms |
 
 ### E03 POST /api/v1/auth/refresh
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| rotates the cookie and returns a new session; reusing the old one revokes the family | success | `POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/auth/refresh` 200 → 200<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401 | PASS | 65 ms |
-| answers 401 without a cookie and with an unknown one | auth | `POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401 | PASS | 6 ms |
-| refuses a missing or foreign Origin (CSRF guard) | security | `POST /api/v1/auth/refresh` – → 403<br>`POST /api/v1/auth/refresh` – → 403 | PASS | 4 ms |
-| E03 refresh allows 60 requests, then answers 429 | security | `POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 429 | PASS | 93 ms |
+| rotates the cookie and returns a new session; reusing the old one revokes the family | success | `POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/auth/refresh` 200 → 200<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401 | PASS | 51 ms |
+| answers 401 without a cookie and with an unknown one | auth | `POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401 | PASS | 5 ms |
+| refuses a missing or foreign Origin (CSRF guard) | security | `POST /api/v1/auth/refresh` – → 403<br>`POST /api/v1/auth/refresh` – → 403 | PASS | 3 ms |
+| E03 refresh allows 60 requests, then answers 429 | security | `POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 401<br>`POST /api/v1/auth/refresh` – → 429 | PASS | 95 ms |
 
 ### E04 POST /api/v1/auth/logout
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| answers 204, clears the cookie and ends the refresh session | success | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/auth/logout` 204 → 204<br>`POST /api/v1/auth/refresh` – → 401 | PASS | 72 ms |
-| answers 204 when there is no session to end | edge | `POST /api/v1/auth/logout` 204 → 204 | PASS | 2 ms |
-| refuses a foreign Origin | security | `POST /api/v1/auth/logout` – → 403 | PASS | 2 ms |
+| answers 204, clears the cookie and ends the refresh session | success | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/auth/logout` 204 → 204<br>`POST /api/v1/auth/refresh` – → 401 | PASS | 62 ms |
+| answers 204 when there is no session to end | edge | `POST /api/v1/auth/logout` 204 → 204 | PASS | 1 ms |
+| refuses a foreign Origin | security | `POST /api/v1/auth/logout` – → 403 | PASS | 1 ms |
 
 ### E05 GET /api/v1/auth/me
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E05 answers 401 without a token | auth | `GET /api/v1/auth/me` – → 401 | PASS | 4 ms |
-| E05 answers 401 for a token signed with another secret | auth | `GET /api/v1/auth/me` – → 401 | PASS | 5 ms |
+| E05 answers 401 for a token signed with another secret | auth | `GET /api/v1/auth/me` – → 401 | PASS | 6 ms |
 | E05 serves both roles | role | `GET /api/v1/auth/me` 200 → 200<br>`GET /api/v1/auth/me` 200 → 200 | PASS | 9 ms |
-| returns the logged-in user for both roles | success | `POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/auth/me` 200 → 200 | PASS | 32 ms |
-| answers 401 without a token and with a malformed header | auth | `GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401 | PASS | 6 ms |
-| answers 401 for expired, wrongly signed and wrong-audience tokens | security | `POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401 | PASS | 42 ms |
-| answers 401 for a valid token whose user no longer exists | auth | `GET /api/v1/auth/me` – → 401 | PASS | 14 ms |
+| returns the logged-in user for both roles | success | `POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/auth/me` 200 → 200 | PASS | 34 ms |
+| answers 401 without a token and with a malformed header | auth | `GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401 | PASS | 4 ms |
+| answers 401 for expired, wrongly signed and wrong-audience tokens | security | `POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401<br>`GET /api/v1/auth/me` – → 401 | PASS | 37 ms |
+| answers 401 for a valid token whose user no longer exists | auth | `GET /api/v1/auth/me` – → 401 | PASS | 3 ms |
 
 ### E06 GET /api/v1/admin/courses
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E06 answers 401 without a token | auth | `GET /api/v1/admin/courses` – → 401 | PASS | 3 ms |
-| E06 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/courses` – → 401 | PASS | 2 ms |
+| E06 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/courses` – → 401 | PASS | 7 ms |
 | E06 refuses a student with 403 | role | `GET /api/v1/admin/courses` – → 403 | PASS | 2 ms |
 | lists courses, newest first, with enrolled counts and page meta | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/admin/courses?pageSize=2` 200 → 200 | PASS | 25 ms |
 | a page past the end is empty, not an error | edge | `GET /api/v1/admin/courses?page=999` 200 → 200 | PASS | 4 ms |
@@ -164,7 +164,7 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E07 answers 401 without a token | auth | `POST /api/v1/admin/courses` – → 401 | PASS | 3 ms |
-| E07 answers 401 for a token signed with another secret | auth | `POST /api/v1/admin/courses` – → 401 | PASS | 2 ms |
+| E07 answers 401 for a token signed with another secret | auth | `POST /api/v1/admin/courses` – → 401 | PASS | 3 ms |
 | E07 refuses a student with 403 | role | `POST /api/v1/admin/courses` – → 403 | PASS | 2 ms |
 | creates a course, disabled by default, with trimmed text | success | `POST /api/v1/admin/courses` 201 → 201 | PASS | 4 ms |
 | reports missing title and description | validation | `POST /api/v1/admin/courses` – → 400 | PASS | 3 ms |
@@ -177,7 +177,7 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E08 answers 401 without a token | auth | `GET /api/v1/admin/courses/:id` – → 401 | PASS | 2 ms |
-| E08 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/courses/:id` – → 401 | PASS | 6 ms |
+| E08 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/courses/:id` – → 401 | PASS | 2 ms |
 | E08 refuses a student with 403 | role | `GET /api/v1/admin/courses/:id` – → 403 | PASS | 2 ms |
 | returns one course, disabled ones included | success | `POST /api/v1/admin/courses` 201 → 201<br>`GET /api/v1/admin/courses/:id` 200 → 200 | PASS | 7 ms |
 | answers 404 for an unknown id and 400 for a malformed one | not-found | `GET /api/v1/admin/courses/:id` – → 404<br>`GET /api/v1/admin/courses/not-an-id` – → 400 | PASS | 5 ms |
@@ -186,12 +186,12 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E09 answers 401 without a token | auth | `PATCH /api/v1/admin/courses/:id` – → 401 | PASS | 2 ms |
-| E09 answers 401 for a token signed with another secret | auth | `PATCH /api/v1/admin/courses/:id` – → 401 | PASS | 4 ms |
+| E09 answers 401 without a token | auth | `PATCH /api/v1/admin/courses/:id` – → 401 | PASS | 3 ms |
+| E09 answers 401 for a token signed with another secret | auth | `PATCH /api/v1/admin/courses/:id` – → 401 | PASS | 2 ms |
 | E09 refuses a student with 403 | role | `PATCH /api/v1/admin/courses/:id` – → 403 | PASS | 2 ms |
-| edits fields and enables or disables the course | success | `POST /api/v1/admin/courses` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`PATCH /api/v1/admin/courses/:id` 200 → 200 | PASS | 16 ms |
+| edits fields and enables or disables the course | success | `POST /api/v1/admin/courses` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`PATCH /api/v1/admin/courses/:id` 200 → 200 | PASS | 15 ms |
 | needs at least one field and valid values | validation | `POST /api/v1/admin/courses` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` – → 400<br>`PATCH /api/v1/admin/courses/:id` – → 400 | PASS | 8 ms |
-| answers 404 for an unknown or deleted course | not-found | `PATCH /api/v1/admin/courses/:id` – → 404<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`PATCH /api/v1/admin/courses/:id` – → 404 | PASS | 14 ms |
+| answers 404 for an unknown or deleted course | not-found | `PATCH /api/v1/admin/courses/:id` – → 404<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`PATCH /api/v1/admin/courses/:id` – → 404 | PASS | 13 ms |
 
 ### E10 DELETE /api/v1/admin/courses/:id
 
@@ -211,20 +211,20 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E11 answers 401 for a token signed with another secret | auth | `PUT /api/v1/admin/courses/:id/thumbnail` – → 401 | PASS | 2 ms |
 | E11 refuses a student with 403 | role | `PUT /api/v1/admin/courses/:id/thumbnail` – → 403 | PASS | 2 ms |
 | stores the image as an 800 x 450 WebP served under /uploads | success | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` 200 → 200 | PASS | 50 ms |
-| replacing the image removes the previous file | success | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` 200 → 200<br>`PUT /api/v1/admin/courses/:id/thumbnail` 200 → 200 | PASS | 130 ms |
-| rejects a file that is not an image, whatever its declared type | validation | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 400 | PASS | 9 ms |
-| rejects a missing file and the wrong field name | validation | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 400<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 400 | PASS | 18 ms |
-| rejects a file over 2 MB with 413 | edge | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 413 | PASS | 14 ms |
+| replacing the image removes the previous file | success | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` 200 → 200<br>`PUT /api/v1/admin/courses/:id/thumbnail` 200 → 200 | PASS | 125 ms |
+| rejects a file that is not an image, whatever its declared type | validation | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 400 | PASS | 8 ms |
+| rejects a missing file and the wrong field name | validation | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 400<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 400 | PASS | 17 ms |
+| rejects a file over 2 MB with 413 | edge | `POST /api/v1/admin/courses` 201 → 201<br>`PUT /api/v1/admin/courses/:id/thumbnail` – → 413 | PASS | 13 ms |
 | answers 404 for an unknown course | not-found | `PUT /api/v1/admin/courses/:id/thumbnail` – → 404 | PASS | 12 ms |
 
 ### E12 GET /api/v1/admin/courses/:id/students
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E12 answers 401 without a token | auth | `GET /api/v1/admin/courses/:id/students` – → 401 | PASS | 1 ms |
-| E12 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/courses/:id/students` – → 401 | PASS | 3 ms |
-| E12 refuses a student with 403 | role | `GET /api/v1/admin/courses/:id/students` – → 403 | PASS | 1 ms |
-| lists enrolled students with their enrollment date | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/admin/courses/:id/students` 200 → 200 | PASS | 16 ms |
+| E12 answers 401 without a token | auth | `GET /api/v1/admin/courses/:id/students` – → 401 | PASS | 2 ms |
+| E12 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/courses/:id/students` – → 401 | PASS | 2 ms |
+| E12 refuses a student with 403 | role | `GET /api/v1/admin/courses/:id/students` – → 403 | PASS | 2 ms |
+| lists enrolled students with their enrollment date | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/admin/courses/:id/students` 200 → 200 | PASS | 15 ms |
 | an empty roster is an empty list | edge | `POST /api/v1/admin/courses` 201 → 201<br>`GET /api/v1/admin/courses/:id/students` 200 → 200 | PASS | 7 ms |
 | answers 404 for an unknown course | not-found | `GET /api/v1/admin/courses/:id/students` – → 404 | PASS | 3 ms |
 | rejects a malformed id and bad paging | validation | `POST /api/v1/admin/courses` 201 → 201<br>`GET /api/v1/admin/courses/not-an-id/students` – → 400<br>`GET /api/v1/admin/courses/:id/students?pageSize=500` – → 400 | PASS | 6 ms |
@@ -233,11 +233,11 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E13 answers 401 without a token | auth | `GET /api/v1/admin/tests` – → 401 | PASS | 1 ms |
-| E13 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/tests` – → 401 | PASS | 5 ms |
+| E13 answers 401 without a token | auth | `GET /api/v1/admin/tests` – → 401 | PASS | 2 ms |
+| E13 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/tests` – → 401 | PASS | 2 ms |
 | E13 refuses a student with 403 | role | `GET /api/v1/admin/tests` – → 403 | PASS | 2 ms |
-| lists tests with course, counts and status, without the questions | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/admin/tests?courseId=:id` 200 → 200 | PASS | 37 ms |
-| filters by course | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/admin/tests?courseId=:id` 200 → 200 | PASS | 25 ms |
+| lists tests with course, counts and status, without the questions | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/admin/tests?courseId=:id` 200 → 200 | PASS | 36 ms |
+| filters by course | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/admin/tests?courseId=:id` 200 → 200 | PASS | 26 ms |
 | rejects a malformed course filter | validation | `GET /api/v1/admin/tests?courseId=abc` – → 400 | PASS | 3 ms |
 
 ### E14 POST /api/v1/admin/tests
@@ -249,7 +249,7 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E14 refuses a student with 403 | role | `POST /api/v1/admin/tests` – → 403 | PASS | 2 ms |
 | creates an inactive, empty test | success | `POST /api/v1/admin/tests` 201 → 201 | PASS | 5 ms |
 | needs a course, a title and a whole duration from 1 to 300 | validation | `POST /api/v1/admin/tests` – → 400<br>`POST /api/v1/admin/tests` – → 400<br>`POST /api/v1/admin/tests` – → 400<br>`POST /api/v1/admin/tests` – → 400<br>`POST /api/v1/admin/tests` – → 400 | PASS | 9 ms |
-| accepts durations of 1 and 300 minutes | edge | `POST /api/v1/admin/tests` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201 | PASS | 9 ms |
+| accepts durations of 1 and 300 minutes | edge | `POST /api/v1/admin/tests` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201 | PASS | 8 ms |
 | answers 404 for an unknown or deleted course | not-found | `POST /api/v1/admin/tests` – → 404<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`POST /api/v1/admin/tests` – → 404 | PASS | 12 ms |
 
 ### E15 GET /api/v1/admin/tests/:id
@@ -260,7 +260,7 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E15 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/tests/:id` – → 401 | PASS | 2 ms |
 | E15 refuses a student with 403 | role | `GET /api/v1/admin/tests/:id` – → 403 | PASS | 2 ms |
 | returns the test with questions and the correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/admin/tests/:id` 200 → 200 | PASS | 20 ms |
-| answers 404 for unknown and deleted tests and 400 for a bad id | not-found | `GET /api/v1/admin/tests/:id` – → 404<br>`GET /api/v1/admin/tests/123` – → 400<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`GET /api/v1/admin/tests/:id` – → 404 | PASS | 23 ms |
+| answers 404 for unknown and deleted tests and 400 for a bad id | not-found | `GET /api/v1/admin/tests/:id` – → 404<br>`GET /api/v1/admin/tests/123` – → 400<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`GET /api/v1/admin/tests/:id` – → 404 | PASS | 22 ms |
 
 ### E16 PATCH /api/v1/admin/tests/:id
 
@@ -269,21 +269,21 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E16 answers 401 without a token | auth | `PATCH /api/v1/admin/tests/:id` – → 401 | PASS | 2 ms |
 | E16 answers 401 for a token signed with another secret | auth | `PATCH /api/v1/admin/tests/:id` – → 401 | PASS | 2 ms |
 | E16 refuses a student with 403 | role | `PATCH /api/v1/admin/tests/:id` – → 403 | PASS | 2 ms |
-| edits title and duration, activates and deactivates | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200 | PASS | 30 ms |
-| cannot activate a test without questions | business | `POST /api/v1/admin/tests` 201 → 201<br>`PATCH /api/v1/admin/tests/:id` – → 409 | PASS | 7 ms |
-| locks the duration once a student has started, but the title stays editable | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`PATCH /api/v1/admin/tests/:id` – → 409<br>`PATCH /api/v1/admin/tests/:id` 200 → 200 | PASS | 84 ms |
-| needs one known field; the course cannot change | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` – → 400<br>`PATCH /api/v1/admin/tests/:id` – → 400<br>`PATCH /api/v1/admin/tests/:id` – → 400<br>`PATCH /api/v1/admin/tests/:id` – → 400 | PASS | 17 ms |
-| answers 404 for an unknown test | not-found | `PATCH /api/v1/admin/tests/:id` – → 404 | PASS | 3 ms |
+| edits title and duration, activates and deactivates | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200 | PASS | 31 ms |
+| cannot activate a test without questions | business | `POST /api/v1/admin/tests` 201 → 201<br>`PATCH /api/v1/admin/tests/:id` – → 409 | PASS | 12 ms |
+| locks the duration once a student has started, but the title stays editable | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`PATCH /api/v1/admin/tests/:id` – → 409<br>`PATCH /api/v1/admin/tests/:id` 200 → 200 | PASS | 97 ms |
+| needs one known field; the course cannot change | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` – → 400<br>`PATCH /api/v1/admin/tests/:id` – → 400<br>`PATCH /api/v1/admin/tests/:id` – → 400<br>`PATCH /api/v1/admin/tests/:id` – → 400 | PASS | 23 ms |
+| answers 404 for an unknown test | not-found | `PATCH /api/v1/admin/tests/:id` – → 404 | PASS | 4 ms |
 
 ### E17 DELETE /api/v1/admin/tests/:id
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E17 answers 401 without a token | auth | `DELETE /api/v1/admin/tests/:id` – → 401 | PASS | 1 ms |
-| E17 answers 401 for a token signed with another secret | auth | `DELETE /api/v1/admin/tests/:id` – → 401 | PASS | 1 ms |
-| E17 refuses a student with 403 | role | `DELETE /api/v1/admin/tests/:id` – → 403 | PASS | 1 ms |
-| soft deletes the test; a second delete answers 404 | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`GET /api/v1/admin/tests?courseId=:id&pageSize=100` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` – → 404 | PASS | 20 ms |
-| rejects a malformed id | validation | `DELETE /api/v1/admin/tests/abc` – → 400 | PASS | 1 ms |
+| E17 answers 401 for a token signed with another secret | auth | `DELETE /api/v1/admin/tests/:id` – → 401 | PASS | 2 ms |
+| E17 refuses a student with 403 | role | `DELETE /api/v1/admin/tests/:id` – → 403 | PASS | 2 ms |
+| soft deletes the test; a second delete answers 404 | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`GET /api/v1/admin/tests?courseId=:id&pageSize=100` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` – → 404 | PASS | 25 ms |
+| rejects a malformed id | validation | `DELETE /api/v1/admin/tests/abc` – → 400 | PASS | 2 ms |
 
 ### E18 PUT /api/v1/admin/tests/:id/questions
 
@@ -292,25 +292,25 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E18 answers 401 without a token | auth | `PUT /api/v1/admin/tests/:id/questions` – → 401 | PASS | 2 ms |
 | E18 answers 401 for a token signed with another secret | auth | `PUT /api/v1/admin/tests/:id/questions` – → 401 | PASS | 2 ms |
 | E18 refuses a student with 403 | role | `PUT /api/v1/admin/tests/:id/questions` – → 403 | PASS | 2 ms |
-| replaces the questions, keeping ids that are sent back | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200 | PASS | 15 ms |
-| needs 2 to 6 options with exactly one correct, and text in each | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400 | PASS | 15 ms |
-| accepts 100 questions and rejects 101 | edge | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 400 | PASS | 42 ms |
-| a body over the 1 MB limit for this route answers 413 before validation | edge | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 413 | PASS | 16 ms |
-| the route accepts bodies over the general 100 kB limit | edge | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200 | PASS | 33 ms |
-| refuses ids that belong to another test | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 400 | PASS | 19 ms |
-| an active test cannot be emptied | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 409 | PASS | 20 ms |
-| questions are locked once a student has started | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` – → 409 | PASS | 88 ms |
-| answers 404 for an unknown test | not-found | `PUT /api/v1/admin/tests/:id/questions` – → 404 | PASS | 2 ms |
+| replaces the questions, keeping ids that are sent back | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200 | PASS | 19 ms |
+| needs 2 to 6 options with exactly one correct, and text in each | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400<br>`PUT /api/v1/admin/tests/:id/questions` – → 400 | PASS | 20 ms |
+| accepts 100 questions and rejects 101 | edge | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 400 | PASS | 47 ms |
+| a body over the 1 MB limit for this route answers 413 before validation | edge | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 413 | PASS | 21 ms |
+| the route accepts bodies over the general 100 kB limit | edge | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200 | PASS | 35 ms |
+| refuses ids that belong to another test | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 400 | PASS | 24 ms |
+| an active test cannot be emptied | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`PUT /api/v1/admin/tests/:id/questions` – → 409 | PASS | 19 ms |
+| questions are locked once a student has started | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` – → 409 | PASS | 96 ms |
+| answers 404 for an unknown test | not-found | `PUT /api/v1/admin/tests/:id/questions` – → 404 | PASS | 3 ms |
 
 ### E19 GET /api/v1/admin/stats
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E19 answers 401 without a token | auth | `GET /api/v1/admin/stats` – → 401 | PASS | 1 ms |
-| E19 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/stats` – → 401 | PASS | 1 ms |
-| E19 refuses a student with 403 | role | `GET /api/v1/admin/stats` – → 403 | PASS | 1 ms |
-| counts students, live courses, live tests and attempts, with recent activity | success | `GET /api/v1/admin/stats` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/admin/stats` 200 → 200 | PASS | 142 ms |
-| recent lists stop at five entries | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/admin/stats` 200 → 200 | PASS | 111 ms |
+| E19 answers 401 without a token | auth | `GET /api/v1/admin/stats` – → 401 | PASS | 2 ms |
+| E19 answers 401 for a token signed with another secret | auth | `GET /api/v1/admin/stats` – → 401 | PASS | 2 ms |
+| E19 refuses a student with 403 | role | `GET /api/v1/admin/stats` – → 403 | PASS | 2 ms |
+| counts students, live courses, live tests and attempts, with recent activity | success | `GET /api/v1/admin/stats` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/admin/stats` 200 → 200 | PASS | 154 ms |
+| recent lists stop at five entries | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/admin/stats` 200 → 200 | PASS | 119 ms |
 
 ### E20 GET /api/v1/courses
 
@@ -318,9 +318,9 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 |---|---|---|---|---:|
 | E20 answers 401 without a token | auth | `GET /api/v1/courses` – → 401 | PASS | 2 ms |
 | E20 answers 401 for a token signed with another secret | auth | `GET /api/v1/courses` – → 401 | PASS | 2 ms |
-| E20 refuses an admin with 403 | role | `GET /api/v1/courses` – → 403 | PASS | 1 ms |
-| lists enabled courses only, marking the ones the student joined | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/courses?pageSize=100` 200 → 200 | PASS | 31 ms |
-| paginates with page and pageSize | edge | `GET /api/v1/courses?page=1&pageSize=1` 200 → 200<br>`GET /api/v1/courses?pageSize=0` – → 400 | PASS | 9 ms |
+| E20 refuses an admin with 403 | role | `GET /api/v1/courses` – → 403 | PASS | 2 ms |
+| lists enabled courses only, marking the ones the student joined | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/courses?pageSize=100` 200 → 200 | PASS | 39 ms |
+| paginates with page and pageSize | edge | `GET /api/v1/courses?page=1&pageSize=1` 200 → 200<br>`GET /api/v1/courses?pageSize=0` – → 400 | PASS | 10 ms |
 
 ### E21 GET /api/v1/courses/:id
 
@@ -328,21 +328,21 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 |---|---|---|---|---:|
 | E21 answers 401 without a token | auth | `GET /api/v1/courses/:id` – → 401 | PASS | 2 ms |
 | E21 answers 401 for a token signed with another secret | auth | `GET /api/v1/courses/:id` – → 401 | PASS | 2 ms |
-| E21 refuses an admin with 403 | role | `GET /api/v1/courses/:id` – → 403 | PASS | 1 ms |
-| shows an enabled course; progress appears once enrolled | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/courses/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/courses/:id` 200 → 200 | PASS | 46 ms |
-| a disabled course is hidden from new students but stays visible to enrolled ones | business | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`GET /api/v1/courses/:id` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/courses/:id` – → 404 | PASS | 82 ms |
-| answers 404 for unknown and deleted courses, 400 for a bad id | not-found | `GET /api/v1/courses/:id` – → 404<br>`GET /api/v1/courses/xyz` – → 400<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`GET /api/v1/courses/:id` – → 404 | PASS | 13 ms |
+| E21 refuses an admin with 403 | role | `GET /api/v1/courses/:id` – → 403 | PASS | 2 ms |
+| shows an enabled course; progress appears once enrolled | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/courses/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`GET /api/v1/courses/:id` 200 → 200 | PASS | 50 ms |
+| a disabled course is hidden from new students but stays visible to enrolled ones | business | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`GET /api/v1/courses/:id` 200 → 200<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/courses/:id` – → 404 | PASS | 101 ms |
+| answers 404 for unknown and deleted courses, 400 for a bad id | not-found | `GET /api/v1/courses/:id` – → 404<br>`GET /api/v1/courses/xyz` – → 400<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`GET /api/v1/courses/:id` – → 404 | PASS | 15 ms |
 
 ### E22 POST /api/v1/courses/:id/enrollments
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E22 answers 401 without a token | auth | `POST /api/v1/courses/:id/enrollments` – → 401 | PASS | 2 ms |
-| E22 answers 401 for a token signed with another secret | auth | `POST /api/v1/courses/:id/enrollments` – → 401 | PASS | 2 ms |
-| E22 refuses an admin with 403 | role | `POST /api/v1/courses/:id/enrollments` – → 403 | PASS | 1 ms |
+| E22 answers 401 for a token signed with another secret | auth | `POST /api/v1/courses/:id/enrollments` – → 401 | PASS | 3 ms |
+| E22 refuses an admin with 403 | role | `POST /api/v1/courses/:id/enrollments` – → 403 | PASS | 2 ms |
 | enrolls the student | success | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201 | PASS | 8 ms |
 | a second enrollment answers 409 ALREADY_ENROLLED and creates nothing | duplicate | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`GET /api/v1/admin/courses/:id/students` 200 → 200 | PASS | 20 ms |
-| simultaneous enrollments create exactly one | duplicate | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` – → 201<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`POST /api/v1/courses/:id/enrollments` – → 409 | PASS | 72 ms |
+| simultaneous enrollments create exactly one | duplicate | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` – → 201<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`POST /api/v1/courses/:id/enrollments` – → 409<br>`POST /api/v1/courses/:id/enrollments` – → 409 | PASS | 68 ms |
 | cannot enroll in a disabled or deleted course | business | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` – → 404<br>`POST /api/v1/admin/courses` 201 → 201<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`POST /api/v1/courses/:id/enrollments` – → 404 | PASS | 14 ms |
 | the body must be empty | validation | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` – → 400 | PASS | 5 ms |
 
@@ -350,22 +350,22 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E23 answers 401 without a token | auth | `GET /api/v1/me/courses` – → 401 | PASS | 1 ms |
-| E23 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/courses` – → 401 | PASS | 1 ms |
-| E23 refuses an admin with 403 | role | `GET /api/v1/me/courses` – → 403 | PASS | 1 ms |
-| lists only my enrollments with availability and progress | success | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`GET /api/v1/me/courses` 200 → 200 | PASS | 80 ms |
-| a new student has an empty list | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/me/courses` 200 → 200 | PASS | 51 ms |
+| E23 answers 401 without a token | auth | `GET /api/v1/me/courses` – → 401 | PASS | 2 ms |
+| E23 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/courses` – → 401 | PASS | 2 ms |
+| E23 refuses an admin with 403 | role | `GET /api/v1/me/courses` – → 403 | PASS | 2 ms |
+| lists only my enrollments with availability and progress | success | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`GET /api/v1/me/courses` 200 → 200 | PASS | 78 ms |
+| a new student has an empty list | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/me/courses` 200 → 200 | PASS | 53 ms |
 
 ### E24 GET /api/v1/me/dashboard
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
 | E24 answers 401 without a token | auth | `GET /api/v1/me/dashboard` – → 401 | PASS | 2 ms |
-| E24 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/dashboard` – → 401 | PASS | 1 ms |
-| E24 refuses an admin with 403 | role | `GET /api/v1/me/dashboard` – → 403 | PASS | 1 ms |
-| summarises courses, progress and the latest results | success | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/me/dashboard` 200 → 200 | PASS | 112 ms |
-| a disabled course keeps attempted tests in progress but drops untaken ones | business | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`GET /api/v1/me/dashboard` 200 → 200 | PASS | 106 ms |
-| a new student sees zeros and empty lists | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/me/dashboard` 200 → 200 | PASS | 51 ms |
+| E24 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/dashboard` – → 401 | PASS | 2 ms |
+| E24 refuses an admin with 403 | role | `GET /api/v1/me/dashboard` – → 403 | PASS | 2 ms |
+| summarises courses, progress and the latest results | success | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/me/dashboard` 200 → 200 | PASS | 138 ms |
+| a disabled course keeps attempted tests in progress but drops untaken ones | business | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`GET /api/v1/me/dashboard` 200 → 200 | PASS | 144 ms |
+| a new student sees zeros and empty lists | edge | `POST /api/v1/auth/register` 201 → 201<br>`POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/me/dashboard` 200 → 200 | PASS | 68 ms |
 
 ### E25 GET /api/v1/me/tests
 
@@ -374,19 +374,19 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E25 answers 401 without a token | auth | `GET /api/v1/me/tests` – → 401 | PASS | 2 ms |
 | E25 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/tests` – → 401 | PASS | 2 ms |
 | E25 refuses an admin with 403 | role | `GET /api/v1/me/tests` – → 403 | PASS | 1 ms |
-| lists active tests of enrolled, enabled courses only | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/me/tests?pageSize=100` 200 → 200 | PASS | 68 ms |
-| a student with no enrollments sees no tests | edge | `GET /api/v1/me/tests` 200 → 200 | PASS | 7 ms |
+| lists active tests of enrolled, enabled courses only | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/me/tests?pageSize=100` 200 → 200 | PASS | 86 ms |
+| a student with no enrollments sees no tests | edge | `GET /api/v1/me/tests` 200 → 200 | PASS | 9 ms |
 
 ### E26 GET /api/v1/tests/:id
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E26 answers 401 without a token | auth | `GET /api/v1/tests/:id` – → 401 | PASS | 1 ms |
-| E26 answers 401 for a token signed with another secret | auth | `GET /api/v1/tests/:id` – → 401 | PASS | 1 ms |
-| E26 refuses an admin with 403 | role | `GET /api/v1/tests/:id` – → 403 | PASS | 1 ms |
-| returns the summary without questions or answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/tests/:id` 200 → 200 | PASS | 28 ms |
-| answers 403 NOT_ENROLLED for a student outside the course | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/tests/:id` – → 403 | PASS | 22 ms |
-| hides inactive, deleted and unknown tests | not-found | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`GET /api/v1/tests/:id` – → 404<br>`GET /api/v1/tests/:id` – → 404<br>`GET /api/v1/tests/:id` – → 404<br>`GET /api/v1/tests/nope` – → 400 | PASS | 37 ms |
+| E26 answers 401 without a token | auth | `GET /api/v1/tests/:id` – → 401 | PASS | 2 ms |
+| E26 answers 401 for a token signed with another secret | auth | `GET /api/v1/tests/:id` – → 401 | PASS | 2 ms |
+| E26 refuses an admin with 403 | role | `GET /api/v1/tests/:id` – → 403 | PASS | 2 ms |
+| returns the summary without questions or answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/tests/:id` 200 → 200 | PASS | 39 ms |
+| answers 403 NOT_ENROLLED for a student outside the course | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`GET /api/v1/tests/:id` – → 403 | PASS | 27 ms |
+| hides inactive, deleted and unknown tests | not-found | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`GET /api/v1/tests/:id` – → 404<br>`GET /api/v1/tests/:id` – → 404<br>`GET /api/v1/tests/:id` – → 404<br>`GET /api/v1/tests/nope` – → 400 | PASS | 47 ms |
 
 ### E27 POST /api/v1/tests/:id/attempts
 
@@ -395,52 +395,52 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | E27 answers 401 without a token | auth | `POST /api/v1/tests/:id/attempts` – → 401 | PASS | 2 ms |
 | E27 answers 401 for a token signed with another secret | auth | `POST /api/v1/tests/:id/attempts` – → 401 | PASS | 2 ms |
 | E27 refuses an admin with 403 | role | `POST /api/v1/tests/:id/attempts` – → 403 | PASS | 2 ms |
-| starts the timer and sends questions without correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201 | PASS | 22 ms |
-| starting again resumes the same attempt with 200 and the same deadline | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 200 → 200 | PASS | 23 ms |
-| simultaneous starts create one attempt | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 201<br>`POST /api/v1/tests/:id/attempts` – → 200<br>`POST /api/v1/tests/:id/attempts` – → 200<br>`POST /api/v1/tests/:id/attempts` – → 200 | PASS | 36 ms |
-| a finished test cannot be taken again | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 409 | PASS | 36 ms |
-| needs an enrollment, an active test and an enabled course | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 403<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 404<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 404 | PASS | 55 ms |
-| the body must be empty | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 400 | PASS | 14 ms |
+| starts the timer and sends questions without correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201 | PASS | 30 ms |
+| starting again resumes the same attempt with 200 and the same deadline | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/tests/:id/attempts` 200 → 200 | PASS | 35 ms |
+| simultaneous starts create one attempt | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 201<br>`POST /api/v1/tests/:id/attempts` – → 200<br>`POST /api/v1/tests/:id/attempts` – → 200<br>`POST /api/v1/tests/:id/attempts` – → 200 | PASS | 56 ms |
+| a finished test cannot be taken again | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 409 | PASS | 51 ms |
+| needs an enrollment, an active test and an enabled course | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 403<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 404<br>`POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`PATCH /api/v1/admin/courses/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 404 | PASS | 92 ms |
+| the body must be empty | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 400 | PASS | 20 ms |
 
 ### E28 POST /api/v1/attempts/:id/submit
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E28 answers 401 without a token | auth | `POST /api/v1/attempts/:id/submit` – → 401 | PASS | 1 ms |
+| E28 answers 401 without a token | auth | `POST /api/v1/attempts/:id/submit` – → 401 | PASS | 2 ms |
 | E28 answers 401 for a token signed with another secret | auth | `POST /api/v1/attempts/:id/submit` – → 401 | PASS | 2 ms |
 | E28 refuses an admin with 403 | role | `POST /api/v1/attempts/:id/submit` – → 403 | PASS | 2 ms |
-| scores on the server and returns the review with correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200 | PASS | 25 ms |
-| unanswered questions score zero; an empty submission scores 0 | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200 | PASS | 26 ms |
-| a score sent by the client is rejected, not trusted | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 400 | PASS | 22 ms |
-| a second submit answers 409 and keeps the first score | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 32 ms |
-| simultaneous submits score exactly once | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 200<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`POST /api/v1/attempts/:id/submit` – → 409 | PASS | 30 ms |
-| rejects answers from another test and the same question twice | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` 200 → 200 | PASS | 43 ms |
-| after the deadline and grace period the attempt expires with score 0 | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`GET /api/v1/me/attempts/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 409 | PASS | 34 ms |
-| another student cannot submit my attempt | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 404 | PASS | 20 ms |
-| answers 404 for an unknown attempt and 400 for a bad id | not-found | `POST /api/v1/attempts/:id/submit` – → 404<br>`POST /api/v1/attempts/bad/submit` – → 400 | PASS | 3 ms |
+| scores on the server and returns the review with correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200 | PASS | 35 ms |
+| unanswered questions score zero; an empty submission scores 0 | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200 | PASS | 35 ms |
+| a score sent by the client is rejected, not trusted | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 400 | PASS | 31 ms |
+| a second submit answers 409 and keeps the first score | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 36 ms |
+| simultaneous submits score exactly once | duplicate | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 200<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`POST /api/v1/attempts/:id/submit` – → 409 | PASS | 37 ms |
+| rejects answers from another test and the same question twice | validation | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` – → 400<br>`POST /api/v1/attempts/:id/submit` 200 → 200 | PASS | 61 ms |
+| after the deadline and grace period the attempt expires with score 0 | business | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 409<br>`GET /api/v1/me/attempts/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` – → 409 | PASS | 42 ms |
+| another student cannot submit my attempt | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` – → 404 | PASS | 26 ms |
+| answers 404 for an unknown attempt and 400 for a bad id | not-found | `POST /api/v1/attempts/:id/submit` – → 404<br>`POST /api/v1/attempts/bad/submit` – → 400 | PASS | 5 ms |
 
 ### E29 GET /api/v1/me/attempts
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E29 answers 401 without a token | auth | `GET /api/v1/me/attempts` – → 401 | PASS | 1 ms |
-| E29 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/attempts` – → 401 | PASS | 1 ms |
+| E29 answers 401 without a token | auth | `GET /api/v1/me/attempts` – → 401 | PASS | 2 ms |
+| E29 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/attempts` – → 401 | PASS | 2 ms |
 | E29 refuses an admin with 403 | role | `GET /api/v1/me/attempts` – → 403 | PASS | 2 ms |
-| lists my finished attempts, newest first, without answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`GET /api/v1/me/attempts` 200 → 200 | PASS | 70 ms |
-| never shows other students’ attempts | security | `GET /api/v1/me/attempts` 200 → 200 | PASS | 5 ms |
+| lists my finished attempts, newest first, without answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`GET /api/v1/me/attempts` 200 → 200 | PASS | 105 ms |
+| never shows other students’ attempts | security | `GET /api/v1/me/attempts` 200 → 200 | PASS | 7 ms |
 
 ### E30 GET /api/v1/me/attempts/:id
 
 | Scenario | Type | Requests: expected → actual | Result | Duration |
 |---|---|---|---|---:|
-| E30 answers 401 without a token | auth | `GET /api/v1/me/attempts/:id` – → 401 | PASS | 1 ms |
-| E30 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/attempts/:id` – → 401 | PASS | 1 ms |
+| E30 answers 401 without a token | auth | `GET /api/v1/me/attempts/:id` – → 401 | PASS | 2 ms |
+| E30 answers 401 for a token signed with another secret | auth | `GET /api/v1/me/attempts/:id` – → 401 | PASS | 2 ms |
 | E30 refuses an admin with 403 | role | `GET /api/v1/me/attempts/:id` – → 403 | PASS | 2 ms |
-| an attempt in progress shows no questions or answers | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 23 ms |
-| a finished attempt shows score, selections and correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 33 ms |
-| another student gets 404 for my result | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/me/attempts/:id` – → 404 | PASS | 28 ms |
-| results stay readable after the test and course are deleted | business | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 40 ms |
-| answers 404 for an unknown attempt | not-found | `GET /api/v1/me/attempts/:id` – → 404 | PASS | 3 ms |
+| an attempt in progress shows no questions or answers | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 35 ms |
+| a finished attempt shows score, selections and correct answers | success | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 48 ms |
+| another student gets 404 for my result | security | `POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`GET /api/v1/me/attempts/:id` – → 404 | PASS | 42 ms |
+| results stay readable after the test and course are deleted | business | `POST /api/v1/admin/courses` 201 → 201<br>`POST /api/v1/courses/:id/enrollments` 201 → 201<br>`POST /api/v1/admin/tests` 201 → 201<br>`PUT /api/v1/admin/tests/:id/questions` 200 → 200<br>`PATCH /api/v1/admin/tests/:id` 200 → 200<br>`POST /api/v1/tests/:id/attempts` 201 → 201<br>`POST /api/v1/attempts/:id/submit` 200 → 200<br>`DELETE /api/v1/admin/tests/:id` 204 → 204<br>`DELETE /api/v1/admin/courses/:id` 204 → 204<br>`GET /api/v1/me/attempts/:id` 200 → 200 | PASS | 57 ms |
+| answers 404 for an unknown attempt | not-found | `GET /api/v1/me/attempts/:id` – → 404 | PASS | 4 ms |
 
 ### E31 GET /api/health
 
@@ -456,13 +456,13 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 |---|---|---|---|---:|
 | the contract lists 31 endpoints: 3 public, 1 shared, 14 admin, 11 student, plus 2 cookie endpoints | security | (no recorded call) | PASS | 2 ms |
 | a student token with a forged admin role claim is refused | role | `GET /api/v1/admin/stats` – → 401 | PASS | 2 ms |
-| all API routes share a limit of 300 requests | security | `GET /api/health` 200 → 200<br>`GET /api/health` – → 429 | PASS | 142 ms |
-| unknown API routes answer 404 in the error envelope | error | `GET /api/v1/does-not-exist` – → 404 | PASS | 2 ms |
+| all API routes share a limit of 300 requests | security | `GET /api/health` 200 → 200<br>`GET /api/health` – → 429 | PASS | 143 ms |
+| unknown API routes answer 404 in the error envelope | error | `GET /api/v1/does-not-exist` – → 404 | PASS | 3 ms |
 | a body that is not JSON answers 400 INVALID_JSON | error | `POST /api/v1/auth/login` – → 400 | PASS | 3 ms |
 | a JSON body over 100 kB answers 413 PAYLOAD_TOO_LARGE | error | `POST /api/v1/auth/register` – → 413 | PASS | 3 ms |
 | sends security headers, a request id and hides the framework | security | `GET /api/health` – → 200 | PASS | 2 ms |
 | does not send CORS headers to other origins | security | `OPTIONS /api/v1/auth/login` – → 200 | PASS | 2 ms |
-| list endpoints reject page 0 and a page size over the maximum | edge | `POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/admin/courses?page=0` – → 400<br>`GET /api/v1/admin/courses?pageSize=101` – → 400<br>`GET /api/v1/admin/courses?page=abc` – → 400<br>`GET /api/v1/admin/courses?sort=title` – → 400 | PASS | 74 ms |
+| list endpoints reject page 0 and a page size over the maximum | edge | `POST /api/v1/auth/login` 200 → 200<br>`GET /api/v1/admin/courses?page=0` – → 400<br>`GET /api/v1/admin/courses?pageSize=101` – → 400<br>`GET /api/v1/admin/courses?page=abc` – → 400<br>`GET /api/v1/admin/courses?sort=title` – → 400 | PASS | 83 ms |
 
 ## 4. Security
 
@@ -514,8 +514,8 @@ Each row is one test case. "Requests" lists every HTTP call it made: method, pat
 | `ALREADY_ENROLLED` | 5 |
 | `RATE_LIMITED` | 4 |
 | `PAYLOAD_TOO_LARGE` | 3 |
-| `INVALID_FILE` | 3 |
 | `ORIGIN_NOT_ALLOWED` | 3 |
+| `INVALID_FILE` | 3 |
 | `NOT_ENROLLED` | 2 |
 | `TEST_INCOMPLETE` | 2 |
 | `TEST_LOCKED` | 2 |
@@ -569,15 +569,15 @@ Compared with the responses each operation lists in the OpenAPI document. 429 is
 
 ### Response times (recorded requests, local machine)
 
-Median 3.5 ms, 95th percentile 28.1 ms, slowest 83.2 ms.
+Median 4.1 ms, 95th percentile 30.1 ms, slowest 94.9 ms.
 
 | Slowest requests | Status | Time |
 |---|---|---:|
-| POST /api/v1/auth/login | 200 | 83.2 ms |
-| POST /api/v1/auth/login | 200 | 82.4 ms |
+| POST /api/v1/auth/login | 200 | 94.9 ms |
+| POST /api/v1/auth/login | 200 | 86.1 ms |
+| POST /api/v1/auth/login | 200 | 85.6 ms |
+| POST /api/v1/auth/login | 200 | 83.1 ms |
 | POST /api/v1/auth/login | 200 | 79.6 ms |
-| POST /api/v1/auth/login | 200 | 75.2 ms |
-| POST /api/v1/auth/login | 200 | 74.8 ms |
 
 ## 6. Final results
 

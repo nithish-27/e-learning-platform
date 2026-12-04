@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T17:48:17.632Z",
+  "generated": "2026-12-04T18:53:24.680Z",
   "environment": {
     "node": "v24.22.3",
     "platform": "Linux 6.18.44-fc-v1252",
@@ -17,7 +17,7 @@
     "failed": 0,
     "skipped": 0,
     "calls": 686,
-    "durationMs": 13193.66162109375,
+    "durationMs": 14441.80908203125,
     "passRate": 100
   },
   "endpoints": [

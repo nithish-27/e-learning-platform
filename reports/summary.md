@@ -1,13 +1,13 @@
 # Test summary
 
-Generated 2026-12-04T17:40:12.097Z by `npm run test:report`. Every number below comes from that run.
+Generated 2026-12-04T18:53:24.715Z by `npm run test:report`. Every number below comes from that run.
 
 | Suite | Total | Passed | Failed | Skipped | Duration | Statements | Branches | Functions | Lines |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frontend | 136 | 136 | 0 | 0 | 16.06 s | 92.57% | 87.76% | 93.40% | 93.61% |
-| Backend | 241 | 241 | 0 | 0 | 14.85 s | 95.49% | 88.65% | 99.12% | 96.51% |
-| API (HTTP) | 206 | 206 | 0 | 0 | 13.19 s | n/a | n/a | n/a | n/a |
-| **All** | **583** | **583** | **0** | **0** | **44.10 s** | | | | |
+| Frontend | 137 | 137 | 0 | 0 | 16.64 s | 92.57% | 87.87% | 93.40% | 93.61% |
+| Backend | 241 | 241 | 0 | 0 | 14.18 s | 95.49% | 88.65% | 99.12% | 96.51% |
+| API (HTTP) | 206 | 206 | 0 | 0 | 14.44 s | n/a | n/a | n/a | n/a |
+| **All** | **584** | **584** | **0** | **0** | **45.27 s** | | | | |
 
 ## Results by module
 
@@ -18,7 +18,7 @@ Generated 2026-12-04T17:40:12.097Z by `npm run test:report`. Every number below 
 | app/app | 7 | 7 | 0 | 0 |
 | auth | 18 | 18 | 0 | 0 |
 | components/components | 19 | 19 | 0 | 0 |
-| courses | 22 | 22 | 0 | 0 |
+| courses | 23 | 23 | 0 | 0 |
 | lib/apiClient | 7 | 7 | 0 | 0 |
 | lib/errors | 7 | 7 | 0 | 0 |
 | lib/format | 4 | 4 | 0 | 0 |
@@ -77,7 +77,7 @@ Files under 80% line coverage, lowest first.
 | src/components/CourseThumbnail.jsx | 66.66% | 100.00% | 50.00% | 66.66% |
 | src/features/courses/useCourseActions.js | 70.37% | 66.66% | 81.81% | 73.91% |
 | src/features/tests/admin/pages/TestEdit.jsx | 68.42% | 66.66% | 50.00% | 76.47% |
-| src/features/courses/pages/CourseEdit.jsx | 76.00% | 66.66% | 75.00% | 78.26% |
+| src/features/courses/pages/CourseEdit.jsx | 76.00% | 81.81% | 75.00% | 78.26% |
 
 ### Backend
 

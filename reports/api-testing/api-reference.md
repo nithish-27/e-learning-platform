@@ -1,6 +1,6 @@
 # API reference
 
-Generated 2026-12-04T17:48:17.632Z by `npm run api:test:report`. Endpoint list and rules from the contract table in `docs/system-architecture.md`; request schemas and documented responses from the OpenAPI document (`docs/api/openapi.json`, built from the same Zod schemas the routes validate with); every example below is a real request and response recorded while the API tests ran against the running server. Tokens, cookies and passwords are replaced with placeholders.
+Generated 2026-12-04T18:53:24.680Z by `npm run api:test:report`. Endpoint list and rules from the contract table in `docs/system-architecture.md`; request schemas and documented responses from the OpenAPI document (`docs/api/openapi.json`, built from the same Zod schemas the routes validate with); every example below is a real request and response recorded while the API tests ran against the running server. Tokens, cookies and passwords are replaced with placeholders.
 
 All paths except `/api/health` are under `/api/v1`. Success bodies are `{ data }` or `{ data, meta }`; errors are `{ error: { code, message, details } }`.
 
@@ -118,7 +118,7 @@ Response 201:
 ```json
 {
   "data": {
-    "id": "6b12faf84906f8301b284493",
+    "id": "6b130c20015958cfe308afea",
     "name": "Asha Rao",
     "email": "asha.rao@api-test.example",
     "role": "student"
@@ -139,7 +139,7 @@ Request body:
 ```json
 {
   "name": "Copy",
-  "email": "STUDENT-MX99R7LY1@API-TEST.EXAMPLE",
+  "email": "STUDENT-MX9CDBV81@API-TEST.EXAMPLE",
   "password": "<password>"
 }
 ```
@@ -237,7 +237,7 @@ Response 200:
   "data": {
     "accessToken": "<accessToken>",
     "user": {
-      "id": "6b12faf80c48809f2206d358",
+      "id": "6b130c1f0c48809f2206d363",
       "name": "Administrator",
       "email": "admin@api-test.example",
       "role": "admin"
@@ -322,7 +322,7 @@ Response 200:
   "data": {
     "accessToken": "<accessToken>",
     "user": {
-      "id": "6b12faf80c48809f2206d358",
+      "id": "6b130c1f0c48809f2206d363",
       "name": "Administrator",
       "email": "admin@api-test.example",
       "role": "admin"
@@ -434,7 +434,7 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf80c48809f2206d358",
+    "id": "6b130c1f0c48809f2206d363",
     "name": "Administrator",
     "email": "admin@api-test.example",
     "role": "admin"
@@ -487,24 +487,24 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12faf7545011981258bb70",
+      "id": "6b130c2197a21da204b087a8",
       "title": "Newer course",
       "description": "A course created by the API tests.",
       "status": "enabled",
       "thumbnailUrl": null,
       "enrolledCount": 1,
-      "createdAt": "2026-12-04T17:40:07.586Z",
-      "updatedAt": "2026-12-04T17:40:07.586Z"
+      "createdAt": "2026-12-04T18:53:21.634Z",
+      "updatedAt": "2026-12-04T18:53:21.634Z"
     },
     {
-      "id": "6b12faf7545011981258bb6f",
+      "id": "6b130c2197a21da204b087a7",
       "title": "Older course",
       "description": "A course created by the API tests.",
       "status": "enabled",
       "thumbnailUrl": null,
       "enrolledCount": 0,
-      "createdAt": "2026-12-04T17:40:07.581Z",
-      "updatedAt": "2026-12-04T17:40:07.581Z"
+      "createdAt": "2026-12-04T18:53:21.629Z",
+      "updatedAt": "2026-12-04T18:53:21.629Z"
     }
   ],
   "meta": {
@@ -622,14 +622,14 @@ Response 201:
 ```json
 {
   "data": {
-    "id": "6b12faf7545011981258bb72",
+    "id": "6b130c2197a21da204b087aa",
     "title": "Node.js APIs",
     "description": "REST with Express.",
     "status": "disabled",
     "thumbnailUrl": null,
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:40:07.608Z",
-    "updatedAt": "2026-12-04T17:40:07.608Z"
+    "createdAt": "2026-12-04T18:53:21.655Z",
+    "updatedAt": "2026-12-04T18:53:21.655Z"
   }
 }
 ```
@@ -701,7 +701,7 @@ View one. **Access:** Bearer token with role `admin`.
 Recorded from test "E08 GET /admin/courses/:id > [success] returns one course, disabled ones included":
 
 ```http
-GET /api/v1/admin/courses/6b12faf7545011981258bb75
+GET /api/v1/admin/courses/6b130c2197a21da204b087ad
 ```
 
 Response 200:
@@ -709,14 +709,14 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf7545011981258bb75",
-    "title": "Course mx99r6mi6",
+    "id": "6b130c2197a21da204b087ad",
+    "title": "Course mx9cdd3c6",
     "description": "A course created by the API tests.",
     "status": "disabled",
     "thumbnailUrl": null,
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:40:07.627Z",
-    "updatedAt": "2026-12-04T17:40:07.627Z"
+    "createdAt": "2026-12-04T18:53:21.674Z",
+    "updatedAt": "2026-12-04T18:53:21.674Z"
   }
 }
 ```
@@ -802,7 +802,7 @@ Request body schema (`application/json`):
 Recorded from test "E09 PATCH /admin/courses/:id > [success] edits fields and enables or disables the course":
 
 ```http
-PATCH /api/v1/admin/courses/6b12faf7545011981258bb76
+PATCH /api/v1/admin/courses/6b130c2197a21da204b087ae
 ```
 
 Request body:
@@ -819,14 +819,14 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf7545011981258bb76",
+    "id": "6b130c2197a21da204b087ae",
     "title": "Renamed course",
     "description": "A course created by the API tests.",
     "status": "enabled",
     "thumbnailUrl": null,
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:40:07.639Z",
-    "updatedAt": "2026-12-04T17:40:07.643Z"
+    "createdAt": "2026-12-04T18:53:21.685Z",
+    "updatedAt": "2026-12-04T18:53:21.689Z"
   }
 }
 ```
@@ -836,7 +836,7 @@ Response 200:
 Recorded from test "E09 PATCH /admin/courses/:id > [validation] needs at least one field and valid values":
 
 ```http
-PATCH /api/v1/admin/courses/6b12faf7545011981258bb77
+PATCH /api/v1/admin/courses/6b130c2197a21da204b087af
 ```
 
 Request body:
@@ -895,7 +895,7 @@ Sets `deletedAt`. The course disappears everywhere; enrollments, tests, attempts
 Recorded from test "E10 DELETE /admin/courses/:id > [success] soft deletes: the course leaves the admin list and the catalogue":
 
 ```http
-DELETE /api/v1/admin/courses/6b12faf7545011981258bb79
+DELETE /api/v1/admin/courses/6b130c2197a21da204b087b1
 ```
 
 Response 204:
@@ -909,7 +909,7 @@ Response 204:
 Recorded from test "E10 DELETE /admin/courses/:id > [not-found] a second delete answers 404":
 
 ```http
-DELETE /api/v1/admin/courses/6b12faf7545011981258bb7b
+DELETE /api/v1/admin/courses/6b130c2197a21da204b087b3
 ```
 
 Response 404:
@@ -975,7 +975,7 @@ Request body schema (`multipart/form-data`):
 Recorded from test "E11 PUT /admin/courses/:id/thumbnail > [success] stores the image as an 800 x 450 WebP served under /uploads":
 
 ```http
-PUT /api/v1/admin/courses/6b12faf7545011981258bb7c/thumbnail
+PUT /api/v1/admin/courses/6b130c2197a21da204b087b4/thumbnail
 ```
 
 Request body:
@@ -989,14 +989,14 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf7545011981258bb7c",
-    "title": "Course mx99r6os12",
+    "id": "6b130c2197a21da204b087b4",
+    "title": "Course mx9cdd5m12",
     "description": "A course created by the API tests.",
     "status": "enabled",
-    "thumbnailUrl": "/uploads/courses/68c07bc20d855b34.webp",
+    "thumbnailUrl": "/uploads/courses/81ebefc81ebfe9a7.webp",
     "enrolledCount": 0,
-    "createdAt": "2026-12-04T17:40:07.709Z",
-    "updatedAt": "2026-12-04T17:40:07.751Z"
+    "createdAt": "2026-12-04T18:53:21.755Z",
+    "updatedAt": "2026-12-04T18:53:21.797Z"
   }
 }
 ```
@@ -1006,7 +1006,7 @@ Response 200:
 Recorded from test "E11 PUT /admin/courses/:id/thumbnail > [validation] rejects a file that is not an image, whatever its declared type":
 
 ```http
-PUT /api/v1/admin/courses/6b12faf7545011981258bb7e/thumbnail
+PUT /api/v1/admin/courses/6b130c2197a21da204b087b6/thumbnail
 ```
 
 Request body:
@@ -1061,7 +1061,7 @@ Newest enrollment first. 404 when the course is unknown or deleted.
 Recorded from test "E12 GET /admin/courses/:id/students > [success] lists enrolled students with their enrollment date":
 
 ```http
-GET /api/v1/admin/courses/6b12faf7545011981258bb81/students
+GET /api/v1/admin/courses/6b130c2197a21da204b087b9/students
 ```
 
 Response 200:
@@ -1070,10 +1070,10 @@ Response 200:
 {
   "data": [
     {
-      "studentId": "6b12faf7545011981258bb6d",
+      "studentId": "6b130c2197a21da204b087a5",
       "name": "Roster Student",
-      "email": "student-mx99r6jm1@api-test.example",
-      "enrolledAt": "2026-12-04T17:40:07.945Z"
+      "email": "student-mx9cdd0h1@api-test.example",
+      "enrolledAt": "2026-12-04T18:53:21.984Z"
     }
   ],
   "meta": {
@@ -1146,14 +1146,14 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12faf6061d36ca49e86dac",
+      "id": "6b130c1ee7cceed88fb5cf5f",
       "title": "Joined course",
       "description": "A course created by the API tests.",
       "thumbnailUrl": null,
       "enrolled": true
     },
     {
-      "id": "6b12faf6061d36ca49e86dab",
+      "id": "6b130c1ee7cceed88fb5cf5e",
       "title": "Open course",
       "description": "A course created by the API tests.",
       "thumbnailUrl": null,
@@ -1225,7 +1225,7 @@ Details. **Access:** Bearer token with role `student`.
 Recorded from test "E21 GET /courses/:id > [success] shows an enabled course; progress appears once enrolled":
 
 ```http
-GET /api/v1/courses/6b12faf6061d36ca49e86daf
+GET /api/v1/courses/6b130c1ee7cceed88fb5cf62
 ```
 
 Response 200:
@@ -1233,8 +1233,8 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf6061d36ca49e86daf",
-    "title": "Course mx99r5i55",
+    "id": "6b130c1ee7cceed88fb5cf62",
+    "title": "Course mx9cdat25",
     "description": "A course created by the API tests.",
     "thumbnailUrl": null,
     "available": true,
@@ -1249,7 +1249,7 @@ Response 200:
 Recorded from test "E21 GET /courses/:id > [business] a disabled course is hidden from new students but stays visible to enrolled ones":
 
 ```http
-GET /api/v1/courses/6b12faf6061d36ca49e86dca
+GET /api/v1/courses/6b130c1ee7cceed88fb5cf7d
 ```
 
 Response 404:
@@ -1299,7 +1299,7 @@ Non-deleted tests, newest first, optionally of one course. Questions are not inc
 Recorded from test "E13 GET /admin/tests > [success] lists tests with course, counts and status, without the questions":
 
 ```http
-GET /api/v1/admin/tests?courseId=6b12faf2cf230176f659dacf
+GET /api/v1/admin/tests?courseId=6b130c1bf9954e511602875c
 ```
 
 Response 200:
@@ -1308,8 +1308,8 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12faf2cf230176f659dad0",
-      "courseId": "6b12faf2cf230176f659dacf",
+      "id": "6b130c1bf9954e511602875d",
+      "courseId": "6b130c1bf9954e511602875c",
       "courseTitle": "Authoring course",
       "courseStatus": "enabled",
       "courseDeleted": false,
@@ -1423,7 +1423,7 @@ Request body:
 
 ```json
 {
-  "courseId": "6b12faf2cf230176f659dacf",
+  "courseId": "6b130c1bf9954e511602875c",
   "title": "Closures",
   "durationMinutes": 20
 }
@@ -1434,8 +1434,8 @@ Response 201:
 ```json
 {
   "data": {
-    "id": "6b12faf3cf230176f659db03",
-    "courseId": "6b12faf2cf230176f659dacf",
+    "id": "6b130c1bf9954e5116028790",
+    "courseId": "6b130c1bf9954e511602875c",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
@@ -1522,7 +1522,7 @@ Includes the correct answers. 404 when unknown or deleted.
 Recorded from test "E15 GET /admin/tests/:id > [success] returns the test with questions and the correct answers":
 
 ```http
-GET /api/v1/admin/tests/6b12faf3cf230176f659db07
+GET /api/v1/admin/tests/6b130c1bf9954e5116028794
 ```
 
 Response 200:
@@ -1530,12 +1530,12 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf3cf230176f659db07",
-    "courseId": "6b12faf2cf230176f659dacf",
+    "id": "6b130c1bf9954e5116028794",
+    "courseId": "6b130c1bf9954e511602875c",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
-    "title": "Test mx99r33y6",
+    "title": "Test mx9cd85c6",
     "durationMinutes": 10,
     "status": "active",
     "hasAttempts": false,
@@ -1543,63 +1543,63 @@ Response 200:
     "isComplete": true,
     "questions": [
       {
-        "id": "6b12faf3cf230176f659db08",
+        "id": "6b130c1bf9954e5116028795",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12faf3cf230176f659db09",
+            "id": "6b130c1bf9954e5116028796",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12faf3cf230176f659db0a",
+            "id": "6b130c1bf9954e5116028797",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db0b",
+            "id": "6b130c1bf9954e5116028798",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf3cf230176f659db0c",
+        "id": "6b130c1bf9954e5116028799",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12faf3cf230176f659db0d",
+            "id": "6b130c1bf9954e511602879a",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db0e",
+            "id": "6b130c1bf9954e511602879b",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12faf3cf230176f659db0f",
+            "id": "6b130c1bf9954e511602879c",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf3cf230176f659db10",
+        "id": "6b130c1bf9954e511602879d",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12faf3cf230176f659db11",
+            "id": "6b130c1bf9954e511602879e",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db12",
+            "id": "6b130c1bf9954e511602879f",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db13",
+            "id": "6b130c1bf9954e51160287a0",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -1691,7 +1691,7 @@ Request body schema (`application/json`):
 Recorded from test "E16 PATCH /admin/tests/:id > [success] edits title and duration, activates and deactivates":
 
 ```http
-PATCH /api/v1/admin/tests/6b12faf3cf230176f659db39
+PATCH /api/v1/admin/tests/6b130c1bf9954e51160287c6
 ```
 
 Request body:
@@ -1708,8 +1708,8 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf3cf230176f659db39",
-    "courseId": "6b12faf2cf230176f659dacf",
+    "id": "6b130c1bf9954e51160287c6",
+    "courseId": "6b130c1bf9954e511602875c",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
@@ -1721,63 +1721,63 @@ Response 200:
     "isComplete": true,
     "questions": [
       {
-        "id": "6b12faf3cf230176f659db3a",
+        "id": "6b130c1bf9954e51160287c7",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12faf3cf230176f659db3b",
+            "id": "6b130c1bf9954e51160287c8",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12faf3cf230176f659db3c",
+            "id": "6b130c1bf9954e51160287c9",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db3d",
+            "id": "6b130c1bf9954e51160287ca",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf3cf230176f659db3e",
+        "id": "6b130c1bf9954e51160287cb",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12faf3cf230176f659db3f",
+            "id": "6b130c1bf9954e51160287cc",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db40",
+            "id": "6b130c1bf9954e51160287cd",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12faf3cf230176f659db41",
+            "id": "6b130c1bf9954e51160287ce",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf3cf230176f659db42",
+        "id": "6b130c1bf9954e51160287cf",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12faf3cf230176f659db43",
+            "id": "6b130c1bf9954e51160287d0",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db44",
+            "id": "6b130c1bf9954e51160287d1",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659db45",
+            "id": "6b130c1bf9954e51160287d2",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -1793,7 +1793,7 @@ Response 200:
 Recorded from test "E16 PATCH /admin/tests/:id > [business] cannot activate a test without questions":
 
 ```http
-PATCH /api/v1/admin/tests/6b12faf3cf230176f659db52
+PATCH /api/v1/admin/tests/6b130c1bf9954e51160287df
 ```
 
 Request body:
@@ -1851,7 +1851,7 @@ Sets `deletedAt`. Results are kept; running attempts can still be submitted.
 Recorded from test "E17 DELETE /admin/tests/:id > [success] soft deletes the test; a second delete answers 404":
 
 ```http
-DELETE /api/v1/admin/tests/6b12faf3cf230176f659db89
+DELETE /api/v1/admin/tests/6b130c1bf9954e5116028816
 ```
 
 Response 204:
@@ -1865,7 +1865,7 @@ Response 204:
 Recorded from test "E17 DELETE /admin/tests/:id > [success] soft deletes the test; a second delete answers 404":
 
 ```http
-DELETE /api/v1/admin/tests/6b12faf3cf230176f659db89
+DELETE /api/v1/admin/tests/6b130c1bf9954e5116028816
 ```
 
 Response 404:
@@ -1977,7 +1977,7 @@ Request body schema (`application/json`):
 Recorded from test "E18 PUT /admin/tests/:id/questions > [success] replaces the questions, keeping ids that are sent back":
 
 ```http
-PUT /api/v1/admin/tests/6b12faf3cf230176f659dba2/questions
+PUT /api/v1/admin/tests/6b130c1bf9954e511602882f/questions
 ```
 
 Request body:
@@ -2045,12 +2045,12 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faf3cf230176f659dba2",
-    "courseId": "6b12faf2cf230176f659dacf",
+    "id": "6b130c1bf9954e511602882f",
+    "courseId": "6b130c1bf9954e511602875c",
     "courseTitle": "Authoring course",
     "courseStatus": "enabled",
     "courseDeleted": false,
-    "title": "Test mx99r39o14",
+    "title": "Test mx9cd8bx14",
     "durationMinutes": 10,
     "status": "inactive",
     "hasAttempts": false,
@@ -2058,63 +2058,63 @@ Response 200:
     "isComplete": true,
     "questions": [
       {
-        "id": "6b12faf3cf230176f659dba3",
+        "id": "6b130c1bf9954e5116028830",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12faf3cf230176f659dba4",
+            "id": "6b130c1bf9954e5116028831",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12faf3cf230176f659dba5",
+            "id": "6b130c1bf9954e5116028832",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659dba6",
+            "id": "6b130c1bf9954e5116028833",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf3cf230176f659dba7",
+        "id": "6b130c1bf9954e5116028834",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12faf3cf230176f659dba8",
+            "id": "6b130c1bf9954e5116028835",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659dba9",
+            "id": "6b130c1bf9954e5116028836",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12faf3cf230176f659dbaa",
+            "id": "6b130c1bf9954e5116028837",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf3cf230176f659dbab",
+        "id": "6b130c1bf9954e5116028838",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12faf3cf230176f659dbac",
+            "id": "6b130c1bf9954e5116028839",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659dbad",
+            "id": "6b130c1bf9954e511602883a",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf3cf230176f659dbae",
+            "id": "6b130c1bf9954e511602883b",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -2130,7 +2130,7 @@ Response 200:
 Recorded from test "E18 PUT /admin/tests/:id/questions > [validation] needs 2 to 6 options with exactly one correct, and text in each":
 
 ```http
-PUT /api/v1/admin/tests/6b12faf3cf230176f659dbc5/questions
+PUT /api/v1/admin/tests/6b130c1bf9954e5116028852/questions
 ```
 
 Request body:
@@ -2281,7 +2281,7 @@ Response 200:
     "completedTests": 1,
     "courses": [
       {
-        "id": "6b12faf151f16a2a714375be",
+        "id": "6b130c1d4dc750845779b963",
         "title": "Dashboard course",
         "available": true,
         "progress": {
@@ -2293,14 +2293,14 @@ Response 200:
     ],
     "latestResults": [
       {
-        "attemptId": "6b12faf151f16a2a714375f2",
+        "attemptId": "6b130c1d4dc750845779b997",
         "testTitle": "Dash one",
         "courseTitle": "Dashboard course",
         "status": "submitted",
         "score": 3,
         "totalQuestions": 3,
         "percent": 100,
-        "finishedAt": "2026-12-04T17:40:01.831Z"
+        "finishedAt": "2026-12-04T18:53:17.261Z"
       }
     ]
   }
@@ -2355,7 +2355,7 @@ Request body schema (`application/json`):
 Recorded from test "E22 POST /courses/:id/enrollments > [success] enrolls the student":
 
 ```http
-POST /api/v1/courses/6b12faf6061d36ca49e86dcf/enrollments
+POST /api/v1/courses/6b130c1ee7cceed88fb5cf82/enrollments
 ```
 
 Request body:
@@ -2369,8 +2369,8 @@ Response 201:
 ```json
 {
   "data": {
-    "courseId": "6b12faf6061d36ca49e86dcf",
-    "enrolledAt": "2026-12-04T17:40:06.320Z"
+    "courseId": "6b130c1ee7cceed88fb5cf82",
+    "enrolledAt": "2026-12-04T18:53:18.882Z"
   }
 }
 ```
@@ -2380,7 +2380,7 @@ Response 201:
 Recorded from test "E22 POST /courses/:id/enrollments > [duplicate] a second enrollment answers 409 ALREADY_ENROLLED and creates nothing":
 
 ```http
-POST /api/v1/courses/6b12faf6061d36ca49e86dd1/enrollments
+POST /api/v1/courses/6b130c1ee7cceed88fb5cf84/enrollments
 ```
 
 Request body:
@@ -2444,11 +2444,11 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12faf6061d36ca49e86de2",
+      "id": "6b130c1fe7cceed88fb5cf95",
       "title": "Mine B",
       "thumbnailUrl": null,
       "available": false,
-      "enrolledAt": "2026-12-04T17:40:06.498Z",
+      "enrolledAt": "2026-12-04T18:53:19.057Z",
       "progress": {
         "completed": 0,
         "total": 0,
@@ -2456,11 +2456,11 @@ Response 200:
       }
     },
     {
-      "id": "6b12faf6061d36ca49e86de1",
+      "id": "6b130c1fe7cceed88fb5cf94",
       "title": "Mine A",
       "thumbnailUrl": null,
       "available": true,
-      "enrolledAt": "2026-12-04T17:40:06.495Z",
+      "enrolledAt": "2026-12-04T18:53:19.054Z",
       "progress": {
         "completed": 0,
         "total": 0,
@@ -2522,9 +2522,9 @@ Response 200:
 {
   "data": [
     {
-      "id": "6b12faef38f7f3ab1ca5ac36",
+      "id": "6b130c17bb93836d034f13f0",
       "title": "Active one",
-      "courseId": "6b12faef38f7f3ab1ca5ac2a",
+      "courseId": "6b130c17bb93836d034f13e4",
       "courseTitle": "Attempts course",
       "durationMinutes": 10,
       "questionCount": 3,
@@ -2576,7 +2576,7 @@ One test summary. **Access:** Bearer token with role `student`.
 Recorded from test "E26 GET /tests/:id > [success] returns the summary without questions or answers":
 
 ```http
-GET /api/v1/tests/6b12faef38f7f3ab1ca5ac82
+GET /api/v1/tests/6b130c17bb93836d034f143c
 ```
 
 Response 200:
@@ -2584,9 +2584,9 @@ Response 200:
 ```json
 {
   "data": {
-    "id": "6b12faef38f7f3ab1ca5ac82",
-    "title": "Test mx99r0kz10",
-    "courseId": "6b12faef38f7f3ab1ca5ac2a",
+    "id": "6b130c17bb93836d034f143c",
+    "title": "Test mx9cd59x10",
+    "courseId": "6b130c17bb93836d034f13e4",
     "courseTitle": "Attempts course",
     "durationMinutes": 10,
     "questionCount": 3,
@@ -2602,7 +2602,7 @@ Response 200:
 Recorded from test "E26 GET /tests/:id > [not-found] hides inactive, deleted and unknown tests":
 
 ```http
-GET /api/v1/tests/6b12faef38f7f3ab1ca5acb4
+GET /api/v1/tests/6b130c17bb93836d034f146e
 ```
 
 Response 404:
@@ -2662,7 +2662,7 @@ Request body schema (`application/json`):
 Recorded from test "E27 POST /tests/:id/attempts > [success] starts the timer and sends questions without correct answers":
 
 ```http
-POST /api/v1/tests/6b12faef38f7f3ab1ca5ace6/attempts
+POST /api/v1/tests/6b130c17bb93836d034f14a0/attempts
 ```
 
 Request body:
@@ -2676,63 +2676,63 @@ Response 201:
 ```json
 {
   "data": {
-    "attemptId": "6b12faef38f7f3ab1ca5acff",
-    "testId": "6b12faef38f7f3ab1ca5ace6",
-    "title": "Test mx99r0ne14",
-    "startedAt": "2026-12-04T17:39:59.895Z",
-    "deadlineAt": "2026-12-04T17:49:59.895Z",
-    "serverTime": "2026-12-04T17:39:59.895Z",
+    "attemptId": "6b130c17bb93836d034f14b9",
+    "testId": "6b130c17bb93836d034f14a0",
+    "title": "Test mx9cd5d114",
+    "startedAt": "2026-12-04T18:53:11.672Z",
+    "deadlineAt": "2026-12-04T19:03:11.672Z",
+    "serverTime": "2026-12-04T18:53:11.672Z",
     "questions": [
       {
-        "id": "6b12faef38f7f3ab1ca5ace7",
+        "id": "6b130c17bb93836d034f14a1",
         "text": "Question 1",
         "options": [
           {
-            "id": "6b12faef38f7f3ab1ca5ace8",
+            "id": "6b130c17bb93836d034f14a2",
             "text": "Option 1.0"
           },
           {
-            "id": "6b12faef38f7f3ab1ca5ace9",
+            "id": "6b130c17bb93836d034f14a3",
             "text": "Option 1.1"
           },
           {
-            "id": "6b12faef38f7f3ab1ca5acea",
+            "id": "6b130c17bb93836d034f14a4",
             "text": "Option 1.2"
           }
         ]
       },
       {
-        "id": "6b12faef38f7f3ab1ca5aceb",
+        "id": "6b130c17bb93836d034f14a5",
         "text": "Question 2",
         "options": [
           {
-            "id": "6b12faef38f7f3ab1ca5acec",
+            "id": "6b130c17bb93836d034f14a6",
             "text": "Option 2.0"
           },
           {
-            "id": "6b12faef38f7f3ab1ca5aced",
+            "id": "6b130c17bb93836d034f14a7",
             "text": "Option 2.1"
           },
           {
-            "id": "6b12faef38f7f3ab1ca5acee",
+            "id": "6b130c17bb93836d034f14a8",
             "text": "Option 2.2"
           }
         ]
       },
       {
-        "id": "6b12faef38f7f3ab1ca5acef",
+        "id": "6b130c17bb93836d034f14a9",
         "text": "Question 3",
         "options": [
           {
-            "id": "6b12faef38f7f3ab1ca5acf0",
+            "id": "6b130c17bb93836d034f14aa",
             "text": "Option 3.0"
           },
           {
-            "id": "6b12faef38f7f3ab1ca5acf1",
+            "id": "6b130c17bb93836d034f14ab",
             "text": "Option 3.1"
           },
           {
-            "id": "6b12faef38f7f3ab1ca5acf2",
+            "id": "6b130c17bb93836d034f14ac",
             "text": "Option 3.2"
           }
         ]
@@ -2747,7 +2747,7 @@ Response 201:
 Recorded from test "E27 POST /tests/:id/attempts > [duplicate] a finished test cannot be taken again":
 
 ```http
-POST /api/v1/tests/6b12faef38f7f3ab1ca5ad37/attempts
+POST /api/v1/tests/6b130c17bb93836d034f14f1/attempts
 ```
 
 Request body:
@@ -2839,7 +2839,7 @@ Request body schema (`application/json`):
 Recorded from test "E28 POST /attempts/:id/submit > [success] scores on the server and returns the review with correct answers":
 
 ```http
-POST /api/v1/attempts/6b12faf038f7f3ab1ca5add0/submit
+POST /api/v1/attempts/6b130c17bb93836d034f158a/submit
 ```
 
 Request body:
@@ -2848,16 +2848,16 @@ Request body:
 {
   "answers": [
     {
-      "questionId": "6b12faf038f7f3ab1ca5adb8",
-      "optionId": "6b12faf038f7f3ab1ca5adb9"
+      "questionId": "6b130c17bb93836d034f1572",
+      "optionId": "6b130c17bb93836d034f1573"
     },
     {
-      "questionId": "6b12faf038f7f3ab1ca5adbc",
-      "optionId": "6b12faf038f7f3ab1ca5adbe"
+      "questionId": "6b130c17bb93836d034f1576",
+      "optionId": "6b130c17bb93836d034f1578"
     },
     {
-      "questionId": "6b12faf038f7f3ab1ca5adc0",
-      "optionId": "6b12faf038f7f3ab1ca5adc1"
+      "questionId": "6b130c17bb93836d034f157a",
+      "optionId": "6b130c17bb93836d034f157b"
     }
   ]
 }
@@ -2868,77 +2868,77 @@ Response 200:
 ```json
 {
   "data": {
-    "attemptId": "6b12faf038f7f3ab1ca5add0",
-    "testId": "6b12faf038f7f3ab1ca5adb7",
-    "testTitle": "Test mx99r0sk23",
+    "attemptId": "6b130c17bb93836d034f158a",
+    "testId": "6b130c17bb93836d034f1571",
+    "testTitle": "Test mx9cd5ky23",
     "courseTitle": "Attempts course",
     "status": "submitted",
     "score": 2,
     "totalQuestions": 3,
     "percent": 67,
-    "finishedAt": "2026-12-04T17:40:00.089Z",
+    "finishedAt": "2026-12-04T18:53:11.967Z",
     "questions": [
       {
-        "id": "6b12faf038f7f3ab1ca5adb8",
+        "id": "6b130c17bb93836d034f1572",
         "text": "Question 1",
-        "selectedOptionId": "6b12faf038f7f3ab1ca5adb9",
+        "selectedOptionId": "6b130c17bb93836d034f1573",
         "options": [
           {
-            "id": "6b12faf038f7f3ab1ca5adb9",
+            "id": "6b130c17bb93836d034f1573",
             "text": "Option 1.0",
             "isCorrect": true
           },
           {
-            "id": "6b12faf038f7f3ab1ca5adba",
+            "id": "6b130c17bb93836d034f1574",
             "text": "Option 1.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf038f7f3ab1ca5adbb",
+            "id": "6b130c17bb93836d034f1575",
             "text": "Option 1.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf038f7f3ab1ca5adbc",
+        "id": "6b130c17bb93836d034f1576",
         "text": "Question 2",
-        "selectedOptionId": "6b12faf038f7f3ab1ca5adbe",
+        "selectedOptionId": "6b130c17bb93836d034f1578",
         "options": [
           {
-            "id": "6b12faf038f7f3ab1ca5adbd",
+            "id": "6b130c17bb93836d034f1577",
             "text": "Option 2.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf038f7f3ab1ca5adbe",
+            "id": "6b130c17bb93836d034f1578",
             "text": "Option 2.1",
             "isCorrect": true
           },
           {
-            "id": "6b12faf038f7f3ab1ca5adbf",
+            "id": "6b130c17bb93836d034f1579",
             "text": "Option 2.2",
             "isCorrect": false
           }
         ]
       },
       {
-        "id": "6b12faf038f7f3ab1ca5adc0",
+        "id": "6b130c17bb93836d034f157a",
         "text": "Question 3",
-        "selectedOptionId": "6b12faf038f7f3ab1ca5adc1",
+        "selectedOptionId": "6b130c17bb93836d034f157b",
         "options": [
           {
-            "id": "6b12faf038f7f3ab1ca5adc1",
+            "id": "6b130c17bb93836d034f157b",
             "text": "Option 3.0",
             "isCorrect": false
           },
           {
-            "id": "6b12faf038f7f3ab1ca5adc2",
+            "id": "6b130c17bb93836d034f157c",
             "text": "Option 3.1",
             "isCorrect": false
           },
           {
-            "id": "6b12faf038f7f3ab1ca5adc3",
+            "id": "6b130c17bb93836d034f157d",
             "text": "Option 3.2",
             "isCorrect": true
           }
@@ -2954,7 +2954,7 @@ Response 200:
 Recorded from test "E28 POST /attempts/:id/submit > [security] a score sent by the client is rejected, not trusted":
 
 ```http
-POST /api/v1/attempts/6b12faf038f7f3ab1ca5ae04/submit
+POST /api/v1/attempts/6b130c18bb93836d034f15be/submit
 ```
 
 Request body:
@@ -3027,24 +3027,24 @@ Response 200:
 {
   "data": [
     {
-      "attemptId": "6b12faf038f7f3ab1ca5aed3",
+      "attemptId": "6b130c18bb93836d034f168d",
       "testTitle": "History two",
       "courseTitle": "Attempts course",
       "status": "submitted",
       "score": 0,
       "totalQuestions": 3,
       "percent": 0,
-      "finishedAt": "2026-12-04T17:40:00.345Z"
+      "finishedAt": "2026-12-04T18:53:12.308Z"
     },
     {
-      "attemptId": "6b12faf038f7f3ab1ca5aed2",
+      "attemptId": "6b130c18bb93836d034f168c",
       "testTitle": "History one",
       "courseTitle": "Attempts course",
       "status": "submitted",
       "score": 3,
       "totalQuestions": 3,
       "percent": 100,
-      "finishedAt": "2026-12-04T17:40:00.334Z"
+      "finishedAt": "2026-12-04T18:53:12.289Z"
     }
   ],
   "meta": {
@@ -3090,7 +3090,7 @@ The full review once finished. While the attempt runs, only `attemptId`, `testId
 Recorded from test "E30 GET /me/attempts/:id > [security] an attempt in progress shows no questions or answers":
 
 ```http
-GET /api/v1/me/attempts/6b12faf038f7f3ab1ca5af07
+GET /api/v1/me/attempts/6b130c18bb93836d034f16c1
 ```
 
 Response 200:
@@ -3098,10 +3098,10 @@ Response 200:
 ```json
 {
   "data": {
-    "attemptId": "6b12faf038f7f3ab1ca5af07",
-    "testId": "6b12faf038f7f3ab1ca5aeee",
+    "attemptId": "6b130c18bb93836d034f16c1",
+    "testId": "6b130c18bb93836d034f16a8",
     "status": "in_progress",
-    "deadlineAt": "2026-12-04T17:50:00.392Z"
+    "deadlineAt": "2026-12-04T19:03:12.377Z"
   }
 }
 ```
@@ -3111,7 +3111,7 @@ Response 200:
 Recorded from test "E30 GET /me/attempts/:id > [security] another student gets 404 for my result":
 
 ```http
-GET /api/v1/me/attempts/6b12faf038f7f3ab1ca5af3b
+GET /api/v1/me/attempts/6b130c18bb93836d034f16f5
 ```
 
 Response 404:
