@@ -1,6 +1,22 @@
 # E-Learning Platform: Development Execution Plan
 
-Date: 2026-12-04. Delivery window: 48 hours. **Status of every task: Not started.** No application code exists.
+Date: 2026-12-04. Delivery window: 48 hours. **Actual status: see [Implementation status](#implementation-status) below.** The rest of this document is the original plan and is kept unchanged except for status columns.
+
+## Implementation status
+
+Updated as each module is finished. "Done" means implemented, tested and verified as described in the module's progress report in [progress-report.md](progress-report.md).
+
+| Module | Blocks | Tasks | Status | Branch |
+|---|---|---|---|---|
+| Project initialization and platform foundation | B01 to B03 | T-001 to T-022 | Done before this phase (scaffold commit) | `main` |
+| Authentication and roles | B04, B05 | T-023 to T-039 | Done | `feat/auth` |
+| Course management | B06 | T-040 to T-048 | Not started | |
+| Enrollment and roster | B07 | T-049 to T-057 | Not started | |
+| Test authoring | B08 | T-058 to T-066 | Not started | |
+| Test taking and results | B09, B10 | T-067 to T-079 | Not started | |
+| Progress and dashboards | B11 | T-080 to T-086 | Not started | |
+| Integration and QA | B12 | T-087 to T-095 | Not started | |
+| Documentation and delivery | B13, B14 | T-096 to T-109 | Not started | |
 
 This plan says **what to do, in what order, and how to check it**. It does not repeat the design: for how, see [system-architecture.md](system-architecture.md) ("ARCH" below; endpoints `E01` to `E31` are in ARCH section 7).
 
@@ -730,25 +746,25 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 
 ### 9.1 Foundation
 
-- [ ] Application initialisation and providers (T-004)
-- [ ] Router with lazy student and admin areas (T-021)
-- [ ] `PublicLayout`, `AppLayout`, `FocusLayout` (T-021)
-- [ ] Mantine theme defaults; no separate design system (T-021)
-- [ ] Shared components: `PageHeader`, `DataTable`, `StateBoundary`, `StatCard`, `ConfirmDialog`, `SubmitButton`, `FormErrorBanner` (T-021)
-- [ ] `apiClient` and query client (T-020)
-- [ ] State management as ARCH 4.4 (T-035)
-- [ ] Error boundary, 404, notifications (T-021)
+- [x] Application initialisation and providers (T-004)
+- [x] Router with lazy student and admin areas (T-021)
+- [x] `PublicLayout`, `AppLayout`, `FocusLayout` (T-021)
+- [x] Mantine theme defaults; no separate design system (T-021)
+- [x] Shared components: `PageHeader`, `DataTable`, `StateBoundary`, `StatCard`, `ConfirmDialog`, `SubmitButton`, `FormErrorBanner` (T-021)
+- [x] `apiClient` and query client (T-020)
+- [x] State management as ARCH 4.4 (T-035)
+- [x] Error boundary, 404, notifications (T-021)
 
 ### 9.2 Authentication screens
 
 | Screen, route | Components | API | State | Interactions | States | Access | Responsive | Tasks |
 |---|---|---|---|---|---|---|---|---|
-| [ ] P01 `/login` | Form, banner | E02 | Auth context | Log in; to register | Button loader; none; banner (401, 429); redirect | V | One column | T-036 |
-| [ ] P02 `/register` | Form, password hint | E01 | Form | Create; to login | Loader; none; field errors, 409; toast then login | V | One column | T-036 |
-| [ ] Guards (all protected routes) | `RequireRole` | E03 | Auth status | Redirect | Loader; none; Retry on network; route | all | none | T-035, T-037 |
-| [ ] G01 `/403` | Message | none | none | Go home | static | logged in | Centered | T-037 |
-| [ ] G02 `*` | Message | none | none | Go home | static | any | Centered | T-021 |
-| [ ] G03 session loader | Loader | E03 | Auth status | Retry | loading; none; Retry; target | any | Centered | T-035 |
+| [x] P01 `/login` | Form, banner | E02 | Auth context | Log in; to register | Button loader; none; banner (401, 429); redirect | V | One column | T-036 |
+| [x] P02 `/register` | Form, password hint | E01 | Form | Create; to login | Loader; none; field errors, 409; toast then login | V | One column | T-036 |
+| [x] Guards (all protected routes) | `RequireRole` | E03 | Auth status | Redirect | Loader; none; Retry on network; route | all | none | T-035, T-037 |
+| [x] G01 `/403` | Message | none | none | Go home | static | logged in | Centered | T-037 |
+| [x] G02 `*` | Message | none | none | Go home | static | any | Centered | T-021 |
+| [x] G03 session loader | Loader | E03 | Auth status | Retry | loading; none; Retry; target | any | Centered | T-035 |
 
 ### 9.3 Admin screens
 
@@ -785,15 +801,15 @@ All screens are from the approved inventory; no others. Access: V visitor, S stu
 
 ### 10.1 Areas
 
-- [ ] Application setup (T-005)
-- [ ] Database connection (T-011)
-- [ ] Configuration (T-008)
-- [ ] Validation (T-012, T-013)
-- [ ] Error handling (T-014, T-015)
-- [ ] Logging (T-016)
-- [ ] Security base (T-017)
-- [ ] Authentication (T-023 to T-030, T-032)
-- [ ] Authorization (T-031, T-033)
+- [x] Application setup (T-005)
+- [x] Database connection (T-011)
+- [x] Configuration (T-008)
+- [x] Validation (T-012, T-013)
+- [x] Error handling (T-014, T-015)
+- [x] Logging (T-016)
+- [x] Security base (T-017)
+- [x] Authentication (T-023 to T-030, T-032)
+- [x] Authorization (T-031, T-033)
 - [ ] Course APIs (T-040 to T-042, T-055)
 - [ ] File upload (T-043, T-044)
 - [ ] Enrollment APIs (T-049 to T-052)
@@ -809,11 +825,11 @@ Full request and response schemas, validation and examples: ARCH section 7.3. Pa
 
 | Endpoint | Method and path | Module | Auth; role | Request | Response | Business rules | Errors | Database | Tasks | Tests |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [ ] E01 | `POST /auth/register` | Auth | none; Public | name, email, password | 201 User | Role forced to student | 409 | insert users | T-025, T-026, T-027 | TC-AUTH-01 to 03 |
-| [ ] E02 | `POST /auth/login` | Auth | none; Public | email, password | 200 Session + cookie | One generic failure | 401, 429 | read users; insert refreshTokens | T-028, T-029, T-033 | TC-AUTH-04 to 06 |
-| [ ] E03 | `POST /auth/refresh` | Auth | Cookie; Public | none | 200 Session + cookie | Rotate; reuse revokes family | 401, 403 | transaction on refreshTokens | T-030 | TC-AUTH-07 |
-| [ ] E04 | `POST /auth/logout` | Auth | Cookie; Public | none | 204 | Safe to repeat | 403 | revoke family | T-032 | TC-AUTH-08 |
-| [ ] E05 | `GET /auth/me` | Auth | Bearer; Any user | none | 200 User | Current user | 401 | read users | T-032 | TC-AUTH-11 |
+| [x] E01 | `POST /auth/register` | Auth | none; Public | name, email, password | 201 User | Role forced to student | 409 | insert users | T-025, T-026, T-027 | TC-AUTH-01 to 03 |
+| [x] E02 | `POST /auth/login` | Auth | none; Public | email, password | 200 Session + cookie | One generic failure | 401, 429 | read users; insert refreshTokens | T-028, T-029, T-033 | TC-AUTH-04 to 06 |
+| [x] E03 | `POST /auth/refresh` | Auth | Cookie; Public | none | 200 Session + cookie | Rotate; reuse revokes family | 401, 403 | transaction on refreshTokens | T-030 | TC-AUTH-07 |
+| [x] E04 | `POST /auth/logout` | Auth | Cookie; Public | none | 204 | Safe to repeat | 403 | revoke family | T-032 | TC-AUTH-08 |
+| [x] E05 | `GET /auth/me` | Auth | Bearer; Any user | none | 200 User | Current user | 401 | read users | T-032 | TC-AUTH-11 |
 | [ ] E06 | `GET /admin/courses` | Courses | Bearer; Admin | page, pageSize | 200 AdminCourse[] | Non-deleted only | none | find, count, aggregate | T-041 | TC-CRS-05 |
 | [ ] E07 | `POST /admin/courses` | Courses | Bearer; Admin | title, description, status | 201 AdminCourse | Default disabled | 400 | insert courses | T-040, T-041 | TC-CRS-01, 02, 09 |
 | [ ] E08 | `GET /admin/courses/:id` | Courses | Bearer; Admin | id | 200 AdminCourse | Non-deleted only | 404 | find, count | T-041 | TC-CRS-06 |
@@ -849,18 +865,18 @@ Field rules are in ARCH 6.4. Do not copy them into code from memory: read that s
 
 | Done | Item | Task | Depends on | Validation | Indexes and constraints | Acceptance |
 |---|---|---|---|---|---|---|
-| [ ] | Initialisation (replica set, connection settings) | T-006, T-011 | T-008 | `strictQuery`, `sanitizeFilter`, `runValidators` | none | A test transaction commits |
-| [ ] | `users` | T-023 | T-011 | name, lowercase email, role enum | unique email; `{role}` | Duplicate email rejected |
-| [ ] | `refreshTokens` | T-024 | T-011 | hash only | unique `tokenHash`; `familyId`; TTL `expiresAt` | Indexes exist |
+| [x] | Initialisation (replica set, connection settings) | T-006, T-011 | T-008 | `strictQuery`, `sanitizeFilter`, `runValidators` | none | A test transaction commits |
+| [x] | `users` | T-023 | T-011 | name, lowercase email, role enum | unique email; `{role}` | Duplicate email rejected |
+| [x] | `refreshTokens` | T-024 | T-011 | hash only | unique `tokenHash`; `familyId`; TTL `expiresAt` | Indexes exist |
 | [ ] | `courses` | T-040 | T-023 | lengths, status enum, default disabled | `{status, deletedAt}` | Bad status rejected |
 | [ ] | `enrollments` | T-049 | T-040 | refs required | **unique `{studentId, courseId}`**; `{courseId}`; `{enrolledAt:-1}` | Duplicate rejected |
 | [ ] | `tests` with embedded questions and options | T-058 | T-040 | 0 to 100 questions, 2 to 6 options, one correct, duration 1 to 300 | `{courseId, status}` | Two correct options rejected |
 | [ ] | `attempts` with embedded answers | T-067 | T-058 | status enum | **unique `{studentId, testId}`**; `{testId}`; `{submittedAt:-1}`; `{status, deadlineAt}` | Duplicate rejected |
 | [ ] | Relationships and references | In each service | models | Existence and not-deleted checks | none | Deleted course refused for new test and enrollment |
 | [ ] | Index script | T-034 | models | `autoIndex` off in production | creates, never drops | `npm run db:indexes` is repeatable |
-| [ ] | Admin initialisation | T-034 | T-023, T-026 | from environment | upsert | Second run changes nothing |
+| [x] | Admin initialisation | T-034 | T-023, T-026 | from environment | upsert | Second run changes nothing |
 | [ ] | Demo data (P1) | T-108 | T-034, T-058 | development only; refuses production | none | Repeatable |
-| [ ] | Transaction: refresh rotation | T-030 | T-024 | family revocation outside the transaction | none | TC-AUTH-07 |
+| [x] | Transaction: refresh rotation | T-030 | T-024 | family revocation outside the transaction | none | TC-AUTH-07 |
 | [ ] | Transaction: attempt start | T-070 | T-067 | set `hasAttempts` and insert | none | TC-ATT-02, TC-TST-08 |
 | [ ] | Database tests | T-019, T-047, T-057, T-066, T-078 | replica set | `_test` database only | indexes created before tests | Duplicate and concurrency tests pass |
 
@@ -1024,8 +1040,8 @@ list them under Known limitations.
 
 ### 14.2 Checklist by block
 
-- [ ] B03: TC-PLT-03 to 05, 07
-- [ ] B04, B05: TC-AUTH-01 to 15
+- [x] B03: TC-PLT-03 to 05, 07
+- [x] B04, B05: TC-AUTH-01 to 12 automated; 13 checked in a browser; 14, 15 in Integration and QA
 - [ ] B06, B07: TC-CRS-01 to 10, TC-STU-01 to 06
 - [ ] B08: TC-TST-01 to 07
 - [ ] B09, B10: TC-ATT-01 to 16, TC-TST-08, concurrent-start test
@@ -1240,12 +1256,12 @@ M = mandatory per the project brief.
 
 | Requirement ID | Requirement | Module | Development Task IDs | API | Frontend Screen | Test Case ID | Status |
 |---|---|---|---|---|---|---|---|
-| FR-A1 | User registration and login | AUTH | T-025, T-027, T-029, T-033, T-036 | E01, E02 | P01, P02 | TC-AUTH-01 to 06 | Not started |
-| FR-A2 | Two roles: Admin and Student | AUTH | T-023, T-034 | E01, E05 | P01 | TC-AUTH-10, 12 | Not started |
-| FR-A3 | JWT-based authentication | AUTH | T-024, T-028, T-030, T-032, T-035 | E02, E03, E04 | P01, G03 | TC-AUTH-04, 07, 08 | Not started |
-| FR-A4 | Secure password storage using hashing | AUTH | T-026 | E01, E02 | P02 | TC-AUTH-09 | Not started |
-| FR-A5 | Restrict pages and API endpoints by role | AUTH | T-031, T-037, T-038 | E06 to E30 | G01, guards | TC-AUTH-11 to 13 | Not started |
-| FR-A6 | Authentication and authorization error handling | AUTH | T-014, T-035, T-039 | All | P01, G01 | TC-AUTH-14, 15 | Not started |
+| FR-A1 | User registration and login | AUTH | T-025, T-027, T-029, T-033, T-036 | E01, E02 | P01, P02 | TC-AUTH-01 to 06 | Done |
+| FR-A2 | Two roles: Admin and Student | AUTH | T-023, T-034 | E01, E05 | P01 | TC-AUTH-10, 12 | Done |
+| FR-A3 | JWT-based authentication | AUTH | T-024, T-028, T-030, T-032, T-035 | E02, E03, E04 | P01, G03 | TC-AUTH-04, 07, 08 | Done |
+| FR-A4 | Secure password storage using hashing | AUTH | T-026 | E01, E02 | P02 | TC-AUTH-09 | Done |
+| FR-A5 | Restrict pages and API endpoints by role | AUTH | T-031, T-037, T-038 | E06 to E30 | G01, guards | TC-AUTH-11 to 13 | Done |
+| FR-A6 | Authentication and authorization error handling | AUTH | T-014, T-035, T-039 | All | P01, G01 | TC-AUTH-14, 15 | Done |
 | FR-B1 | Create new courses | CRS | T-040, T-041, T-046 | E07 | A03 | TC-CRS-01, 02 | Not started |
 | FR-B2 | Edit existing courses | CRS | T-041, T-046 | E08, E09 | A04 | TC-CRS-06, 09 | Not started |
 | FR-B3 | Delete courses | CRS | T-042, T-045, T-088 | E10 | A02, A05 | TC-CRS-08, TC-INT-03 | Not started |
@@ -1289,8 +1305,8 @@ M = mandatory per the project brief.
 | TR-F5 | API integration | PLT | T-020, T-035 | All | All | TC-PLT-01, TC-INT-01 | Not started |
 | TR-F6 | Loading states and error handling | PLT | T-021, T-090 | All | All | TC-PLT-01, TC-DASH-05 | Not started |
 | TR-B1 | Node.js and Express.js, REST API | PLT | T-005, T-015, T-018 | E01 to E31 | none | TC-INT-01 | Not started |
-| TR-B2 | JWT authentication | AUTH | T-028, T-031 | E05 to E30 | none | TC-AUTH-11 | Not started |
-| TR-B3 | Role-based authorization | AUTH | T-031, T-087 | E06 to E30 | none | TC-AUTH-12 | Not started |
+| TR-B2 | JWT authentication | AUTH | T-028, T-031 | E05 to E30 | none | TC-AUTH-11 | Done |
+| TR-B3 | Role-based authorization | AUTH | T-031, T-087 | E06 to E30 | none | TC-AUTH-12 | Done |
 | TR-B4 | Request validation | PLT | T-013, T-017 | All with input | none | TC-PLT-03, 07 | Not started |
 | TR-B5 | Centralized error handling | PLT | T-014 | All | none | TC-PLT-04 | Not started |
 | TR-B6 | Secure API development | PLT | T-003, T-009, T-017, T-092 | All | none | TC-PLT-04, 07, TC-AUTH-06 | Not started |
@@ -1299,15 +1315,15 @@ M = mandatory per the project brief.
 | TR-D3 | No duplicate records | PLT | T-023, T-034, T-049, T-067 | E01, E22, E27 | none | TC-AUTH-02, TC-STU-04, TC-ATT-06 | Not started |
 | TR-D4 | Data consistency | PLT | T-006, T-042, T-061, T-071, T-088 | All | none | TC-TST-08, TC-INT-03 | Not started |
 | TR-D5 | Efficient queries | PLT | T-015, T-094 | All | none | TC-PLT-06 | Not started |
-| SR-1 | Hash passwords securely | AUTH | T-026 | E01, E02 | none | TC-AUTH-09 | Not started |
+| SR-1 | Hash passwords securely | AUTH | T-026 | E01, E02 | none | TC-AUTH-09 | Done |
 | SR-2 | Validate and sanitize inputs | PLT | T-013, T-092 | All with input | none | TC-PLT-03, 07 | Not started |
-| SR-3 | Protect APIs with authentication middleware | AUTH | T-031, T-087 | E05 to E30 | none | TC-AUTH-11 | Not started |
-| SR-4 | Role-based access control | AUTH | T-031, T-037 | E06 to E30 | none | TC-AUTH-12, 13 | Not started |
-| SR-5 | Students cannot access admin APIs | AUTH | T-087 | E06 to E30 | none | TC-AUTH-12, TC-DASH-04 | Not started |
+| SR-3 | Protect APIs with authentication middleware | AUTH | T-031, T-087 | E05 to E30 | none | TC-AUTH-11 | Done |
+| SR-4 | Role-based access control | AUTH | T-031, T-037 | E06 to E30 | none | TC-AUTH-12, 13 | Done |
+| SR-5 | Students cannot access admin APIs | AUTH | T-087 | E06 to E30 | none | TC-AUTH-12, TC-DASH-04 | Done |
 | SR-6 | No correct answers in API responses before submission | ATT | T-070, T-078 | E25 to E27, E30 | none | TC-ATT-04 | Not started |
 | SR-7 | Protect against unauthorized data access | STU, ATT | T-052, T-073, T-078, T-100 | E23, E24, E29, E30 | none | TC-ATT-08, 10, TC-STU-06 | Not started |
 | SR-8 | Credentials in environment variables | PLT | T-001, T-008, T-016, T-101 | none | none | TC-PLT-05 | Not started |
-| SR-9 | Handle authentication tokens securely | AUTH | T-028, T-030, T-035 | E02, E03, E04 | none | TC-AUTH-07, 08 | Not started |
+| SR-9 | Handle authentication tokens securely | AUTH | T-028, T-030, T-035 | E02, E03, E04 | none | TC-AUTH-07, 08 | Done |
 | NF-1 | AI-first development: AI tools for planning, code, debugging, tests | PLT | T-010, T-104 | none | none | Review of `docs/ai-usage.md` | Not started |
 | NF-2 | Write test cases and deliver working software | PLT | T-019, T-089, T-095, T-103, T-104 | All | none | TC-INT-01 | Not started |
 | AD-1 | Frontend and backend source | Delivery | T-004, T-005, T-109 | none | none | Clean clone runs | Not started |

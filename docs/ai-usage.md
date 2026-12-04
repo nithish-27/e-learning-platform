@@ -66,3 +66,21 @@ Not verified: image upload, offline retry and session expiry in a browser; any r
 screen readers. The main bundle chunk is 532 kB (164 kB gzip), above Vite's warning limit.
 
 Developer review: **pending**. Read the code before relying on it.
+
+## 2026-12-04: Module 1, authentication (T-023 to T-039)
+
+| Field | Content |
+|---|---|
+| Tool and version | Claude Code (cloud session), Claude Opus 5.5 |
+| Task | Authentication backend and integration with the existing frontend |
+| Prompt type | Initial |
+| Prompt | "Application Development – Autonomous Module-by-Module Implementation": follow `docs/development-execution-plan.md` module by module, branch and PR per module, test and verify each before moving on |
+| Files changed | See `docs/progress-report.md`, module 1 |
+
+| Problem | Correction | Validation |
+|---|---|---|
+| The design skills named in the prompt (Superpower, Pony Tail, Light Mode) are not installed in the session | Followed `docs/ux-blueprint.md` and the existing light Mantine theme; recorded as a limitation | Not applicable |
+| Container had Node 22 and no running Docker daemon; `engine-strict` needs Node 24 | Used the preinstalled Node 24 and started the Docker daemon for the Compose replica set | `npm ci`, `npm test` pass |
+| First browser script used label selectors that matched the password visibility button | Changed the script, not the app | Journey passes |
+
+Developer review: **pending**.
