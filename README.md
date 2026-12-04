@@ -77,11 +77,27 @@ This serves the UI against an in-browser mock API. Its demo accounts (they exist
 
 ## Tests and checks
 
-The API tests use a separate database, `elearn_test`, on the same local MongoDB (see `apps/api/vitest.config.js`). They refuse any database whose name does not end in `_test`.
+MongoDB must be running (`docker compose up -d --wait`). The backend tests use the `elearn_test` database and the API tests use `elearn_api_test`; both refuse any database whose name does not end in `_test`. No test reads `.env` or touches development or production data.
+
+Frontend and backend:
 
 ```bash
 npm test
 ```
+
+Every suite with coverage, plus the combined report (`reports/summary.html`) and the test case sheet (`reports/test-cases.csv`):
+
+```bash
+npm run test:report
+```
+
+API testing against the running server, with the API testing report and reference in `reports/api-testing/`:
+
+```bash
+npm run api:test:report
+```
+
+Single suites: `npm run test:web`, `npm run test:api`, `npm run coverage:web`, `npm run coverage:api`, `npm run api:test` (add file names to run some, for example `npm run api:test -- auth`). [docs/testing.md](docs/testing.md) explains every command, report and coverage figure.
 
 ```bash
 npm run lint
@@ -100,8 +116,6 @@ End-to-end journey (needs `npm run dev` running and `ADMIN_EMAIL` and `ADMIN_PAS
 ```bash
 npm run test:e2e
 ```
-
-Results of the last full run are in [docs/test-report.md](docs/test-report.md).
 
 ## API
 
@@ -126,19 +140,24 @@ In production the API also serves the built frontend, needs `UPLOAD_DIR` set to 
 ## Project layout
 
 ```text
-apps/api/        Express API: src/modules/<feature>, src/middleware, test/
+apps/api/        Express API: src/modules/<feature>, src/middleware, test/, api-tests/
 apps/web/        React app: src/features/<feature>, src/components, src/app
 packages/shared/ Zod schemas and constants shared by both
 e2e/             Playwright journey
-docs/            Architecture, plans, API files, database notes, test report, screenshots
+docs/            Architecture, plans, API files, database notes, testing guide, screenshots
+reports/         Generated test, coverage and API testing reports
+scripts/         Report generators
 ```
 
 ## Documentation
 
-| Document                                           | Contents                                               |
-| -------------------------------------------------- | ------------------------------------------------------ |
-| [docs/database.md](docs/database.md)               | Collections, fields, indexes and rules                 |
-| [docs/test-report.md](docs/test-report.md)         | Every test case with its result                        |
-| [docs/progress-report.md](docs/progress-report.md) | What each module delivered and how it was checked      |
-| [docs/ai-usage.md](docs/ai-usage.md)               | How AI tools were used                                 |
-| [docs/screenshots/](docs/screenshots/)             | Admin and student journeys at desktop and phone widths |
+| Document                                                                         | Contents                                               |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| [docs/database.md](docs/database.md)                                             | Collections, fields, indexes and rules                 |
+| [docs/testing.md](docs/testing.md)                                               | Test suites, commands, reports and coverage            |
+| [docs/test-report.md](docs/test-report.md)                                       | Every test case with its result                        |
+| [reports/summary.md](reports/summary.md)                                         | Latest test and coverage summary                       |
+| [reports/api-testing/api-test-report.md](reports/api-testing/api-test-report.md) | Latest API testing report                              |
+| [docs/progress-report.md](docs/progress-report.md)                               | What each module delivered and how it was checked      |
+| [docs/ai-usage.md](docs/ai-usage.md)                                             | How AI tools were used                                 |
+| [docs/screenshots/](docs/screenshots/)                                           | Admin and student journeys at desktop and phone widths |

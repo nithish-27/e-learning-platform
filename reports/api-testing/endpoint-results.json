@@ -1,0 +1,2113 @@
+{
+  "generated": "2026-12-04T17:25:13.173Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "Linux 6.18.44-fc-v1252",
+    "server": "node apps/api/src/server.js, NODE_ENV=test, one process per test file on a free local port",
+    "database": "MongoDB 8 replica set, database elearn_api_test (dropped and re-created per test file)",
+    "data": "Admin seeded with the db:seed function; all other data created through the API; test-only credentials",
+    "partialRun": null
+  },
+  "totals": {
+    "endpointsDocumented": 31,
+    "endpointsImplemented": 31,
+    "endpointsTested": 31,
+    "tests": 206,
+    "passed": 206,
+    "failed": 0,
+    "skipped": 0,
+    "calls": 686,
+    "durationMs": 16182.997802734375,
+    "passRate": 100
+  },
+  "endpoints": [
+    {
+      "id": "E01",
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "module": "Auth",
+      "description": "Create student",
+      "access": "Public",
+      "auth": "none",
+      "input": "name, email, password",
+      "success": "201 User",
+      "validation": "lengths, email",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 39,
+      "categories": [
+        "duplicate",
+        "edge",
+        "security",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        201,
+        400,
+        409,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        201,
+        400,
+        409,
+        413,
+        429
+      ],
+      "documentedButNotObserved": [
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 409,
+          "code": "EMAIL_TAKEN",
+          "message": "An account with this email exists."
+        },
+        {
+          "status": 413,
+          "code": "PAYLOAD_TOO_LARGE",
+          "message": "The request is too large."
+        },
+        {
+          "status": 429,
+          "code": "RATE_LIMITED",
+          "message": "Too many requests. Try again later."
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "module": "Auth",
+      "description": "Open session",
+      "access": "Public",
+      "auth": "none",
+      "input": "email, password",
+      "success": "200 Session + cookie",
+      "validation": "required",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 46,
+      "categories": [
+        "auth",
+        "security",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        429
+      ],
+      "documentedButNotObserved": [
+        413,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "INVALID_JSON",
+          "message": "The request body is not valid JSON."
+        },
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "INVALID_CREDENTIALS",
+          "message": "Email or password is incorrect."
+        },
+        {
+          "status": 429,
+          "code": "RATE_LIMITED",
+          "message": "Too many requests. Try again later."
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "module": "Auth",
+      "description": "Rotate and restore",
+      "access": "Public",
+      "auth": "Cookie",
+      "input": "none",
+      "success": "200 Session + cookie",
+      "validation": "Origin",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 69,
+      "categories": [
+        "auth",
+        "security",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403,
+        429
+      ],
+      "documentedButNotObserved": [
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "ORIGIN_NOT_ALLOWED",
+          "message": "This request origin is not allowed."
+        },
+        {
+          "status": 429,
+          "code": "RATE_LIMITED",
+          "message": "Too many requests. Try again later."
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "module": "Auth",
+      "description": "End session",
+      "access": "Public",
+      "auth": "Cookie",
+      "input": "none",
+      "success": "204",
+      "validation": "Origin",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 3,
+      "categories": [
+        "edge",
+        "security",
+        "success"
+      ],
+      "documentedStatuses": [
+        204,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        204,
+        403
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 403,
+          "code": "ORIGIN_NOT_ALLOWED",
+          "message": "This request origin is not allowed."
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "module": "Auth",
+      "description": "Current user",
+      "access": "Any logged-in user",
+      "auth": "Bearer",
+      "input": "none",
+      "success": "200 User",
+      "validation": "none",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 13,
+      "categories": [
+        "auth",
+        "role",
+        "security",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        401,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "method": "GET",
+      "path": "/api/v1/admin/courses",
+      "module": "Courses",
+      "description": "List courses",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "page, pageSize",
+      "success": "200 AdminCourse[]",
+      "validation": "pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 10,
+      "categories": [
+        "auth",
+        "edge",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "method": "POST",
+      "path": "/api/v1/admin/courses",
+      "module": "Courses",
+      "description": "Create",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "title, description, status",
+      "success": "201 AdminCourse",
+      "validation": "lengths, enum",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 57,
+      "categories": [
+        "auth",
+        "edge",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        201,
+        400,
+        401,
+        403,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        201,
+        400,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "method": "GET",
+      "path": "/api/v1/admin/courses/:id",
+      "module": "Courses",
+      "description": "View one",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "200 AdminCourse",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 7,
+      "categories": [
+        "auth",
+        "not-found",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "method": "PATCH",
+      "path": "/api/v1/admin/courses/:id",
+      "module": "Courses",
+      "description": "Edit, enable, disable",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "partial fields",
+      "success": "200 AdminCourse",
+      "validation": "at least one",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 13,
+      "categories": [
+        "auth",
+        "not-found",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "method": "DELETE",
+      "path": "/api/v1/admin/courses/:id",
+      "module": "Courses",
+      "description": "Soft delete",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "204",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 13,
+      "categories": [
+        "auth",
+        "not-found",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        204,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        204,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "method": "PUT",
+      "path": "/api/v1/admin/courses/:id/thumbnail",
+      "module": "Courses",
+      "description": "Upload image",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "multipart `thumbnail`",
+      "success": "200 AdminCourse",
+      "validation": "type, 2 MB",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 11,
+      "categories": [
+        "auth",
+        "edge",
+        "not-found",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        413
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "INVALID_FILE",
+          "message": "Use a JPEG, PNG or WebP image up to 2 MB."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        },
+        {
+          "status": 413,
+          "code": "PAYLOAD_TOO_LARGE",
+          "message": "The image is larger than 2 MB."
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "method": "GET",
+      "path": "/api/v1/admin/courses/:id/students",
+      "module": "Courses",
+      "description": "Roster",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "id, page",
+      "success": "200 Student[]",
+      "validation": "id, pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 9,
+      "categories": [
+        "auth",
+        "edge",
+        "not-found",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "method": "GET",
+      "path": "/api/v1/admin/tests",
+      "module": "Tests",
+      "description": "List tests",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "courseId, page",
+      "success": "200 TestRow[]",
+      "validation": "id, pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 7,
+      "categories": [
+        "auth",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "method": "POST",
+      "path": "/api/v1/admin/tests",
+      "module": "Tests",
+      "description": "Create",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "courseId, title, durationMinutes",
+      "success": "201 AdminTest",
+      "validation": "ranges",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 68,
+      "categories": [
+        "auth",
+        "edge",
+        "not-found",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        201,
+        400,
+        401,
+        403,
+        404,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        201,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "method": "GET",
+      "path": "/api/v1/admin/tests/:id",
+      "module": "Tests",
+      "description": "View with answers",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "200 AdminTest",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 7,
+      "categories": [
+        "auth",
+        "not-found",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "method": "PATCH",
+      "path": "/api/v1/admin/tests/:id",
+      "module": "Tests",
+      "description": "Edit, activate",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "title, durationMinutes, status",
+      "success": "200 AdminTest",
+      "validation": "at least one",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 57,
+      "categories": [
+        "auth",
+        "business",
+        "not-found",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        },
+        {
+          "status": 409,
+          "code": "TEST_INCOMPLETE",
+          "message": "Add at least one question before activating."
+        },
+        {
+          "status": 409,
+          "code": "TEST_LOCKED",
+          "message": "This test has attempts, so the duration cannot change."
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "method": "DELETE",
+      "path": "/api/v1/admin/tests/:id",
+      "module": "Tests",
+      "description": "Soft delete",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "204",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 9,
+      "categories": [
+        "auth",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        204,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        204,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "method": "PUT",
+      "path": "/api/v1/admin/tests/:id/questions",
+      "module": "Tests",
+      "description": "Replace questions",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "questions[]",
+      "success": "200 AdminTest",
+      "validation": "limits, one correct",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 71,
+      "categories": [
+        "auth",
+        "business",
+        "edge",
+        "not-found",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409,
+        413
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        },
+        {
+          "status": 409,
+          "code": "TEST_INCOMPLETE",
+          "message": "An active test needs at least one question."
+        },
+        {
+          "status": 409,
+          "code": "TEST_LOCKED",
+          "message": "This test has attempts, so the questions cannot change."
+        },
+        {
+          "status": 413,
+          "code": "PAYLOAD_TOO_LARGE",
+          "message": "The request is too large."
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "method": "GET",
+      "path": "/api/v1/admin/stats",
+      "module": "Dashboard",
+      "description": "Statistics",
+      "access": "Admin",
+      "auth": "Bearer",
+      "input": "none",
+      "success": "200 Stats",
+      "validation": "none",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 7,
+      "categories": [
+        "auth",
+        "edge",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "method": "GET",
+      "path": "/api/v1/courses",
+      "module": "Courses",
+      "description": "Catalogue",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "page",
+      "success": "200 CourseCard[]",
+      "validation": "pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 6,
+      "categories": [
+        "auth",
+        "edge",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "method": "GET",
+      "path": "/api/v1/courses/:id",
+      "module": "Courses",
+      "description": "Details",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "200 CourseDetail",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 11,
+      "categories": [
+        "auth",
+        "business",
+        "not-found",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "method": "POST",
+      "path": "/api/v1/courses/:id/enrollments",
+      "module": "Enrollments",
+      "description": "Enroll",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "id, empty body",
+      "success": "201 Enrollment",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 38,
+      "categories": [
+        "auth",
+        "business",
+        "duplicate",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        201,
+        400,
+        401,
+        403,
+        404,
+        409,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        201,
+        400,
+        401,
+        403,
+        404,
+        409
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        },
+        {
+          "status": 409,
+          "code": "ALREADY_ENROLLED",
+          "message": "You are already enrolled in this course."
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "method": "GET",
+      "path": "/api/v1/me/courses",
+      "module": "Enrollments",
+      "description": "My courses",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "page",
+      "success": "200 MyCourse[]",
+      "validation": "pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 5,
+      "categories": [
+        "auth",
+        "edge",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        400,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "method": "GET",
+      "path": "/api/v1/me/dashboard",
+      "module": "Dashboard",
+      "description": "Student summary",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "none",
+      "success": "200 StudentDashboard",
+      "validation": "none",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 6,
+      "categories": [
+        "auth",
+        "business",
+        "edge",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E25",
+      "method": "GET",
+      "path": "/api/v1/me/tests",
+      "module": "Attempts",
+      "description": "Available tests",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "page",
+      "success": "200 TestSummary[]",
+      "validation": "pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 5,
+      "categories": [
+        "auth",
+        "edge",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        400,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E26",
+      "method": "GET",
+      "path": "/api/v1/tests/:id",
+      "module": "Attempts",
+      "description": "One test summary",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "200 TestSummary",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 9,
+      "categories": [
+        "auth",
+        "business",
+        "not-found",
+        "role",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 403,
+          "code": "NOT_ENROLLED",
+          "message": "You must enroll in this course first."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E27",
+      "method": "POST",
+      "path": "/api/v1/tests/:id/attempts",
+      "module": "Attempts",
+      "description": "Start or resume",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "id, empty body",
+      "success": "201 or 200 ActiveAttempt",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 37,
+      "categories": [
+        "auth",
+        "business",
+        "duplicate",
+        "role",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        201,
+        400,
+        401,
+        403,
+        404,
+        409,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        201,
+        400,
+        401,
+        403,
+        404,
+        409
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [
+        200
+      ],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 403,
+          "code": "NOT_ENROLLED",
+          "message": "You must enroll in this course first."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        },
+        {
+          "status": 409,
+          "code": "ATTEMPT_ALREADY_COMPLETED",
+          "message": "You have already completed this test."
+        }
+      ]
+    },
+    {
+      "id": "E28",
+      "method": "POST",
+      "path": "/api/v1/attempts/:id/submit",
+      "module": "Attempts",
+      "description": "Submit and score",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "answers[]",
+      "success": "200 Result",
+      "validation": "ids, unique",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 30,
+      "categories": [
+        "auth",
+        "business",
+        "duplicate",
+        "not-found",
+        "role",
+        "security",
+        "success",
+        "validation"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409,
+        413,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        409
+      ],
+      "documentedButNotObserved": [
+        413,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Check the highlighted fields."
+        },
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        },
+        {
+          "status": 409,
+          "code": "ATTEMPT_ALREADY_COMPLETED",
+          "message": "You have already completed this test."
+        },
+        {
+          "status": 409,
+          "code": "ATTEMPT_EXPIRED",
+          "message": "Time expired. Your score is 0."
+        }
+      ]
+    },
+    {
+      "id": "E29",
+      "method": "GET",
+      "path": "/api/v1/me/attempts",
+      "module": "Attempts",
+      "description": "History",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "page",
+      "success": "200 AttemptRow[]",
+      "validation": "pagination",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 5,
+      "categories": [
+        "auth",
+        "role",
+        "security",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403
+      ],
+      "documentedButNotObserved": [
+        400,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        }
+      ]
+    },
+    {
+      "id": "E30",
+      "method": "GET",
+      "path": "/api/v1/me/attempts/:id",
+      "module": "Attempts",
+      "description": "One result",
+      "access": "Student",
+      "auth": "Bearer",
+      "input": "id",
+      "success": "200 Result",
+      "validation": "id",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 10,
+      "categories": [
+        "auth",
+        "business",
+        "not-found",
+        "role",
+        "security",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        400,
+        401,
+        403,
+        404,
+        429,
+        500
+      ],
+      "observedStatuses": [
+        200,
+        401,
+        403,
+        404
+      ],
+      "documentedButNotObserved": [
+        400,
+        429,
+        500
+      ],
+      "observedButNotDocumented": [],
+      "errors": [
+        {
+          "status": 401,
+          "code": "UNAUTHENTICATED",
+          "message": "Please log in again."
+        },
+        {
+          "status": 403,
+          "code": "FORBIDDEN",
+          "message": "You do not have access to this action."
+        },
+        {
+          "status": 404,
+          "code": "NOT_FOUND",
+          "message": "We could not find that item."
+        }
+      ]
+    },
+    {
+      "id": "E31",
+      "method": "GET",
+      "path": "/api/health",
+      "module": "System",
+      "description": "Liveness",
+      "access": "Public",
+      "auth": "none",
+      "input": "none",
+      "success": "200 or 503",
+      "validation": "none",
+      "implemented": true,
+      "inOpenApi": true,
+      "tested": true,
+      "tests": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "calls": 5,
+      "categories": [
+        "auth",
+        "edge",
+        "success"
+      ],
+      "documentedStatuses": [
+        200,
+        503
+      ],
+      "observedStatuses": [
+        200,
+        429
+      ],
+      "documentedButNotObserved": [
+        503
+      ],
+      "observedButNotDocumented": [
+        429
+      ],
+      "errors": [
+        {
+          "status": 429,
+          "code": "RATE_LIMITED",
+          "message": "Too many requests. Try again later."
+        }
+      ]
+    }
+  ],
+  "undocumentedRoutes": [
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "note": "development only (not served in production)"
+    }
+  ],
+  "envelopeIssues": []
+}

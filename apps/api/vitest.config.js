@@ -1,6 +1,6 @@
 import os from 'node:os';
 import path from 'node:path';
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
@@ -14,6 +14,8 @@ export default defineConfig({
       UPLOAD_DIR: path.join(os.tmpdir(), 'elearn-test-uploads'),
     },
     fileParallelism: false,
+    // The HTTP suite has its own config (api-tests/vitest.config.js) and starts real servers.
+    exclude: [...configDefaults.exclude, 'api-tests/**'],
     coverage: {
       provider: 'v8',
       include: ['src/**/*.js'],

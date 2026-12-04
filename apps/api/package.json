@@ -10,7 +10,8 @@
     "db:seed": "node --env-file-if-exists=../../.env src/db/seed.js",
     "docs:openapi": "node src/docs/export.js",
     "test:coverage": "vitest run --coverage",
-    "test:report": "vitest run --coverage --reporter=default --reporter=junit --reporter=json --outputFile.junit=../../reports/api/junit.xml --outputFile.json=../../reports/api/results.json"
+    "test:report": "vitest run --coverage --reporter=default --reporter=junit --reporter=json --outputFile.junit=../../reports/api/junit.xml --outputFile.json=../../reports/api/results.json",
+    "test:http": "vitest run --config api-tests/vitest.config.js"
   },
   "dependencies": {
     "@elearn/shared": "*",

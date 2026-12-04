@@ -1,0 +1,54 @@
+Postman collection run: docs/api/elearning.postman_collection.json
+Date: 2026-12-04T17:22:28Z
+Server: node apps/api/src/server.js (NODE_ENV=test) on port 4100, database elearn_postman_test (emptied first), admin from db:seed with test-only credentials
+Runner: a small Node runner for this collection (requests in order, one cookie jar, pm.test/pm.expect subset). Newman is not a project dependency; in Postman, use "Run collection" with the environment file
+
+ok   200 E31 Health
+ok   200 E02 Admin login
+ok   201 E01 Register student
+ok   200 E02 Student login
+ok   200 E03 Refresh
+ok   200 E05 Current user
+ok   201 E07 Create course
+ok   200 E06 List courses
+ok   200 E08 Get course
+ok   200 E09 Update course
+ok   400 E11 Replace thumbnail
+ok   200 E12 Enrolled students
+ok   201 E14 Create test
+ok   200 E18 Replace questions
+ok   200 E16 Activate test
+ok   200 E13 List tests
+ok   200 E15 Get test
+ok   200 E20 Catalogue
+ok   200 E21 Course details
+ok   201 E22 Enroll
+ok   200 E23 My courses
+ok   200 E25 Available tests
+ok   200 E26 Test summary
+ok   201 E27 Start attempt
+ok   200 E28 Submit
+ok   200 E29 History
+ok   200 E30 Result
+ok   200 E24 Dashboard
+ok   401 No token on an admin endpoint (401)
+ok   403 Admin calls a student endpoint (403)
+ok   409 E01 Same email again (409)
+ok   400 E01 Invalid fields and a role (400)
+ok   401 E02 Wrong password (401)
+ok   403 E03 Refresh without Origin (403)
+ok   400 E08 Malformed id (400)
+ok   404 E08 Unknown id (404)
+ok   409 E22 Enroll twice (409)
+ok   409 E27 Start a finished test (409)
+ok   409 E28 Submit twice (409)
+ok   400 E28 Client-sent score (400)
+ok   409 E16 Change the duration of a started test (409)
+ok   201 E14 Create an empty draft test
+ok   409 E16 Activate a test without questions (409)
+ok   200 E19 Statistics
+ok   403 Student calls an admin endpoint (403)
+ok   204 E17 Delete test
+ok   204 E10 Delete course
+ok   204 E04 Logout
+assertions passed 65, failed 0

@@ -1,5 +1,7 @@
 # Test execution report
 
+> This report records the plan's test cases at module 8 delivery. The test suite has grown since; current results for every suite are in [reports/summary.md](../reports/summary.md) and [reports/api-testing/api-test-report.md](../reports/api-testing/api-test-report.md), and [testing.md](testing.md) explains how to produce them.
+
 Run on 2026-12-04 on branch `docs/delivery`: commit `3b322a4` (module 7) plus the module 8 changes committed with this report. Commands: `npm test`, `npm run lint`, `npm run format:check`, `npm run build`, `npm run test:e2e`. No automated test was skipped. Environment: Node.js 24, MongoDB 8 single-node replica set in Docker, headless Chromium for browser checks.
 
 ## Summary

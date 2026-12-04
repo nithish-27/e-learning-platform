@@ -12,17 +12,26 @@ const out = path.join(root, 'reports');
 const SUITES = [
   { key: 'web', name: 'Frontend', workspace: '@elearn/web', dir: 'apps/web', prefix: 'WEB' },
   { key: 'api', name: 'Backend', workspace: '@elearn/api', dir: 'apps/api', prefix: 'API' },
+  // The HTTP suite against the running server; its own report is in reports/api-testing.
+  {
+    key: 'api-testing',
+    name: 'API (HTTP)',
+    script: 'scripts/api-report.js',
+    dir: 'apps/api',
+    prefix: 'HTTP',
+    noCoverage: true,
+  },
 ];
 
 mkdirSync(out, { recursive: true });
 const exitCodes = {};
 if (!process.argv.includes('--skip-run')) {
   for (const suite of SUITES) {
-    console.log(`\n=== ${suite.name} tests (${suite.workspace}) ===`);
-    const run = spawnSync('npm', ['run', 'test:report', '-w', suite.workspace], {
-      cwd: root,
-      stdio: 'inherit',
-    });
+    console.log(`\n=== ${suite.name} tests (${suite.workspace ?? suite.script}) ===`);
+    const [cmd, cmdArgs] = suite.script
+      ? [process.execPath, [suite.script]]
+      : ['npm', ['run', 'test:report', '-w', suite.workspace]];
+    const run = spawnSync(cmd, cmdArgs, { cwd: root, stdio: 'inherit' });
     exitCodes[suite.key] = run.status;
   }
 }
@@ -45,7 +54,7 @@ function moduleOf(file, dir) {
   const rel = path.relative(path.join(root, dir), file).replaceAll('\\', '/');
   const feature = rel.match(/features\/([^/]+)(?:\/([^/]+))?/);
   if (feature) return feature[1] === 'tests' && feature[2] ? `tests/${feature[2]}` : feature[1];
-  const name = path.basename(rel).replace(/\.test\.jsx?$/, '');
+  const name = path.basename(rel).replace(/(\.api)?\.test\.jsx?$/, '');
   return rel.startsWith('src/') && !rel.startsWith('src/modules')
     ? `${path.dirname(rel).slice(4)}/${name}`
     : name;
@@ -205,6 +214,13 @@ md.push('## Coverage gaps', '', `Files under ${GAP}% line coverage, lowest first
 for (const s of present) {
   const gaps = s.files.filter((f) => f.lines < GAP);
   md.push(`### ${s.name}`, '');
+  if (s.noCoverage) {
+    md.push(
+      'Not measured: the server runs in a separate process. Backend coverage comes from the backend suite.',
+      '',
+    );
+    continue;
+  }
   if (!gaps.length) {
     md.push('None.', '');
     continue;
@@ -218,6 +234,12 @@ md.push('| Report | Location |', '|---|---|');
 for (const s of present) {
   md.push(`| ${s.name} JUnit XML | \`reports/${s.key}/junit.xml\` |`);
   md.push(`| ${s.name} results JSON | \`reports/${s.key}/results.json\` |`);
+  if (s.noCoverage) {
+    md.push(
+      `| ${s.name} report (Markdown, HTML) and API reference | \`reports/${s.key}/api-test-report.md\`, \`.html\`, \`api-reference.md\` |`,
+    );
+    continue;
+  }
   md.push(`| ${s.name} coverage HTML (not committed) | \`reports/${s.key}/coverage/index.html\` |`);
   md.push(`| ${s.name} coverage summary JSON | \`reports/${s.key}/coverage-summary.json\` |`);
   md.push(`| ${s.name} LCOV (not committed) | \`reports/${s.key}/coverage/lcov.info\` |`);
@@ -269,7 +291,7 @@ ${suites
   .map((s) =>
     s.missing
       ? `<tr><td>${s.name}</td><td colspan="10">No results found.</td></tr>`
-      : `<tr><td>${s.name}</td><td class="num">${s.total}</td><td class="num">${s.passed}</td><td class="num">${s.failed}</td><td class="num">${s.skipped}</td><td class="num">${ms(s.duration)}</td>${METRICS.map((m) => covCell(s.coverage?.[m]?.pct)).join('')}<td><a href="${s.key}/coverage/index.html">coverage</a> · <a href="${s.key}/junit.xml">JUnit</a> · <a href="${s.key}/results.json">JSON</a></td></tr>`,
+      : `<tr><td>${s.name}</td><td class="num">${s.total}</td><td class="num">${s.passed}</td><td class="num">${s.failed}</td><td class="num">${s.skipped}</td><td class="num">${ms(s.duration)}</td>${METRICS.map((m) => covCell(s.coverage?.[m]?.pct)).join('')}<td>${s.noCoverage ? `<a href="${s.key}/api-test-report.html">report</a>` : `<a href="${s.key}/coverage/index.html">coverage</a>`} · <a href="${s.key}/junit.xml">JUnit</a> · <a href="${s.key}/results.json">JSON</a></td></tr>`,
   )
   .join('\n')}
 </tbody></table>

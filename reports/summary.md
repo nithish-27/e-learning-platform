@@ -1,12 +1,13 @@
 # Test summary
 
-Generated 2026-12-04T13:50:58.071Z by `npm run test:report`. Every number below comes from that run.
+Generated 2026-12-04T17:25:13.211Z by `npm run test:report`. Every number below comes from that run.
 
 | Suite | Total | Passed | Failed | Skipped | Duration | Statements | Branches | Functions | Lines |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Frontend | 136 | 136 | 0 | 0 | 16.67 s | 92.68% | 87.95% | 93.40% | 93.73% |
-| Backend | 208 | 208 | 0 | 0 | 14.36 s | 95.26% | 87.45% | 99.09% | 96.32% |
-| **All** | **344** | **344** | **0** | **0** | **31.04 s** | | | | |
+| Frontend | 136 | 136 | 0 | 0 | 17.29 s | 92.57% | 87.76% | 93.40% | 93.61% |
+| Backend | 208 | 208 | 0 | 0 | 13.64 s | 95.27% | 87.66% | 99.09% | 96.33% |
+| API (HTTP) | 206 | 206 | 0 | 0 | 16.18 s | n/a | n/a | n/a | n/a |
+| **All** | **550** | **550** | **0** | **0** | **47.12 s** | | | | |
 
 ## Results by module
 
@@ -45,6 +46,20 @@ Generated 2026-12-04T13:50:58.071Z by `npm run test:report`. Every number below 
 | security | 82 | 82 | 0 | 0 |
 | tests | 9 | 9 | 0 | 0 |
 
+### API (HTTP)
+
+| Module | Tests | Passed | Failed | Skipped |
+|---|---:|---:|---:|---:|
+| access | 80 | 80 | 0 | 0 |
+| attempts | 27 | 27 | 0 | 0 |
+| auth | 20 | 20 | 0 | 0 |
+| catalogue | 12 | 12 | 0 | 0 |
+| courses.admin | 24 | 24 | 0 | 0 |
+| dashboard | 5 | 5 | 0 | 0 |
+| ratelimit | 4 | 4 | 0 | 0 |
+| system | 9 | 9 | 0 | 0 |
+| tests.admin | 25 | 25 | 0 | 0 |
+
 ## Failures
 
 None.
@@ -70,6 +85,10 @@ Files under 80% line coverage, lowest first.
 | src/db/models.js | 0.00% | 0.00% | 0.00% | 0.00% |
 | src/db/seed.js | 25.00% | 12.50% | 100.00% | 25.00% |
 
+### API (HTTP)
+
+Not measured: the server runs in a separate process. Backend coverage comes from the backend suite.
+
 ## Report files
 
 | Report | Location |
@@ -84,5 +103,8 @@ Files under 80% line coverage, lowest first.
 | Backend coverage HTML (not committed) | `reports/api/coverage/index.html` |
 | Backend coverage summary JSON | `reports/api/coverage-summary.json` |
 | Backend LCOV (not committed) | `reports/api/coverage/lcov.info` |
+| API (HTTP) JUnit XML | `reports/api-testing/junit.xml` |
+| API (HTTP) results JSON | `reports/api-testing/results.json` |
+| API (HTTP) report (Markdown, HTML) and API reference | `reports/api-testing/api-test-report.md`, `.html`, `api-reference.md` |
 | Test case sheet | `reports/test-cases.csv` |
 | This summary | `reports/summary.md`, `reports/summary.html` |
