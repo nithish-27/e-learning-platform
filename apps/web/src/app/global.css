@@ -1,0 +1,9 @@
+/* Secondary text at 4.5:1 or better on white. */
+:root[data-mantine-color-scheme='light'] {
+  --mantine-color-dimmed: var(--mantine-color-gray-7);
+}
+
+h1 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
