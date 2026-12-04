@@ -17,7 +17,9 @@ export function Component() {
     queryKey: keys.adminCourse(courseId),
     queryFn: ({ signal }) => api.getCourse(courseId, signal),
   });
-  const course = query.data?.data;
+  // The form keeps its first values, so wait for the refetch on mount: a cached copy can be
+  // out of date (for example after the status was changed in the course list).
+  const course = query.isFetchedAfterMount ? query.data?.data : undefined;
   const detail = `/admin/courses/${courseId}`;
 
   const save = async (values, file, allowLeave) => {
@@ -45,7 +47,11 @@ export function Component() {
   return (
     <>
       <PageHeader title="Edit course" back={{ to: detail, label: 'Back to course' }} />
-      <StateBoundary {...query} onRetry={query.refetch}>
+      <StateBoundary
+        {...query}
+        isPending={query.isPending || (!course && !query.isError)}
+        onRetry={query.refetch}
+      >
         {course && (
           <CourseForm
             key={course.id}

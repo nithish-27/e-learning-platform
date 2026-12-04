@@ -147,6 +147,18 @@ describe('course form', () => {
     expect(await findText('Course saved.')).toBeInTheDocument();
     expect(await find('heading', 'JavaScript Essentials')).toBeInTheDocument();
   });
+  it('opens the edit form with the latest status after a change in the list', async () => {
+    // The detail page caches the course as disabled; the list then enables it.
+    const { user } = renderApp(`/admin/courses/${DB}`, { as: 'admin' });
+    expect(await find('heading', 'Database Design')).toBeInTheDocument();
+    await user.click(screen.getByRole('link', { name: 'Courses' }));
+    await user.click(await find('switch', 'Disabled: Database Design'));
+    expect(await find('switch', 'Enabled: Database Design')).toBeChecked();
+    const row = screen.getByRole('row', { name: /Database Design/ });
+    await user.click(within(row).getByRole('link', { name: 'Edit' }));
+    const status = await screen.findByLabelText(/^status/i, {}, WAIT);
+    expect(status).toHaveValue('enabled');
+  });
 });
 
 describe('course detail', () => {
