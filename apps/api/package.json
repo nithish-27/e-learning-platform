@@ -6,7 +6,8 @@
     "dev": "node --watch --env-file-if-exists=../../.env src/server.js",
     "start": "node --env-file-if-exists=../../.env src/server.js",
     "test": "vitest run",
-    "db:indexes": "node --env-file-if-exists=../../.env src/db/syncIndexes.js"
+    "db:indexes": "node --env-file-if-exists=../../.env src/db/syncIndexes.js",
+    "db:seed": "node --env-file-if-exists=../../.env src/db/seed.js"
   },
   "dependencies": {
     "@elearn/shared": "*",

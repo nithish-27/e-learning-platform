@@ -19,7 +19,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:indexes": "npm run db:indexes -w @elearn/api"
+    "db:indexes": "npm run db:indexes -w @elearn/api",
+    "db:seed": "npm run db:seed -w @elearn/api"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

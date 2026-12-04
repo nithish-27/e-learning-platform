@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 import { loadEnv } from '../config/env.js';
 import { connectDatabase, disconnectDatabase } from './connect.js';
 
-// Import each model file here as its module is built, so it is registered.
+import './models.js';
 
 const env = loadEnv();
 await connectDatabase(env.MONGODB_URI, { production: true });
