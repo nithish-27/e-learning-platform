@@ -34,3 +34,31 @@ Branch `feat/auth`.
 
 - TC-AUTH-14 and 15 (expiry during use, refused refresh) are scheduled for the Integration and QA module with a short token lifetime.
 - `npm audit` still reports the `cross-spawn` finding recorded in `docs/ai-usage.md` (blocked by `min-release-age`).
+
+## Module 2: Course management (T-040 to T-048)
+
+Branch `feat/courses` (stacked on `feat/auth`).
+
+**Completed tasks**
+
+| Task | Result |
+|---|---|
+| T-040 | `courses` model (lengths, status enum default `disabled`, immutable `createdBy`, `{status, deletedAt}` index); shared `courseUpdateSchema`, `paginationSchema`, `idParamsSchema` |
+| T-041, T-042 | E06 list (newest first, `enrolledCount` from one aggregation), E07 create, E08 view, E09 partial update incl. status, E10 soft delete |
+| T-043, T-044 | multer memory upload (2 MB, one file, no fields), `sharp` decode check (JPEG, PNG, WebP; 24 MP limit), 800x450 WebP under a random name, old file removed after the database update; `/uploads` static with long cache and `nosniff`; multer errors mapped to 400 `INVALID_FILE` and 413 |
+| T-045, T-046 | Existing screens verified against the real API |
+| T-047 | `apps/api/test/courses.test.js`: TC-CRS-01 to 06, 08, 09 and TC-PLT-07 |
+| T-048 (P1) | Not added |
+
+The `enrollments` model (T-049) was added here because E06 and E08 return `enrolledCount`; its routes come in module 3.
+
+**Files changed**: `packages/shared/src/schemas/{common,course}.js`, `apps/api/src/modules/courses/`, `apps/api/src/modules/enrollments/{enrollment.model,enrollments.service}.js`, `apps/api/src/middleware/{upload,error}.js`, `apps/api/src/routes/admin.router.js`, `apps/api/src/app.js`, `apps/api/src/db/models.js`, `apps/api/vitest.config.js`, `apps/api/test/{helpers,courses.test}.js`.
+
+**Tests performed**
+
+- `npm test`: API 30 passed (5 files), web 8 passed. Lint and format check pass.
+- Browser: empty state "No courses yet"; client validation on an empty form; create with a JPEG, redirected to the detail page showing the stored WebP; enable with the list switch (toast); edit title; delete through the confirm dialog (toast). No page errors or 5xx responses.
+
+**Remaining issues**
+
+- The course detail page shows "We could not find that page." in the roster section until E12 exists (module 3).

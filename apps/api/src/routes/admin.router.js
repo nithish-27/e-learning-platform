@@ -2,9 +2,11 @@
 import express from 'express';
 import { ROLES } from '@elearn/shared';
 import { requireAuth, requireRole } from '../middleware/auth.js';
+import { createAdminCoursesRouter } from '../modules/courses/courses.admin.routes.js';
 
 export function createAdminRouter({ env }) {
   const router = express.Router();
   router.use(requireAuth(env), requireRole(ROLES.ADMIN));
+  router.use('/courses', createAdminCoursesRouter({ env }));
   return router;
 }

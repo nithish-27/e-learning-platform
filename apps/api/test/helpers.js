@@ -50,3 +50,17 @@ export async function makeUser(overrides = {}) {
 
 export const tokenFor = (user) => signAccessToken({ id: user._id, role: user.role }, env);
 export const bearer = async (user) => ({ Authorization: `Bearer ${await tokenFor(user)}` });
+
+let courseCounter = 0;
+export async function makeCourse(overrides = {}) {
+  const { Course } = await import('../src/modules/courses/course.model.js');
+  courseCounter += 1;
+  const createdBy = overrides.createdBy ?? (await makeUser({ role: 'admin' }))._id;
+  return Course.create({
+    title: `Course ${courseCounter}`,
+    description: 'A course for tests.',
+    status: 'enabled',
+    ...overrides,
+    createdBy,
+  });
+}

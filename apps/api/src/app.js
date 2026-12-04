@@ -43,7 +43,11 @@ export function createApp({ env, logger, docsRouter, rateLimits: overrides }) {
     }),
   );
 
-  app.use('/uploads', express.static(env.UPLOAD_DIR, { index: false }));
+  // File names are random and never reused, so they can be cached for a long time.
+  app.use(
+    '/uploads',
+    express.static(env.UPLOAD_DIR, { index: false, maxAge: '365d', immutable: true }),
+  );
   if (isProduction) app.use(express.static(webDist));
 
   app.use('/api', createLimiter({ limit: rateLimits.general }));

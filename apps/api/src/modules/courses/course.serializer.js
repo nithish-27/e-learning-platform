@@ -1,0 +1,13 @@
+export const thumbnailUrl = (course) =>
+  course.thumbnailPath ? `/uploads/${course.thumbnailPath}` : null;
+
+export const serializeAdminCourse = (course, enrolledCount) => ({
+  id: String(course._id),
+  title: course.title,
+  description: course.description,
+  status: course.status,
+  thumbnailUrl: thumbnailUrl(course),
+  enrolledCount,
+  createdAt: course.createdAt,
+  updatedAt: course.updatedAt,
+});
