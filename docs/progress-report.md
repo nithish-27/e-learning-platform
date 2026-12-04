@@ -221,7 +221,7 @@ Branch `docs/delivery` (stacked on `feat/qa`).
 |---|---|
 | T-096 | `apps/api/src/docs/openapi.js` documents all 31 endpoints (request schemas are the shared Zod schemas; response schemas follow the serializers), served at `/api/docs` outside production and exported to `docs/api/openapi.json` with `npm run docs:openapi`. A test checks that E01 to E31 are all present |
 | T-097 | `README.md`: requirements, setup, run, mock mode, tests, API files, production notes, layout |
-| T-098 (P1) | `docs/database.md`: collections, fields, rules, indexes, relationships |
+| T-098 (P1) | `docs/database.md` (now `docs/database-schema.md`): collections, fields, rules, indexes, relationships |
 | T-104 | `docs/ai-usage.md` updated for modules 2 to 8; test report and handover below |
 | T-105 | `docs/api/elearning.postman_collection.json` and `elearning.postman_environment.json`: every endpoint in run order, ids and tokens saved between requests, no credentials stored |
 | T-106 | `docs/test-report.md`: 73 test cases, 72 Pass, 1 Not run (TC-PLT-06) |

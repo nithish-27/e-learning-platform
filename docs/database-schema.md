@@ -1,110 +1,371 @@
-# Database
+# Database Schema
 
-MongoDB 8, run as a replica set (a single node locally) because starting an attempt and rotating a refresh token use transactions. Mongoose models live in `apps/api/src/modules/*/*.model.js`; `npm run db:indexes` creates every index listed here.
+The MongoDB collections of the E-Learning Platform, as implemented by the Mongoose models in `apps/api/src/modules/*/*.model.js`. The design reasoning is in [system-architecture.md, section 6](system-architecture.md#6-database-architecture-and-data-modeling); this document describes what the code does.
 
-Global Mongoose settings: `strictQuery`, `sanitizeFilter` (operator objects in filters are rejected unless wrapped in `mongoose.trusted`) and `runValidators` on updates. Every collection has `createdAt` and `updatedAt`.
+## Contents
 
-## Relationships
+- [Overview](#overview)
+- [Relationship diagram](#relationship-diagram)
+- [Collections](#collections): [users](#users), [refreshtokens](#refreshtokens), [courses](#courses), [enrollments](#enrollments), [tests](#tests), [attempts](#attempts)
+- [Indexes](#indexes)
+- [Data integrity](#data-integrity)
+- [Data that is not stored](#data-that-is-not-stored)
+- [Local setup and maintenance](#local-setup-and-maintenance)
+
+## Overview
+
+| Topic | Implementation |
+|---|---|
+| Database | MongoDB 8.0, accessed with Mongoose 9 |
+| Topology | A replica set (a single node locally, see `docker-compose.yml`). Starting an attempt and rotating a refresh token run in transactions, which need one |
+| Collections | `users`, `refreshtokens`, `courses`, `enrollments`, `tests`, `attempts` |
+| Common fields | Every document has `_id` (ObjectId), `createdAt` and `updatedAt` (set by Mongoose `timestamps`) and `__v` (Mongoose version key) |
+| Global settings (`db/connect.js`) | `strictQuery`; `sanitizeFilter` (query operators in filters are rejected unless wrapped in `mongoose.trusted()`); `runValidators` on updates; `autoIndex` off in production |
+| Validation layers | Zod schemas in `packages/shared` validate every request first; the Mongoose rules below are the second line |
+| Deletion | Courses and tests are soft deleted (`deletedAt`). Users, enrollments and attempts are never deleted by the application. Refresh tokens are removed by a TTL index |
+
+## Relationship diagram
+
+`PK` is `_id`, `FK` an ObjectId reference (MongoDB has no foreign keys; the services check references), `UK` a unique field. Questions, options and answers are embedded documents.
 
 ```mermaid
 erDiagram
   users ||--o{ refreshtokens : "has sessions"
   users ||--o{ courses : "creates (admin)"
   users ||--o{ enrollments : "enrolls (student)"
-  courses ||--o{ enrollments : ""
-  courses ||--o{ tests : ""
-  tests ||--o{ attempts : ""
+  courses ||--o{ enrollments : "has"
+  courses ||--o{ tests : "contains"
   users ||--o{ attempts : "takes (student)"
+  tests ||--o{ attempts : "receives"
+  tests ||--o{ questions : "embeds"
+  questions ||--|{ options : "embeds"
+  attempts ||--o{ answers : "embeds"
+
+  users {
+    ObjectId _id PK
+    string name
+    string email UK
+    string passwordHash
+    string role
+  }
+  refreshtokens {
+    ObjectId _id PK
+    ObjectId userId FK
+    string familyId
+    string tokenHash UK
+    date expiresAt
+    date revokedAt
+  }
+  courses {
+    ObjectId _id PK
+    string title
+    string description
+    string thumbnailPath
+    string status
+    ObjectId createdBy FK
+    date deletedAt
+  }
+  enrollments {
+    ObjectId _id PK
+    ObjectId studentId FK
+    ObjectId courseId FK
+    date enrolledAt
+  }
+  tests {
+    ObjectId _id PK
+    ObjectId courseId FK
+    string title
+    int durationMinutes
+    string status
+    boolean hasAttempts
+    date deletedAt
+  }
+  questions {
+    ObjectId _id PK
+    string text
+  }
+  options {
+    ObjectId _id PK
+    string text
+    boolean isCorrect
+  }
+  attempts {
+    ObjectId _id PK
+    ObjectId testId FK
+    ObjectId studentId FK
+    string status
+    date startedAt
+    date deadlineAt
+    date submittedAt
+    int score
+    int totalQuestions
+  }
+  answers {
+    ObjectId questionId FK
+    ObjectId optionId FK
+  }
 ```
 
-Questions and options are embedded in `tests`; answers are embedded in `attempts`. Progress, scores per course and statistics are computed, not stored.
+Two pairs are unique: `enrollments (studentId, courseId)` and `attempts (studentId, testId)`.
 
 ## Collections
 
+Field tables omit `_id`, `createdAt`, `updatedAt` and `__v`, which every document has. "Required" is the Mongoose `required` rule.
+
 ### users
 
-| Field | Type | Rules |
-|---|---|---|
-| name | string | 2 to 80 characters, trimmed |
-| email | string | unique, lowercase, valid email, at most 254 |
-| passwordHash | string | argon2id; never selected unless asked for |
-| role | `admin` or `student` | immutable; registration always creates `student`, the admin comes from `npm run db:seed` |
+Accounts of both roles. Model: `User`, `modules/users/user.model.js`.
 
-Indexes: `{email: 1}` unique, `{role: 1}`.
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `name` | String | yes | | Trimmed, 2 to 80 characters |
+| `email` | String | yes | | Trimmed, lowercased, at most 254 characters, must match `^[^\s@]+@[^\s@]+\.[^\s@]+$`; **unique** |
+| `passwordHash` | String | yes | | Argon2id encoded hash. `select: false`: never returned by a query unless asked for with `+passwordHash` |
+| `role` | String | yes | `student` | `admin` or `student`; **immutable** |
+
+Rules:
+
+- Registration (E01) always creates a `student`. The only admin comes from `npm run db:seed`, which upserts `ADMIN_EMAIL` with the name `Administrator`; a second run changes nothing.
+- There is no update or delete function for users.
+
+Example:
+
+```json
+{
+  "_id": { "$oid": "6750a1000000000000000001" },
+  "name": "Asha Rao",
+  "email": "asha@example.test",
+  "passwordHash": "<argon2id hash>",
+  "role": "student",
+  "createdAt": { "$date": "2026-12-04T09:00:00.000Z" },
+  "updatedAt": { "$date": "2026-12-04T09:00:00.000Z" }
+}
+```
 
 ### refreshtokens
 
-| Field | Type | Rules |
-|---|---|---|
-| userId | ObjectId → users | required |
-| familyId | string | one per login; reuse of a rotated token revokes the whole family |
-| tokenHash | string | SHA-256 of the token; the token itself is only in the cookie |
-| expiresAt | date | 7 days after issue by default |
-| revokedAt | date or null | set on rotation, logout or reuse |
+One document per issued refresh token. Model: `RefreshToken`, `modules/auth/refreshToken.model.js`.
 
-Indexes: `{tokenHash: 1}` unique, `{familyId: 1}`, `{expiresAt: 1}` with TTL 0 (MongoDB deletes expired tokens).
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `userId` | ObjectId → `users` | yes | | Owner of the session |
+| `familyId` | String | yes | | A UUID created at login and kept through every rotation of that login |
+| `tokenHash` | String | yes | | SHA-256 hex of the token; the token itself exists only in the browser cookie; **unique** |
+| `expiresAt` | Date | yes | | Issue time plus `REFRESH_TOKEN_TTL_DAYS` (7 by default); TTL index |
+| `revokedAt` | Date or null | no | `null` | Set on rotation, logout or reuse |
+
+Rules:
+
+- Refresh (E03) revokes the presented token and inserts its replacement in one transaction.
+- Presenting a token that is already revoked revokes every token of its family (reuse detection). Logout (E04) does the same for the current family.
+- MongoDB deletes a document once `expiresAt` has passed (TTL index with `expireAfterSeconds: 0`).
 
 ### courses
 
-| Field | Type | Rules |
-|---|---|---|
-| title | string | 3 to 120 |
-| description | string | 1 to 5000 |
-| thumbnailPath | string or null | relative path under `UPLOAD_DIR`, served at `/uploads/...`; always an 800 × 450 WebP |
-| status | `enabled` or `disabled` | default `disabled` |
-| createdBy | ObjectId → users | immutable |
-| deletedAt | date or null | soft delete |
+Model: `Course`, `modules/courses/course.model.js`.
 
-Indexes: `{status: 1, deletedAt: 1}`.
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `title` | String | yes | | Trimmed, 3 to 120 characters; titles may repeat |
+| `description` | String | yes | | Trimmed, 1 to 5000 characters, plain text |
+| `thumbnailPath` | String or null | no | `null` | Path relative to `UPLOAD_DIR`, such as `courses/9f3c1a7e2b4d4c0e.webp`; served at `/uploads/<path>`. Always an 800 × 450 WebP written by the server |
+| `status` | String | yes | `disabled` | `enabled` or `disabled` |
+| `createdBy` | ObjectId → `users` | yes | | The admin who created it; **immutable** |
+| `deletedAt` | Date or null | no | `null` | Soft delete |
 
-A disabled course leaves the catalogue but stays visible, as unavailable, to students already enrolled. A deleted course disappears everywhere; its enrollments, tests and attempts stay so history and results remain readable.
+Rules:
+
+- A disabled course leaves the catalogue and accepts no new enrollments or attempts. Students already enrolled still see it, marked unavailable.
+- A deleted course disappears from every list. Its enrollments, tests and attempts are kept, so history and results stay readable, and running attempts can still be submitted.
+- Replacing the thumbnail writes the new file before updating the document, then removes the old file. The file is kept when the course is deleted.
 
 ### enrollments
 
-| Field | Type | Rules |
-|---|---|---|
-| studentId | ObjectId → users | immutable |
-| courseId | ObjectId → courses | immutable |
-| enrolledAt | date | default now |
+The many-to-many link between students and courses. Model: `Enrollment`, `modules/enrollments/enrollment.model.js`.
 
-Indexes: `{studentId: 1, courseId: 1}` unique (no double enrollment), `{courseId: 1}`, `{enrolledAt: -1}`.
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `studentId` | ObjectId → `users` | yes | | From the access token; **immutable** |
+| `courseId` | ObjectId → `courses` | yes | | **immutable** |
+| `enrolledAt` | Date | yes | now | |
+
+Rules:
+
+- One enrollment per student and course (unique index). A duplicate insert fails with error 11000, which the API returns as 409 `ALREADY_ENROLLED`.
+- Enrolling requires a course that exists, is enabled and is not deleted (checked by the service).
+- There is no unenroll function.
 
 ### tests
 
-| Field | Type | Rules |
-|---|---|---|
-| courseId | ObjectId → courses | immutable |
-| title | string | 3 to 120 |
-| durationMinutes | integer | 1 to 300; cannot change once `hasAttempts` is true |
-| status | `active` or `inactive` | default `inactive`; activation needs at least one question |
-| hasAttempts | boolean | set when the first attempt starts, never reset; locks duration and questions |
-| deletedAt | date or null | soft delete |
-| questions | array, at most 100 | each `{_id, text (1 to 1000), options}` |
-| questions.options | array of 2 to 6 | each `{_id, text (1 to 500), isCorrect}`; exactly one correct |
+Timed multiple-choice tests with their questions embedded. Model: `Test`, `modules/tests/test.model.js`.
 
-Indexes: `{courseId: 1, status: 1}`.
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `courseId` | ObjectId → `courses` | yes | | **immutable** |
+| `title` | String | yes | | Trimmed, 3 to 120 characters |
+| `durationMinutes` | Number | yes | | Whole number, 1 to 300 |
+| `status` | String | yes | `inactive` | `active` or `inactive` |
+| `hasAttempts` | Boolean | yes | `false` | Set to `true` by the first attempt start; never reset |
+| `deletedAt` | Date or null | no | `null` | Soft delete |
+| `questions` | Array of question | no | `[]` | At most 100 |
 
-Student reads exclude `questions.options.isCorrect` in the query projection, so correct answers never leave the server while an attempt runs.
+Embedded question (has its own `_id`):
+
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `_id` | ObjectId | | generated | Kept when the admin edits the question and sends its `id` |
+| `text` | String | yes | | Trimmed, 1 to 1000 characters |
+| `options` | Array of option | | | 2 to 6 options, exactly one with `isCorrect: true` |
+
+Embedded option (has its own `_id`):
+
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `_id` | ObjectId | | generated | Kept on edit, as for questions |
+| `text` | String | yes | | Trimmed, 1 to 500 characters |
+| `isCorrect` | Boolean | yes | `false` | |
+
+Rules:
+
+- A test is created `inactive` with no questions. Activating needs at least one question; emptying the questions of an active test is refused.
+- Once `hasAttempts` is true, `durationMinutes` and `questions` cannot change (409 `TEST_LOCKED`). The title and status still can.
+- Student queries exclude `questions.options.isCorrect` in the projection, so correct answers never leave the server while an attempt runs.
+- Deactivating or deleting a test does not stop running attempts.
+
+Example:
+
+```json
+{
+  "_id": { "$oid": "6750a1000000000000000030" },
+  "courseId": { "$oid": "6750a1000000000000000010" },
+  "title": "Functions quiz",
+  "durationMinutes": 15,
+  "status": "active",
+  "hasAttempts": true,
+  "deletedAt": null,
+  "questions": [
+    {
+      "_id": { "$oid": "6750a1000000000000000031" },
+      "text": "Which keyword declares a constant?",
+      "options": [
+        { "_id": { "$oid": "6750a1000000000000000032" }, "text": "const", "isCorrect": true },
+        { "_id": { "$oid": "6750a1000000000000000033" }, "text": "var", "isCorrect": false }
+      ]
+    }
+  ]
+}
+```
 
 ### attempts
 
-| Field | Type | Rules |
-|---|---|---|
-| testId | ObjectId → tests | immutable |
-| studentId | ObjectId → users | immutable |
-| status | `in_progress`, `submitted` or `expired` | the last two are final |
-| startedAt, deadlineAt | date | immutable; deadline = start + duration |
-| submittedAt | date or null | null when expired |
-| score | integer or null | computed on the server; 0 when expired |
-| totalQuestions | integer | copied at start, 1 to 100 |
-| answers | array of `{questionId, optionId}` | at most 100 |
+One student's single attempt at one test. Model: `Attempt`, `modules/attempts/attempt.model.js`.
 
-Indexes: `{studentId: 1, testId: 1}` unique (one attempt per test), `{testId: 1}`, `{submittedAt: -1}`, `{status: 1, deadlineAt: 1}` (finding overdue attempts).
+| Field | Type | Required | Default | Validation and notes |
+|---|---|---|---|---|
+| `testId` | ObjectId → `tests` | yes | | **immutable** |
+| `studentId` | ObjectId → `users` | yes | | From the access token; **immutable** |
+| `status` | String | yes | `in_progress` | `in_progress`, `submitted` or `expired` |
+| `startedAt` | Date | yes | | Server time at start; **immutable** |
+| `deadlineAt` | Date | yes | | `startedAt + durationMinutes`; **immutable** |
+| `submittedAt` | Date or null | no | `null` | Set on submission only |
+| `score` | Number or null | no | `null` | At least 0. Computed by the server; 0 when expired |
+| `totalQuestions` | Number | yes | | Number of questions at start, 1 to 100 |
+| `answers` | Array of answer | no | `[]` | At most 100 |
 
-Submission is one conditional update filtered on `_id`, `studentId`, `status: 'in_progress'` and a deadline no more than 30 seconds past, so a double submit cannot score twice. Overdue attempts are marked `expired` before any read that shows them.
+Embedded answer (no `_id`):
 
-## Local data
+| Field | Type | Required | Notes |
+|---|---|---|---|
+| `questionId` | ObjectId | yes | A question of the attempt's test |
+| `optionId` | ObjectId | yes | An option of that question |
 
-- `docker compose up -d --wait` starts MongoDB with a named volume (`mongo-data`), bound to `127.0.0.1` only; it has no password and is for development.
-- The API tests use the `elearn_test` database and empty it before each test; they refuse any database whose name does not end in `_test`.
-- Uploaded thumbnails are files under `UPLOAD_DIR` (`./uploads` by default, git-ignored), not database documents.
+Rules:
+
+- One attempt per student and test (unique index). Two parallel starts create one attempt; the second request returns it.
+- `in_progress` changes to `submitted` or `expired`; both are final.
+- A submission is accepted until 30 seconds after `deadlineAt`. Overdue attempts are marked `expired` with `score: 0` before any read that shows them (lists, results, dashboards, statistics).
+- The API checks that each answer belongs to the test and that each question is answered at most once; unanswered questions score 0.
+- Results show `finishedAt` = `submittedAt`, or `deadlineAt` for an expired attempt.
+
+Example:
+
+```json
+{
+  "_id": { "$oid": "6750a1000000000000000040" },
+  "testId": { "$oid": "6750a1000000000000000030" },
+  "studentId": { "$oid": "6750a1000000000000000001" },
+  "status": "submitted",
+  "startedAt": { "$date": "2026-12-04T09:20:00.000Z" },
+  "deadlineAt": { "$date": "2026-12-04T09:35:00.000Z" },
+  "submittedAt": { "$date": "2026-12-04T09:28:00.000Z" },
+  "score": 1,
+  "totalQuestions": 1,
+  "answers": [
+    {
+      "questionId": { "$oid": "6750a1000000000000000031" },
+      "optionId": { "$oid": "6750a1000000000000000032" }
+    }
+  ]
+}
+```
+
+## Indexes
+
+Declared on the schemas and created by `npm run db:indexes` (which never drops an index). This list matches `getIndexes()` on a database built by the application; every collection also has the default `_id` index.
+
+| Collection | Index | Options | Used for |
+|---|---|---|---|
+| `users` | `{ email: 1 }` | unique | Login; duplicate registration |
+| `users` | `{ role: 1 }` | | Counting students |
+| `refreshtokens` | `{ tokenHash: 1 }` | unique | Finding the presented token |
+| `refreshtokens` | `{ familyId: 1 }` | | Revoking a family |
+| `refreshtokens` | `{ expiresAt: 1 }` | TTL, `expireAfterSeconds: 0` | Removing expired tokens |
+| `courses` | `{ status: 1, deletedAt: 1 }` | | Catalogue |
+| `enrollments` | `{ studentId: 1, courseId: 1 }` | unique | No double enrollment; a student's courses |
+| `enrollments` | `{ courseId: 1 }` | | Roster; enrollment counts |
+| `enrollments` | `{ enrolledAt: -1 }` | | Recent enrollments on the admin dashboard |
+| `tests` | `{ courseId: 1, status: 1 }` | | Tests of a course; available tests |
+| `attempts` | `{ studentId: 1, testId: 1 }` | unique | One attempt per test; a student's history |
+| `attempts` | `{ testId: 1 }` | | Attempts of a test |
+| `attempts` | `{ submittedAt: -1 }` | | Recent submissions on the admin dashboard |
+| `attempts` | `{ status: 1, deadlineAt: 1 }` | | Finding overdue attempts |
+
+## Data integrity
+
+| Concern | How it is enforced |
+|---|---|
+| Unique email | Unique index on the lowercased email; 409 `EMAIL_TAKEN` |
+| Duplicate enrollment | Unique index; 409 `ALREADY_ENROLLED` |
+| One attempt per test | Unique index; a losing parallel start reads and returns the existing attempt |
+| Double submission | One conditional update filtered on `_id`, `studentId`, `status: 'in_progress'` and the deadline plus 30 seconds, so only one submission can score |
+| Starting versus editing a test | Starting sets `hasAttempts: true` on an active, non-deleted test and inserts the attempt in one transaction; question and duration edits filter on `hasAttempts: false`, so one side fails cleanly |
+| Activating versus emptying | Activation filters on `questions.0` existing; saving an empty list filters on `status: 'inactive'` |
+| Refresh token rotation | Transaction: revoke the old token (filter `revokedAt: null`) and insert the new one |
+| Correct answers | Read only by admin endpoints and by results of finished attempts |
+| Ownership | The student id comes from the access token and is part of every attempt and enrollment filter |
+| Fields clients cannot set | `role`, `createdBy`, `courseId` (after creation), `deletedAt`, `hasAttempts`, `score`, `status` of attempts: the strict Zod schemas reject them |
+| History after deletion | Courses and tests are only soft deleted, so results still resolve their titles |
+
+## Data that is not stored
+
+- **Progress, scores per course and statistics** are computed on each request from `enrollments`, `tests` and `attempts`.
+- **Thumbnails** are files under `UPLOAD_DIR` (`./uploads` by default, git-ignored), not database documents.
+- **Access tokens** are signed JWTs and are not stored; only refresh token hashes are.
+
+## Local setup and maintenance
+
+| Task | Command |
+|---|---|
+| Start MongoDB (single-node replica set `rs0`, bound to `127.0.0.1`, data in the `mongo-data` volume, no password: development only) | `docker compose up -d --wait` |
+| Create the indexes | `npm run db:indexes` |
+| Create the admin account from `ADMIN_EMAIL` and `ADMIN_PASSWORD` | `npm run db:seed` |
+
+Databases used by the project:
+
+| Database | Used by |
+|---|---|
+| Set by `MONGODB_URI` (`elearn` in `.env.example`) | Development server |
+| `elearn_test` | Backend tests (`npm run test:api`); emptied before every test |
+| `elearn_api_test` | API (HTTP) tests (`npm run api:test`); dropped and re-created for every test file |
+
+Both test helpers refuse any database whose name does not end in `_test`.
