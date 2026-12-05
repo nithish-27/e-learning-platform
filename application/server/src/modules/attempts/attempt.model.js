@@ -38,5 +38,7 @@ const attemptSchema = new mongoose.Schema(
 );
 attemptSchema.index({ studentId: 1, testId: 1 }, { unique: true });
 attemptSchema.index({ status: 1, deadlineAt: 1 });
+attemptSchema.index({ status: 1, submittedAt: -1, _id: -1 });
+attemptSchema.index({ status: 1, submittedAt: -1, _id: -1 });
 
 export const Attempt = mongoose.model('Attempt', attemptSchema);

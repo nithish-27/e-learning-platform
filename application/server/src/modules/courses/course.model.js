@@ -23,5 +23,6 @@ const courseSchema = new mongoose.Schema(
   { timestamps: true },
 );
 courseSchema.index({ status: 1, deletedAt: 1 });
+courseSchema.index({ deletedAt: 1, createdAt: -1, _id: -1 });
 
 export const Course = mongoose.model('Course', courseSchema);
