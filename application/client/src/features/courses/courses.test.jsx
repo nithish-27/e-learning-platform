@@ -152,9 +152,14 @@ describe('course form', () => {
     const { user } = renderApp(`/admin/courses/${DB}`, { as: 'admin' });
     expect(await find('heading', 'Database Design')).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Courses' }));
-    await user.click(await find('switch', 'Disabled: Database Design'));
-    expect(await find('switch', 'Enabled: Database Design')).toBeChecked();
-    const row = screen.getByRole('row', { name: /Database Design/ });
+    // The detail page has the same switch and stays on screen while the list route loads,
+    // so wait for the list table and act inside it.
+    const table = await find('table', 'Courses');
+    await user.click(within(table).getByRole('switch', { name: 'Disabled: Database Design' }));
+    expect(
+      await within(table).findByRole('switch', { name: 'Enabled: Database Design' }, WAIT),
+    ).toBeChecked();
+    const row = within(table).getByRole('row', { name: /Database Design/ });
     await user.click(within(row).getByRole('link', { name: 'Edit' }));
     const status = await screen.findByLabelText(/^status/i, {}, WAIT);
     expect(status).toHaveValue('enabled');
