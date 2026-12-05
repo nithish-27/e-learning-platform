@@ -1,23 +1,24 @@
 // SCR-G03. Shown until the session is known; nothing protected renders before that.
-import { Button, Center, Loader, Stack, Text } from '@mantine/core';
+import { Button } from '../../components/ui/Button.jsx';
+import { Spinner } from '../../components/ui/feedback.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 
 export function SessionLoader() {
   const { status, limited, retry } = useAuth();
   return (
-    <Center mih="60vh" p="md">
+    <div className="grid min-h-[60vh] place-items-center p-4">
       {status === 'offline' ? (
-        <Stack align="center">
-          <Text ta="center">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <p>
             {limited
               ? 'Too many requests. Wait a moment, then retry.'
               : 'Could not reach the server. Check your connection.'}
-          </Text>
+          </p>
           <Button onClick={retry}>Retry</Button>
-        </Stack>
+        </div>
       ) : (
-        <Loader aria-label="Loading your session" />
+        <Spinner label="Loading your session" size="loading-lg" />
       )}
-    </Center>
+    </div>
   );
 }

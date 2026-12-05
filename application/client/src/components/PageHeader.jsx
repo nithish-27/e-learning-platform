@@ -1,20 +1,27 @@
-import { Anchor, Group, Title } from '@mantine/core';
+import { IconArrowLeft } from '@tabler/icons-react';
 import { Link } from 'react-router';
 
-export function PageHeader({ title, back, children }) {
+export function PageHeader({ title, description, back, children }) {
   return (
-    <header>
+    <header className="mb-4">
       {back && (
-        <Anchor component={Link} to={back.to} size="sm" display="inline-block" mb="xs">
+        <Link
+          to={back.to}
+          className="text-muted hover:text-primary mb-3 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
+        >
+          <IconArrowLeft size={16} aria-hidden />
           {back.label}
-        </Anchor>
+        </Link>
       )}
-      <Group justify="space-between" mb="lg" gap="sm">
-        <Title order={1} size="h2" style={{ overflowWrap: 'anywhere', minWidth: 0 }}>
-          {title}
-        </Title>
-        {children && <Group gap="sm">{children}</Group>}
-      </Group>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold tracking-[-0.02em] [overflow-wrap:anywhere] sm:text-2xl">
+            {title}
+          </h1>
+          {description && <p className="text-muted mt-1 text-sm">{description}</p>}
+        </div>
+        {children && <div className="flex flex-wrap items-center gap-2">{children}</div>}
+      </div>
     </header>
   );
 }

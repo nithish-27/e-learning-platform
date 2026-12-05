@@ -1,7 +1,9 @@
 // SCR-S07. Correct answers arrive only for finished attempts.
-import { Alert, Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
+import { Button } from '../../../../components/ui/Button.jsx';
+import { Alert } from '../../../../components/ui/feedback.jsx';
+import { ScoreRing } from '../components/ScoreRing.jsx';
 import { useQuery } from '@tanstack/react-query';
-import { Link, Navigate, useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { PageHeader } from '../../../../components/PageHeader.jsx';
 import { QuestionCard } from '../../../../components/QuestionCard.jsx';
 import { StateBoundary } from '../../../../components/StateBoundary.jsx';
@@ -26,37 +28,36 @@ export function Component() {
   return (
     <StateBoundary {...query} onRetry={query.refetch}>
       {result && (
-        <Stack maw={720}>
+        <div className="flex max-w-3xl flex-col gap-4">
           <PageHeader title={result.testTitle} />
           {result.status === 'expired' && (
-            <Alert color="yellow">Time expired before the answers were submitted. Score 0.</Alert>
+            <Alert tone="warning">Time expired before the answers were submitted. Score 0.</Alert>
           )}
-          <Paper withBorder p="lg">
-            <Group justify="space-between" align="flex-start">
-              <div>
-                <Title order={2} fz={40} lh={1.1}>
-                  {result.score} / {result.totalQuestions}
-                </Title>
-                <Text size="xl">{formatPercent(result.score, result.totalQuestions)}</Text>
-              </div>
+          <div className="surface flex flex-wrap items-center gap-6 p-6">
+            <ScoreRing score={result.score} total={result.totalQuestions} />
+            <div className="min-w-0 flex-1">
+              <h2 className="text-4xl font-bold tracking-[-0.03em] tabular-nums">
+                {result.score} / {result.totalQuestions}
+              </h2>
+              <p className="text-xl">{formatPercent(result.score, result.totalQuestions)}</p>
+              <p className="text-muted mt-2 text-sm">
+                {result.courseTitle}. Finished {formatDateTime(result.finishedAt)}.
+              </p>
+            </div>
+            <div className="self-start">
               <StatusBadge status={result.status} />
-            </Group>
-            <Text size="sm" c="dimmed" mt="sm">
-              {result.courseTitle}. Finished {formatDateTime(result.finishedAt)}.
-            </Text>
-          </Paper>
+            </div>
+          </div>
           {result.questions.map((question, index) => (
             <QuestionCard key={question.id} mode="review" number={index + 1} question={question} />
           ))}
-          <Group>
-            <Button component={Link} to="/student/tests">
-              Back to tests
-            </Button>
-            <Button variant="default" component={Link} to="/student/history">
+          <div className="flex gap-2">
+            <Button to="/student/tests">Back to tests</Button>
+            <Button variant="secondary" to="/student/history">
               History
             </Button>
-          </Group>
-        </Stack>
+          </div>
+        </div>
       )}
     </StateBoundary>
   );

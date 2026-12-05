@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
+import { MotionGlobalConfig } from 'motion/react';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, vi } from 'vitest';
 import { handlers } from './handlers.js';
@@ -7,7 +8,10 @@ import { resetMockDb } from './mockApi.js';
 
 export const server = setupServer(...handlers);
 
-// Mantine needs these browser APIs, which jsdom lacks.
+// A half-finished fade would make visibility checks depend on timing.
+MotionGlobalConfig.skipAnimations = true;
+
+// Browser APIs the UI libraries need, which jsdom lacks.
 window.matchMedia = vi.fn((query) => ({
   matches: false,
   media: query,

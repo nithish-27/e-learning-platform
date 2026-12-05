@@ -1,5 +1,5 @@
 // How API and network errors reach the user.
-import { notifications } from '@mantine/notifications';
+import { toast } from 'sonner';
 
 export const errorMessage = (error) => {
   if (!error?.status) return 'Could not reach the server. Check your connection and try again.';
@@ -7,14 +7,11 @@ export const errorMessage = (error) => {
   return error.message;
 };
 
-export const notifySuccess = (message) => notifications.show({ color: 'teal', message });
-export const notifyWarning = (message) =>
-  notifications.show({ color: 'yellow', message, autoClose: 8000 });
+export const notifySuccess = (message) => toast.success(message);
+export const notifyWarning = (message) => toast.warning(message, { duration: 8000 });
 export const notifyError = (error) =>
-  notifications.show({
-    color: 'red',
-    title: 'That did not work',
-    message: typeof error === 'string' ? error : errorMessage(error),
+  toast.error('That did not work', {
+    description: typeof error === 'string' ? error : errorMessage(error),
   });
 
 // Field errors go under their fields; returns the text for the form banner.

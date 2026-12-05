@@ -1,8 +1,8 @@
 // SCR-A08.
+import { Button } from '../../../../components/ui/Button.jsx';
 import { ERROR_CODES, TEST_STATUS } from '@elearn/shared';
-import { Button, Group, Stack, Text } from '@mantine/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { PageHeader } from '../../../../components/PageHeader.jsx';
 import { StateBoundary } from '../../../../components/StateBoundary.jsx';
 import { StatusSwitch } from '../../../../components/StatusSwitch.jsx';
@@ -41,8 +41,8 @@ export function Component() {
       <PageHeader title="Edit test" back={{ to: '/admin/tests', label: 'Back to tests' }} />
       <StateBoundary {...query} onRetry={query.refetch}>
         {test && (
-          <Stack gap="xl">
-            <Group justify="space-between" maw={560}>
+          <div className="flex flex-col gap-4">
+            <div className="surface flex max-w-2xl flex-wrap items-center justify-between gap-3 p-5">
               <div>
                 <StatusSwitch
                   name={test.title}
@@ -53,16 +53,16 @@ export function Component() {
                   disabled={!test.isComplete}
                   onChange={(active) => actions.setStatus(test, active)}
                 />
-                <Text size="sm" c="dimmed">
+                <p className="text-muted mt-1 text-sm">
                   {test.isComplete
                     ? plural(test.questionCount, 'question')
                     : 'Add a question to activate.'}
-                </Text>
+                </p>
               </div>
-              <Button variant="default" component={Link} to={`/admin/tests/${test.id}/questions`}>
+              <Button variant="secondary" to={`/admin/tests/${test.id}/questions`}>
                 Questions
               </Button>
-            </Group>
+            </div>
             <TestForm
               key={`${test.id}-${test.hasAttempts}`}
               test={test}
@@ -70,16 +70,15 @@ export function Component() {
               submitLabel="Save"
             >
               <Button
-                variant="light"
-                color="red"
-                ml="auto"
+                variant="danger-soft"
+                className="ml-auto"
                 loading={actions.deletingId === test.id}
                 onClick={() => actions.confirmDelete(test)}
               >
                 Delete
               </Button>
             </TestForm>
-          </Stack>
+          </div>
         )}
       </StateBoundary>
     </>

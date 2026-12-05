@@ -1,14 +1,16 @@
-import { Paper, Text } from '@mantine/core';
+// Stat tile: small capital label, large number, one line saying what it counts.
+import { Reveal } from './ui/motion.jsx';
 
-export function StatCard({ label, value }) {
+const TONES = { success: 'text-success', warning: 'text-warning', error: 'text-error' };
+
+export function StatCard({ label, value, caption, tone, order }) {
   return (
-    <Paper withBorder p="lg">
-      <Text size="sm" c="dimmed">
-        {label}
-      </Text>
-      <Text fz={32} fw={700} lh={1.2} style={{ fontVariantNumeric: 'tabular-nums' }}>
+    <Reveal order={order} className="surface px-5 py-3">
+      <p className="text-muted text-xs font-semibold tracking-wider uppercase">{label}</p>
+      <p className={`mt-1 text-xl font-bold tracking-tight tabular-nums ${TONES[tone] ?? ''}`}>
         {value}
-      </Text>
-    </Paper>
+      </p>
+      {caption && <p className="text-muted mt-0.5 text-sm">{caption}</p>}
+    </Reveal>
   );
 }

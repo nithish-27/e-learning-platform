@@ -1,9 +1,9 @@
 // Disabled with a loader while its request runs.
-import { Button } from '@mantine/core';
+import { Button } from './ui/Button.jsx';
 
 export function SubmitButton({ pending, disabled, children, ...props }) {
   return (
-    <Button type="submit" loading={pending} disabled={pending || disabled} {...props}>
+    <Button type="submit" loading={pending} disabled={disabled} {...props}>
       {children}
     </Button>
   );

@@ -1,11 +1,11 @@
 // Create and edit modes. The page supplies the request as onSubmit(values, file).
+import { Button } from '../../../components/ui/Button.jsx';
+import { Select, Textarea, TextInput } from '../../../components/ui/fields.jsx';
 import { COURSE_STATUS, courseSchema } from '@elearn/shared';
-import { Button, Group, NativeSelect, Stack, Text, Textarea, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
-import { confirmDialog } from '../../../components/ConfirmDialog.jsx';
+import { confirmDialog } from '../../../components/dialogStore.js';
 import { FormErrorBanner } from '../../../components/FormErrorBanner.jsx';
 import { SubmitButton } from '../../../components/SubmitButton.jsx';
 import { useUnsavedChanges } from '../../../hooks/useUnsavedChanges.js';
@@ -48,7 +48,7 @@ export function CourseForm({ course, onSubmit, onError, cancelTo }) {
 
   return (
     <form noValidate onSubmit={submit}>
-      <Stack maw={640}>
+      <div className="surface flex max-w-2xl flex-col gap-5 p-5 sm:p-6">
         <FormErrorBanner message={banner} />
         <TextInput
           label="Title"
@@ -56,20 +56,13 @@ export function CourseForm({ course, onSubmit, onError, cancelTo }) {
           required
           {...form.getInputProps('title')}
         />
-        <div>
-          <Textarea
-            label="Description"
-            required
-            autosize
-            minRows={5}
-            maxRows={16}
-            {...form.getInputProps('description')}
-          />
-          <Text size="xs" c="dimmed" ta="right">
+        <div className="flex flex-col gap-1">
+          <Textarea label="Description" required rows={5} {...form.getInputProps('description')} />
+          <p className="text-muted text-right text-xs tabular-nums">
             {form.values.description.length} / 5000
-          </Text>
+          </p>
         </div>
-        <NativeSelect
+        <Select
           label="Status"
           description="Students see enabled courses only."
           data={[
@@ -84,15 +77,15 @@ export function CourseForm({ course, onSubmit, onError, cancelTo }) {
           currentUrl={course?.thumbnailUrl}
           title={course?.title}
         />
-        <Group>
+        <div className="border-base-300 flex gap-2 border-t pt-5">
           <SubmitButton pending={mutation.isPending} disabled={Boolean(course) && !dirty}>
             Save
           </SubmitButton>
-          <Button variant="default" component={Link} to={cancelTo}>
+          <Button variant="secondary" to={cancelTo}>
             Cancel
           </Button>
-        </Group>
-      </Stack>
+        </div>
+      </div>
     </form>
   );
 }

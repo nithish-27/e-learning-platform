@@ -1,51 +1,45 @@
 // One card, three modes. Answer mode receives options without any correctness data.
-import { Group, Paper, Radio, Stack, Text, Title } from '@mantine/core';
 import { ReviewOption, SelectableOption } from './AnswerOption.jsx';
 
-const wrap = { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' };
-
 export function QuestionCard({ mode, number, question, selectedId, onSelect, disabled, children }) {
-  const heading = (
-    <Title order={2} size="h5">
-      Question {number}
-    </Title>
-  );
+  const heading = <h2 className="text-muted text-sm font-semibold">Question {number}</h2>;
   // Edit mode: the builder supplies the fields.
   if (mode === 'edit') {
     return (
-      <Paper withBorder p="md">
+      <section className="surface p-5">
         {heading}
         {children}
-      </Paper>
+      </section>
     );
   }
   return (
-    <Paper withBorder p="md">
-      <Group justify="space-between" mb="xs">
+    <section className="surface p-5 sm:p-6">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         {heading}
         {mode === 'review' && !question.selectedOptionId && (
-          <Text size="sm" fw={600} c="dimmed">
-            Not answered
-          </Text>
+          <span className="text-muted text-sm font-semibold">Not answered</span>
         )}
-      </Group>
-      <Text mb="md" style={wrap}>
-        {question.text}
-      </Text>
+      </div>
+      <p className="prose-plain mb-4 font-medium">{question.text}</p>
       {mode === 'answer' ? (
-        <Radio.Group
-          value={selectedId ?? null}
-          onChange={onSelect}
+        <div
+          role="radiogroup"
           aria-label={`Question ${number}: ${question.text}`}
+          className="flex flex-col gap-2"
         >
-          <Stack gap="xs">
-            {question.options.map((option) => (
-              <SelectableOption key={option.id} option={option} disabled={disabled} />
-            ))}
-          </Stack>
-        </Radio.Group>
+          {question.options.map((option) => (
+            <SelectableOption
+              key={option.id}
+              name={question.id}
+              option={option}
+              checked={option.id === selectedId}
+              disabled={disabled}
+              onSelect={onSelect}
+            />
+          ))}
+        </div>
       ) : (
-        <Stack gap="xs">
+        <div className="flex flex-col gap-2">
           {question.options.map((option) => (
             <ReviewOption
               key={option.id}
@@ -53,8 +47,8 @@ export function QuestionCard({ mode, number, question, selectedId, onSelect, dis
               selected={option.id === question.selectedOptionId}
             />
           ))}
-        </Stack>
+        </div>
       )}
-    </Paper>
+    </section>
   );
 }

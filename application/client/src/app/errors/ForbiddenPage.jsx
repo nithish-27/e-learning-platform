@@ -1,15 +1,12 @@
 // SCR-G01.
-import { Button, Stack } from '@mantine/core';
-import { Link } from 'react-router';
 import { PageHeader } from '../../components/PageHeader.jsx';
+import { Button } from '../../components/ui/Button.jsx';
 
 export function ForbiddenPage() {
   return (
-    <Stack align="center" ta="center">
+    <div className="surface flex flex-col items-center p-8 text-center">
       <PageHeader title="You do not have access to this page." />
-      <Button component={Link} to="/">
-        Go to home
-      </Button>
-    </Stack>
+      <Button to="/">Go to home</Button>
+    </div>
   );
 }

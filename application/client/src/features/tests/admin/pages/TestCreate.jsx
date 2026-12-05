@@ -1,8 +1,8 @@
 // SCR-A07.
+import { Button } from '../../../../components/ui/Button.jsx';
 import { ERROR_CODES } from '@elearn/shared';
-import { Button } from '@mantine/core';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { PageHeader } from '../../../../components/PageHeader.jsx';
 import { StateBoundary } from '../../../../components/StateBoundary.jsx';
 import { notifySuccess } from '../../../../lib/errors.js';
@@ -39,11 +39,7 @@ export function Component() {
         isEmpty={courses.data?.data.length === 0}
         onRetry={courses.refetch}
         emptyMessage="Create a course first."
-        emptyAction={
-          <Button component={Link} to="/admin/courses/new">
-            New course
-          </Button>
-        }
+        emptyAction={<Button to="/admin/courses/new">New course</Button>}
       >
         <TestForm
           courses={courses.data?.data ?? []}

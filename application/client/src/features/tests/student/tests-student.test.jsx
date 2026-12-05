@@ -109,10 +109,17 @@ describe('taking a test', () => {
         ),
       ),
     );
+    // The mock attempt stays in progress, so the results page sends us straight back.
+    // Record every location, because the current one may already have moved on.
+    const visited = [];
+    router.subscribe((state) => visited.push(state.location.pathname));
     await user.click(screen.getAllByRole('button', { name: 'Submit' })[0]);
     await user.click(within(await find('dialog')).getByRole('button', { name: 'Submit test' }));
     expect(await findText('Time expired. Score 0.')).toBeInTheDocument();
-    await waitFor(() => expect(router.state.location.pathname).toMatch(/^\/student\/results\//));
+    await waitFor(
+      () => expect(visited).toContainEqual(expect.stringMatching(/^\/student\/results\//)),
+      WAIT,
+    );
   }, 20_000);
 
   it('does not start the timer when the attempt URL is opened directly', async () => {

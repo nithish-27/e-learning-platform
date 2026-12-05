@@ -1,25 +1,19 @@
 // 16:9 image; a missing or broken file falls back to a placeholder.
-import { AspectRatio, Center, Image } from '@mantine/core';
 import { IconPhoto } from '@tabler/icons-react';
 import { useState } from 'react';
 
-export function CourseThumbnail({ src, title, w, radius = 'md' }) {
+export function CourseThumbnail({ src, title, className = 'w-full rounded-box' }) {
   const [failed, setFailed] = useState(null);
-  return (
-    <AspectRatio ratio={16 / 9} w={w} miw={w}>
-      {src && failed !== src ? (
-        <Image src={src} alt={title} radius={radius} onError={() => setFailed(src)} />
-      ) : (
-        <Center
-          role="img"
-          aria-label={title}
-          bg="var(--mantine-color-default-hover)"
-          c="dimmed"
-          style={{ borderRadius: `var(--mantine-radius-${radius})` }}
-        >
-          <IconPhoto aria-hidden />
-        </Center>
-      )}
-    </AspectRatio>
+  const box = `aspect-video shrink-0 overflow-hidden ${className}`;
+  return src && failed !== src ? (
+    <img src={src} alt={title} className={`${box} object-cover`} onError={() => setFailed(src)} />
+  ) : (
+    <div
+      role="img"
+      aria-label={title}
+      className={`${box} bg-base-200 text-muted grid place-items-center`}
+    >
+      <IconPhoto aria-hidden />
+    </div>
   );
 }

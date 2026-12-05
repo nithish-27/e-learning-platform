@@ -1,7 +1,7 @@
 // Status switch and delete, shared by the course list and course detail (IX-20, IX-21).
 import { COURSE_STATUS, ERROR_CODES } from '@elearn/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { confirmDialog } from '../../components/ConfirmDialog.jsx';
+import { confirmDialog } from '../../components/dialogStore.js';
 import { notifyError, notifySuccess } from '../../lib/errors.js';
 import { invalidate } from '../../lib/queryKeys.js';
 import * as api from './api.js';

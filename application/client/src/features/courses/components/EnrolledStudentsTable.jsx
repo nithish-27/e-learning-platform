@@ -1,8 +1,8 @@
 // SCR-A05 roster: name, email, date.
-import { Stack, Title } from '@mantine/core';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { DataTable } from '../../../components/DataTable.jsx';
+import { FilterableTable } from '../../../components/FilterableTable.jsx';
 import { StateBoundary } from '../../../components/StateBoundary.jsx';
+import { useAllRows } from '../../../hooks/useAllRows.js';
 import { usePageParam } from '../../../hooks/usePageParam.js';
 import { formatDate } from '../../../lib/format.js';
 import { keys } from '../../../lib/queryKeys.js';
@@ -16,19 +16,26 @@ export function EnrolledStudentsTable({ courseId }) {
     placeholderData: keepPreviousData,
   });
   const total = query.data?.meta.total;
+  const allRows = useAllRows(
+    (params) => keys.adminStudents(courseId, params),
+    (params, signal) => api.listStudents(courseId, params, signal),
+  );
 
   return (
-    <Stack>
-      <Title order={2} size="h3">
+    <section className="flex flex-col gap-3">
+      <h2 className="text-lg font-bold tracking-tight">
         Enrolled students{total === undefined ? '' : ` (${total})`}
-      </Title>
+      </h2>
       <StateBoundary
         {...query}
         isEmpty={total === 0}
         onRetry={query.refetch}
         emptyMessage="No students enrolled."
       >
-        <DataTable
+        <FilterableTable
+          allRows={allRows}
+          search={{ label: 'Search students', of: (s) => `${s.name} ${s.email}` }}
+          title="All students"
           label="Enrolled students"
           rowKey="studentId"
           rows={query.data?.data ?? []}
@@ -41,6 +48,6 @@ export function EnrolledStudentsTable({ courseId }) {
           ]}
         />
       </StateBoundary>
-    </Stack>
+    </section>
   );
 }
