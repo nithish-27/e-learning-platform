@@ -1,0 +1,111 @@
+1
+00:00:00,308 --> 00:00:02,886
+This video shows the administrator dashboard:
+
+2
+00:00:02,886 --> 00:00:05,407
+how the platform is being used, at a glance.
+
+3
+00:00:05,861 --> 00:00:08,949
+Administrators need to know how the platform is used:
+
+4
+00:00:08,949 --> 00:00:11,862
+how much content there is, who is joining courses,
+
+5
+00:00:11,862 --> 00:00:14,309
+and how students are doing in their tests.
+
+6
+00:00:14,766 --> 00:00:18,431
+The dashboard shows four totals, the most recent enrollments,
+
+7
+00:00:18,431 --> 00:00:21,435
+and the most recent submissions with their scores.
+
+8
+00:00:21,435 --> 00:00:24,259
+Course pages and the test list add the details.
+
+9
+00:00:25,212 --> 00:00:28,852
+The dashboard opens with four totals: students, courses,
+
+10
+00:00:28,852 --> 00:00:30,086
+tests and attempts.
+
+11
+00:00:30,086 --> 00:00:33,596
+They include everything created in the earlier videos.
+
+12
+00:00:34,049 --> 00:00:37,890
+Recent enrollments lists the latest students to join a course,
+
+13
+00:00:37,890 --> 00:00:40,492
+with Maya Patel and Priya Shah at the top.
+
+14
+00:00:40,943 --> 00:00:44,594
+Recent submissions shows the latest results: who took which test,
+
+15
+00:00:44,594 --> 00:00:45,380
+and the score.
+
+16
+00:00:45,831 --> 00:00:47,555
+For the details of one course,
+
+17
+00:00:47,555 --> 00:00:50,887
+its page lists the enrolled students and when they joined.
+
+18
+00:00:51,340 --> 00:00:53,693
+And the test list can be filtered by course,
+
+19
+00:00:53,693 --> 00:00:55,457
+to check the tests of one course.
+
+20
+00:00:55,912 --> 00:00:58,825
+The whole dashboard comes from one request.
+
+21
+00:00:58,825 --> 00:01:01,127
+The totals are counted in MongoDB,
+
+22
+00:01:01,127 --> 00:01:04,040
+and deleted courses and tests are left out.
+
+23
+00:01:04,493 --> 00:01:07,422
+The recent lists carry names and titles only,
+
+24
+00:01:07,422 --> 00:01:12,109
+never email addresses or answers, and only administrators can read them.
+
+25
+00:01:12,562 --> 00:01:15,241
+That completes the administrator tools.
+
+26
+00:01:15,241 --> 00:01:19,913
+The last video is a technical demonstration of the API and the tests
+
+27
+00:01:19,913 --> 00:01:21,287
+behind the platform.
+
+28
+00:01:21,740 --> 00:01:23,063
+Thank you for watching.

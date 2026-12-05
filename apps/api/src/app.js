@@ -7,10 +7,17 @@ import mongoose from 'mongoose';
 import { pinoHttp } from 'pino-http';
 import { errorHandler, notFound } from './middleware/error.js';
 import { createLimiter } from './middleware/rateLimit.js';
+import { createAuthRouter } from './modules/auth/auth.routes.js';
+import { createAdminRouter } from './routes/admin.router.js';
+import { createStudentRouter } from './routes/student.router.js';
 
 const webDist = path.resolve(import.meta.dirname, '../../web/dist');
 
-export function createApp({ env, logger, docsRouter, rateLimits = { general: 300 } }) {
+// Requests per 15 minutes per IP. Tests raise these.
+export const DEFAULT_RATE_LIMITS = { general: 300, auth: 10, register: 10, refresh: 60 };
+
+export function createApp({ env, logger, docsRouter, rateLimits: overrides }) {
+  const rateLimits = { ...DEFAULT_RATE_LIMITS, ...overrides };
   const isProduction = env.NODE_ENV === 'production';
   const app = express();
   if (isProduction) app.set('trust proxy', 1);
@@ -36,10 +43,16 @@ export function createApp({ env, logger, docsRouter, rateLimits = { general: 300
     }),
   );
 
-  app.use('/uploads', express.static(env.UPLOAD_DIR, { index: false }));
+  // File names are random and never reused, so they can be cached for a long time.
+  app.use(
+    '/uploads',
+    express.static(env.UPLOAD_DIR, { index: false, maxAge: '365d', immutable: true }),
+  );
   if (isProduction) app.use(express.static(webDist));
 
   app.use('/api', createLimiter({ limit: rateLimits.general }));
+  // A full test of 100 questions needs more than 100 kB; the global parser then skips it.
+  app.put('/api/v1/admin/tests/:id/questions', express.json({ limit: '1mb' }));
   app.use('/api', express.json({ limit: '100kb' }), cookieParser());
 
   app.get('/api/health', (req, res) => {
@@ -48,8 +61,10 @@ export function createApp({ env, logger, docsRouter, rateLimits = { general: 300
   });
   if (docsRouter) app.use('/api', docsRouter);
 
-  // Feature routers mount here as each module is built.
   const v1 = express.Router();
+  v1.use('/auth', createAuthRouter({ env, rateLimits }));
+  v1.use('/admin', createAdminRouter({ env }));
+  v1.use(createStudentRouter({ env }));
   app.use('/api/v1', v1);
 
   app.use(['/api', '/uploads'], notFound);

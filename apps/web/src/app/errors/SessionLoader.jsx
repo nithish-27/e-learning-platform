@@ -3,12 +3,16 @@ import { Button, Center, Loader, Stack, Text } from '@mantine/core';
 import { useAuth } from '../../hooks/useAuth.js';
 
 export function SessionLoader() {
-  const { status, retry } = useAuth();
+  const { status, limited, retry } = useAuth();
   return (
     <Center mih="60vh" p="md">
       {status === 'offline' ? (
         <Stack align="center">
-          <Text ta="center">Could not reach the server. Check your connection.</Text>
+          <Text ta="center">
+            {limited
+              ? 'Too many requests. Wait a moment, then retry.'
+              : 'Could not reach the server. Check your connection.'}
+          </Text>
           <Button onClick={retry}>Retry</Button>
         </Stack>
       ) : (

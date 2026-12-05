@@ -45,9 +45,14 @@ describe('app foundation', () => {
     expect(response.headers['retry-after']).toBeTruthy();
   });
 
-  it('serves the API description', async () => {
+  it('serves the API description with every endpoint E01 to E31', async () => {
     const response = await request(app).get('/api/openapi.json');
-    expect(response.body.paths['/api/health']).toBeDefined();
+    const summaries = Object.values(response.body.paths)
+      .flatMap((ops) => Object.values(ops))
+      .map((operation) => operation.summary.split(' ')[0]);
+    expect(summaries.sort()).toEqual(
+      Array.from({ length: 31 }, (_, i) => `E${String(i + 1).padStart(2, '0')}`),
+    );
     expect((await request(app).get('/api/docs')).status).toBe(200);
   });
 

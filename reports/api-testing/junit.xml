@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="206" failures="0" errors="0" time="12.19004623">
+    <testsuite name="api-tests/access.api.test.js" timestamp="2026-12-04T18:53:24.286Z" hostname="vm" tests="80" failures="0" errors="0" skipped="0" time="0.993108269">
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [security] the contract lists 31 endpoints: 3 public, 1 shared, 14 admin, 11 student, plus 2 cookie endpoints" time="0.002046605">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E05 answers 401 without a token" time="0.004291836">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E06 answers 401 without a token" time="0.002716179">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E07 answers 401 without a token" time="0.002786673">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E08 answers 401 without a token" time="0.002170746">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E09 answers 401 without a token" time="0.002503845">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E10 answers 401 without a token" time="0.002144264">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E11 answers 401 without a token" time="0.002246782">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E12 answers 401 without a token" time="0.001862055">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E13 answers 401 without a token" time="0.001857791">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E14 answers 401 without a token" time="0.00220217">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E15 answers 401 without a token" time="0.001808769">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E16 answers 401 without a token" time="0.002084782">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E17 answers 401 without a token" time="0.001487611">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E18 answers 401 without a token" time="0.002348681">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E19 answers 401 without a token" time="0.001650777">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E20 answers 401 without a token" time="0.001790393">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E21 answers 401 without a token" time="0.001769971">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E22 answers 401 without a token" time="0.002104061">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E23 answers 401 without a token" time="0.001934739">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E24 answers 401 without a token" time="0.001806121">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E25 answers 401 without a token" time="0.001862058">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E26 answers 401 without a token" time="0.001653509">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E27 answers 401 without a token" time="0.002018043">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E28 answers 401 without a token" time="0.001809686">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E29 answers 401 without a token" time="0.001620167">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E30 answers 401 without a token" time="0.001641783">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E05 answers 401 for a token signed with another secret" time="0.005586233">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E06 answers 401 for a token signed with another secret" time="0.007017253">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E07 answers 401 for a token signed with another secret" time="0.002847334">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E08 answers 401 for a token signed with another secret" time="0.002219346">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E09 answers 401 for a token signed with another secret" time="0.002355585">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E10 answers 401 for a token signed with another secret" time="0.002146943">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E11 answers 401 for a token signed with another secret" time="0.002428746">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E12 answers 401 for a token signed with another secret" time="0.002138469">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E13 answers 401 for a token signed with another secret" time="0.002056901">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E14 answers 401 for a token signed with another secret" time="0.002417998">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E15 answers 401 for a token signed with another secret" time="0.002436892">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E16 answers 401 for a token signed with another secret" time="0.002141651">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E17 answers 401 for a token signed with another secret" time="0.0018234">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E18 answers 401 for a token signed with another secret" time="0.002232223">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E19 answers 401 for a token signed with another secret" time="0.001973205">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E20 answers 401 for a token signed with another secret" time="0.001901654">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E21 answers 401 for a token signed with another secret" time="0.001986072">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E22 answers 401 for a token signed with another secret" time="0.002569546">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E23 answers 401 for a token signed with another secret" time="0.00187823">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E24 answers 401 for a token signed with another secret" time="0.001766021">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E25 answers 401 for a token signed with another secret" time="0.001907521">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E26 answers 401 for a token signed with another secret" time="0.001788767">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E27 answers 401 for a token signed with another secret" time="0.002045528">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E28 answers 401 for a token signed with another secret" time="0.002040437">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E29 answers 401 for a token signed with another secret" time="0.001796355">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [auth] E30 answers 401 for a token signed with another secret" time="0.001997171">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E06 refuses a student with 403" time="0.002244247">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E07 refuses a student with 403" time="0.00188382">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E08 refuses a student with 403" time="0.001580148">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E09 refuses a student with 403" time="0.001849011">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E10 refuses a student with 403" time="0.001635287">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E11 refuses a student with 403" time="0.001728438">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E12 refuses a student with 403" time="0.001625148">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E13 refuses a student with 403" time="0.00162683">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E14 refuses a student with 403" time="0.002005385">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E15 refuses a student with 403" time="0.001610825">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E16 refuses a student with 403" time="0.001867791">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E17 refuses a student with 403" time="0.001734525">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E18 refuses a student with 403" time="0.001871574">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E19 refuses a student with 403" time="0.001599549">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E20 refuses an admin with 403" time="0.001706138">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E21 refuses an admin with 403" time="0.001537904">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E22 refuses an admin with 403" time="0.001829076">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E23 refuses an admin with 403" time="0.001624772">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E24 refuses an admin with 403" time="0.001591683">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E25 refuses an admin with 403" time="0.001499006">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E26 refuses an admin with 403" time="0.00164149">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E27 refuses an admin with 403" time="0.001921223">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E28 refuses an admin with 403" time="0.001821773">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E29 refuses an admin with 403" time="0.001597024">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E30 refuses an admin with 403" time="0.001632847">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] a student token with a forged admin role claim is refused" time="0.002011753">
+        </testcase>
+        <testcase classname="api-tests/access.api.test.js" name="Access matrix &gt; [role] E05 serves both roles" time="0.009327235">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/attempts.api.test.js" timestamp="2026-12-04T18:53:24.306Z" hostname="vm" tests="27" failures="0" errors="0" skipped="0" time="2.340479906">
+        <testcase classname="api-tests/attempts.api.test.js" name="E25 GET /me/tests &gt; [success] lists active tests of enrolled, enabled courses only" time="0.086371306">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E25 GET /me/tests &gt; [edge] a student with no enrollments sees no tests" time="0.009252034">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E26 GET /tests/:id &gt; [success] returns the summary without questions or answers" time="0.038507519">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E26 GET /tests/:id &gt; [business] answers 403 NOT_ENROLLED for a student outside the course" time="0.026993577">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E26 GET /tests/:id &gt; [not-found] hides inactive, deleted and unknown tests" time="0.046893469">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E27 POST /tests/:id/attempts &gt; [success] starts the timer and sends questions without correct answers" time="0.030110508">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E27 POST /tests/:id/attempts &gt; [duplicate] starting again resumes the same attempt with 200 and the same deadline" time="0.034860554">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E27 POST /tests/:id/attempts &gt; [duplicate] simultaneous starts create one attempt" time="0.055789139">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E27 POST /tests/:id/attempts &gt; [duplicate] a finished test cannot be taken again" time="0.051113286">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E27 POST /tests/:id/attempts &gt; [business] needs an enrollment, an active test and an enabled course" time="0.091702938">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E27 POST /tests/:id/attempts &gt; [validation] the body must be empty" time="0.020243076">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [success] scores on the server and returns the review with correct answers" time="0.035059117">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [business] unanswered questions score zero; an empty submission scores 0" time="0.034606238">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [security] a score sent by the client is rejected, not trusted" time="0.031134545">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [duplicate] a second submit answers 409 and keeps the first score" time="0.03586932">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [duplicate] simultaneous submits score exactly once" time="0.036719243">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [validation] rejects answers from another test and the same question twice" time="0.060867614">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [business] after the deadline and grace period the attempt expires with score 0" time="0.042162239">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [security] another student cannot submit my attempt" time="0.025937397">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E28 POST /attempts/:id/submit &gt; [not-found] answers 404 for an unknown attempt and 400 for a bad id" time="0.004733778">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E29 GET /me/attempts &gt; [success] lists my finished attempts, newest first, without answers" time="0.10493062">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E29 GET /me/attempts &gt; [security] never shows other students’ attempts" time="0.006781296">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E30 GET /me/attempts/:id &gt; [security] an attempt in progress shows no questions or answers" time="0.034700029">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E30 GET /me/attempts/:id &gt; [success] a finished attempt shows score, selections and correct answers" time="0.048052224">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E30 GET /me/attempts/:id &gt; [security] another student gets 404 for my result" time="0.041617334">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E30 GET /me/attempts/:id &gt; [business] results stay readable after the test and course are deleted" time="0.056826995">
+        </testcase>
+        <testcase classname="api-tests/attempts.api.test.js" name="E30 GET /me/attempts/:id &gt; [not-found] answers 404 for an unknown attempt" time="0.003674049">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/auth.api.test.js" timestamp="2026-12-04T18:53:24.309Z" hostname="vm" tests="20" failures="0" errors="0" skipped="0" time="1.160015765">
+        <testcase classname="api-tests/auth.api.test.js" name="E01 POST /auth/register &gt; [success] creates a student and never returns the password or hash" time="0.050205523">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E01 POST /auth/register &gt; [duplicate] refuses an email that exists in any letter case" time="0.063099848">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E01 POST /auth/register &gt; [validation] reports every missing field" time="0.003530048">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E01 POST /auth/register &gt; [validation] rejects a short password, a bad email and a one-letter name" time="0.002595258">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E01 POST /auth/register &gt; [security] cannot register as an admin: unknown fields such as role are rejected" time="0.002096827">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E01 POST /auth/register &gt; [edge] accepts a password of exactly 8 and rejects 129 characters" time="0.026154768">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E02 POST /auth/login &gt; [success] returns an access token, the user and a locked-down refresh cookie" time="0.065914809">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E02 POST /auth/login &gt; [auth] gives the same 401 for a wrong password and an unknown email" time="0.052335443">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E02 POST /auth/login &gt; [validation] needs an email and a password" time="0.002305769">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E02 POST /auth/login &gt; [security] rejects query operators instead of an email" time="0.00219367">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E03 POST /auth/refresh &gt; [success] rotates the cookie and returns a new session; reusing the old one revokes the family" time="0.051290672">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E03 POST /auth/refresh &gt; [auth] answers 401 without a cookie and with an unknown one" time="0.004850375">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E03 POST /auth/refresh &gt; [security] refuses a missing or foreign Origin (CSRF guard)" time="0.00280207">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E04 POST /auth/logout &gt; [success] answers 204, clears the cookie and ends the refresh session" time="0.061790211">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E04 POST /auth/logout &gt; [edge] answers 204 when there is no session to end" time="0.001096496">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E04 POST /auth/logout &gt; [security] refuses a foreign Origin" time="0.001121533">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E05 GET /auth/me &gt; [success] returns the logged-in user for both roles" time="0.033906837">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E05 GET /auth/me &gt; [auth] answers 401 without a token and with a malformed header" time="0.003690235">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E05 GET /auth/me &gt; [security] answers 401 for expired, wrongly signed and wrong-audience tokens" time="0.037386742">
+        </testcase>
+        <testcase classname="api-tests/auth.api.test.js" name="E05 GET /auth/me &gt; [auth] answers 401 for a valid token whose user no longer exists" time="0.002737721">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/catalogue.api.test.js" timestamp="2026-12-04T18:53:24.312Z" hostname="vm" tests="12" failures="0" errors="0" skipped="0" time="1.379591836">
+        <testcase classname="api-tests/catalogue.api.test.js" name="E20 GET /courses &gt; [success] lists enabled courses only, marking the ones the student joined" time="0.038679114">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E20 GET /courses &gt; [edge] paginates with page and pageSize" time="0.010313117">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E21 GET /courses/:id &gt; [success] shows an enabled course; progress appears once enrolled" time="0.050403638">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E21 GET /courses/:id &gt; [business] a disabled course is hidden from new students but stays visible to enrolled ones" time="0.100837359">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E21 GET /courses/:id &gt; [not-found] answers 404 for unknown and deleted courses, 400 for a bad id" time="0.01485635">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E22 POST /courses/:id/enrollments &gt; [success] enrolls the student" time="0.007997062">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E22 POST /courses/:id/enrollments &gt; [duplicate] a second enrollment answers 409 ALREADY_ENROLLED and creates nothing" time="0.020369358">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E22 POST /courses/:id/enrollments &gt; [duplicate] simultaneous enrollments create exactly one" time="0.067796113">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E22 POST /courses/:id/enrollments &gt; [business] cannot enroll in a disabled or deleted course" time="0.014048919">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E22 POST /courses/:id/enrollments &gt; [validation] the body must be empty" time="0.004781294">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E23 GET /me/courses &gt; [success] lists only my enrollments with availability and progress" time="0.078311967">
+        </testcase>
+        <testcase classname="api-tests/catalogue.api.test.js" name="E23 GET /me/courses &gt; [edge] a new student has an empty list" time="0.053095984">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/courses.admin.api.test.js" timestamp="2026-12-04T18:53:24.314Z" hostname="vm" tests="24" failures="0" errors="0" skipped="0" time="1.233006148">
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E06 GET /admin/courses &gt; [success] lists courses, newest first, with enrolled counts and page meta" time="0.024954693">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E06 GET /admin/courses &gt; [edge] a page past the end is empty, not an error" time="0.00364433">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E07 POST /admin/courses &gt; [success] creates a course, disabled by default, with trimmed text" time="0.004010648">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E07 POST /admin/courses &gt; [validation] reports missing title and description" time="0.002946106">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E07 POST /admin/courses &gt; [validation] enforces lengths and the status values" time="0.002846486">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E07 POST /admin/courses &gt; [edge] accepts the boundary lengths 3 and 120" time="0.006880247">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E07 POST /admin/courses &gt; [validation] rejects unknown fields such as createdBy" time="0.002019926">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E08 GET /admin/courses/:id &gt; [success] returns one course, disabled ones included" time="0.007009297">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E08 GET /admin/courses/:id &gt; [not-found] answers 404 for an unknown id and 400 for a malformed one" time="0.004648157">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E09 PATCH /admin/courses/:id &gt; [success] edits fields and enables or disables the course" time="0.015424393">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E09 PATCH /admin/courses/:id &gt; [validation] needs at least one field and valid values" time="0.00846886">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E09 PATCH /admin/courses/:id &gt; [not-found] answers 404 for an unknown or deleted course" time="0.013079364">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E10 DELETE /admin/courses/:id &gt; [success] soft deletes: the course leaves the admin list and the catalogue" time="0.021149017">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E10 DELETE /admin/courses/:id &gt; [not-found] a second delete answers 404" time="0.011242595">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E11 PUT /admin/courses/:id/thumbnail &gt; [success] stores the image as an 800 x 450 WebP served under /uploads" time="0.049875284">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E11 PUT /admin/courses/:id/thumbnail &gt; [success] replacing the image removes the previous file" time="0.124760851">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E11 PUT /admin/courses/:id/thumbnail &gt; [validation] rejects a file that is not an image, whatever its declared type" time="0.007819123">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E11 PUT /admin/courses/:id/thumbnail &gt; [validation] rejects a missing file and the wrong field name" time="0.017446047">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E11 PUT /admin/courses/:id/thumbnail &gt; [edge] rejects a file over 2 MB with 413" time="0.013303411">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E11 PUT /admin/courses/:id/thumbnail &gt; [not-found] answers 404 for an unknown course" time="0.012008439">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E12 GET /admin/courses/:id/students &gt; [success] lists enrolled students with their enrollment date" time="0.015372536">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E12 GET /admin/courses/:id/students &gt; [edge] an empty roster is an empty list" time="0.006917075">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E12 GET /admin/courses/:id/students &gt; [not-found] answers 404 for an unknown course" time="0.003126328">
+        </testcase>
+        <testcase classname="api-tests/courses.admin.api.test.js" name="E12 GET /admin/courses/:id/students &gt; [validation] rejects a malformed id and bad paging" time="0.00600152">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/dashboard.api.test.js" timestamp="2026-12-04T18:53:24.317Z" hostname="vm" tests="5" failures="0" errors="0" skipped="0" time="1.456854666">
+        <testcase classname="api-tests/dashboard.api.test.js" name="E19 GET /admin/stats &gt; [success] counts students, live courses, live tests and attempts, with recent activity" time="0.153799723">
+        </testcase>
+        <testcase classname="api-tests/dashboard.api.test.js" name="E19 GET /admin/stats &gt; [edge] recent lists stop at five entries" time="0.119401347">
+        </testcase>
+        <testcase classname="api-tests/dashboard.api.test.js" name="E24 GET /me/dashboard &gt; [success] summarises courses, progress and the latest results" time="0.137830566">
+        </testcase>
+        <testcase classname="api-tests/dashboard.api.test.js" name="E24 GET /me/dashboard &gt; [business] a disabled course keeps attempted tests in progress but drops untaken ones" time="0.144079833">
+        </testcase>
+        <testcase classname="api-tests/dashboard.api.test.js" name="E24 GET /me/dashboard &gt; [edge] a new student sees zeros and empty lists" time="0.067638284">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/ratelimit.api.test.js" timestamp="2026-12-04T18:53:24.317Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="1.473574494">
+        <testcase classname="api-tests/ratelimit.api.test.js" name="Rate limits &gt; [security] E02 login allows 10 attempts, then answers 429 even with the right password" time="0.306577051">
+        </testcase>
+        <testcase classname="api-tests/ratelimit.api.test.js" name="Rate limits &gt; [security] E01 register allows 10 accounts, then answers 429" time="0.24637503">
+        </testcase>
+        <testcase classname="api-tests/ratelimit.api.test.js" name="Rate limits &gt; [security] E03 refresh allows 60 requests, then answers 429" time="0.095412456">
+        </testcase>
+        <testcase classname="api-tests/ratelimit.api.test.js" name="Rate limits &gt; [security] all API routes share a limit of 300 requests" time="0.142618726">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/system.api.test.js" timestamp="2026-12-04T18:53:24.318Z" hostname="vm" tests="9" failures="0" errors="0" skipped="0" time="0.806643219">
+        <testcase classname="api-tests/system.api.test.js" name="E31 GET /api/health &gt; [success] answers 200 with status ok while the database is up" time="0.006105134">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="E31 GET /api/health &gt; [auth] needs no token" time="0.002554581">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="E31 GET /api/health &gt; [edge] answers 404 for a method the contract does not list" time="0.008284693">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="Shared behaviour &gt; [error] unknown API routes answer 404 in the error envelope" time="0.002505943">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="Shared behaviour &gt; [error] a body that is not JSON answers 400 INVALID_JSON" time="0.002843704">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="Shared behaviour &gt; [error] a JSON body over 100 kB answers 413 PAYLOAD_TOO_LARGE" time="0.002931855">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="Shared behaviour &gt; [security] sends security headers, a request id and hides the framework" time="0.001619973">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="Shared behaviour &gt; [security] does not send CORS headers to other origins" time="0.001901278">
+        </testcase>
+        <testcase classname="api-tests/system.api.test.js" name="Shared behaviour &gt; [edge] list endpoints reject page 0 and a page size over the maximum" time="0.08280911">
+        </testcase>
+    </testsuite>
+    <testsuite name="api-tests/tests.admin.api.test.js" timestamp="2026-12-04T18:53:24.319Z" hostname="vm" tests="25" failures="0" errors="0" skipped="0" time="1.346771927">
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E13 GET /admin/tests &gt; [success] lists tests with course, counts and status, without the questions" time="0.036238029">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E13 GET /admin/tests &gt; [success] filters by course" time="0.025974686">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E13 GET /admin/tests &gt; [validation] rejects a malformed course filter" time="0.002646934">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E14 POST /admin/tests &gt; [success] creates an inactive, empty test" time="0.004598155">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E14 POST /admin/tests &gt; [validation] needs a course, a title and a whole duration from 1 to 300" time="0.009384833">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E14 POST /admin/tests &gt; [edge] accepts durations of 1 and 300 minutes" time="0.00849913">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E14 POST /admin/tests &gt; [not-found] answers 404 for an unknown or deleted course" time="0.012490604">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E15 GET /admin/tests/:id &gt; [success] returns the test with questions and the correct answers" time="0.020096016">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E15 GET /admin/tests/:id &gt; [not-found] answers 404 for unknown and deleted tests and 400 for a bad id" time="0.02220942">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E16 PATCH /admin/tests/:id &gt; [success] edits title and duration, activates and deactivates" time="0.030854169">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E16 PATCH /admin/tests/:id &gt; [business] cannot activate a test without questions" time="0.011574823">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E16 PATCH /admin/tests/:id &gt; [business] locks the duration once a student has started, but the title stays editable" time="0.097127128">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E16 PATCH /admin/tests/:id &gt; [validation] needs one known field; the course cannot change" time="0.023081885">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E16 PATCH /admin/tests/:id &gt; [not-found] answers 404 for an unknown test" time="0.003714312">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E17 DELETE /admin/tests/:id &gt; [success] soft deletes the test; a second delete answers 404" time="0.025140228">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E17 DELETE /admin/tests/:id &gt; [validation] rejects a malformed id" time="0.002218883">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [success] replaces the questions, keeping ids that are sent back" time="0.019196714">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [validation] needs 2 to 6 options with exactly one correct, and text in each" time="0.020122747">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [edge] accepts 100 questions and rejects 101" time="0.047234318">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [edge] a body over the 1 MB limit for this route answers 413 before validation" time="0.021499812">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [edge] the route accepts bodies over the general 100 kB limit" time="0.035287043">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [validation] refuses ids that belong to another test" time="0.023715085">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [business] an active test cannot be emptied" time="0.01887072">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [business] questions are locked once a student has started" time="0.096227978">
+        </testcase>
+        <testcase classname="api-tests/tests.admin.api.test.js" name="E18 PUT /admin/tests/:id/questions &gt; [not-found] answers 404 for an unknown test" time="0.003071116">
+        </testcase>
+    </testsuite>
+</testsuites>

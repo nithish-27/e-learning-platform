@@ -13,6 +13,11 @@ function toAppError(error) {
   if (error.type === 'entity.too.large') {
     return new AppError(413, ERROR_CODES.PAYLOAD_TOO_LARGE, 'The request is too large.');
   }
+  if (error.name === 'MulterError') {
+    return error.code === 'LIMIT_FILE_SIZE'
+      ? new AppError(413, ERROR_CODES.PAYLOAD_TOO_LARGE, 'The image is larger than 2 MB.')
+      : new AppError(400, ERROR_CODES.INVALID_FILE, 'Send one image in the "thumbnail" field.');
+  }
   if (error.name === 'CastError') {
     return new AppError(400, ERROR_CODES.VALIDATION_ERROR, 'The request has an invalid value.');
   }

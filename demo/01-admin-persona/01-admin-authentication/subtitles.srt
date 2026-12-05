@@ -1,0 +1,147 @@
+1
+00:00:00,307 --> 00:00:03,984
+This video shows how the administrator signs in and out of the
+
+2
+00:00:03,984 --> 00:00:08,136
+E-Learning Platform, and how the application protects the admin pages.
+
+3
+00:00:08,591 --> 00:00:12,132
+Course and test management must be limited to administrators.
+
+4
+00:00:12,587 --> 00:00:14,781
+Authentication proves who the user is,
+
+5
+00:00:14,781 --> 00:00:16,916
+keeps them signed in while they work,
+
+6
+00:00:16,916 --> 00:00:19,456
+and ends the session safely when they leave.
+
+7
+00:00:19,913 --> 00:00:22,609
+The module covers login with validation,
+
+8
+00:00:22,609 --> 00:00:25,169
+a general error for wrong credentials,
+
+9
+00:00:25,169 --> 00:00:27,730
+a redirect back to the requested page,
+
+10
+00:00:27,730 --> 00:00:31,369
+a session that is restored after a reload, and logout.
+
+11
+00:00:32,322 --> 00:00:36,276
+First, a visitor opens the admin dashboard address directly.
+
+12
+00:00:36,276 --> 00:00:40,493
+Without a session, the application sends them to the login page.
+
+13
+00:00:40,944 --> 00:00:44,784
+The administrator enters the demo email, but mistypes the password.
+
+14
+00:00:45,430 --> 00:00:48,449
+The API answers with one general message,
+
+15
+00:00:48,449 --> 00:00:50,731
+Email or password is incorrect,
+
+16
+00:00:50,731 --> 00:00:53,750
+so it never reveals which accounts exist.
+
+17
+00:00:54,208 --> 00:00:55,980
+Now with the correct password.
+
+18
+00:00:55,980 --> 00:00:58,048
+The password field shows dots only.
+
+19
+00:00:58,500 --> 00:01:02,737
+After login, the application returns to the page that was requested:
+
+20
+00:01:02,737 --> 00:01:03,983
+the admin dashboard.
+
+21
+00:01:04,434 --> 00:01:07,784
+Reloading the page does not log the administrator out.
+
+22
+00:01:07,784 --> 00:01:11,879
+The application restores the session from a secure refresh cookie.
+
+23
+00:01:12,330 --> 00:01:14,536
+Finally, Logout ends the session.
+
+24
+00:01:14,536 --> 00:01:17,410
+The refresh token is revoked on the server,
+
+25
+00:01:17,410 --> 00:01:20,351
+and the admin pages can no longer be opened.
+
+26
+00:01:20,807 --> 00:01:26,026
+The login endpoint verifies the password hash with argon2 and returns a
+
+27
+00:01:26,026 --> 00:01:29,260
+JWT access token that lasts fifteen minutes.
+
+28
+00:01:29,260 --> 00:01:33,671
+The web app keeps it in memory only, never in local storage.
+
+29
+00:01:34,131 --> 00:01:37,926
+The refresh token travels in an HttpOnly, Secure,
+
+30
+00:01:37,926 --> 00:01:39,708
+SameSite Strict cookie.
+
+31
+00:01:39,708 --> 00:01:45,053
+Every refresh replaces it, and reusing an old token revokes the whole
+
+32
+00:01:45,053 --> 00:01:45,672
+session.
+
+33
+00:01:46,126 --> 00:01:49,262
+Refresh and logout also check the request origin,
+
+34
+00:01:49,262 --> 00:01:52,974
+and login attempts are limited to ten per fifteen minutes.
+
+35
+00:01:53,429 --> 00:01:55,986
+The administrator can now sign in safely,
+
+36
+00:01:55,986 --> 00:01:59,104
+and only administrators can reach the admin pages.
+
+37
+00:01:59,558 --> 00:02:00,881
+Thank you for watching.

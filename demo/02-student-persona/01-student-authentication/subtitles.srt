@@ -1,0 +1,123 @@
+1
+00:00:00,306 --> 00:00:04,117
+This video shows how a new student creates an account, signs in,
+
+2
+00:00:04,117 --> 00:00:06,855
+and what the student role can and cannot open.
+
+3
+00:00:07,310 --> 00:00:09,052
+Students sign up on their own.
+
+4
+00:00:09,052 --> 00:00:12,826
+Registration gives them a personal account with the student role,
+
+5
+00:00:12,826 --> 00:00:15,265
+so they see their own courses and results,
+
+6
+00:00:15,265 --> 00:00:17,123
+and nothing from the admin area.
+
+7
+00:00:17,580 --> 00:00:21,312
+The module covers registration with validation, login,
+
+8
+00:00:21,312 --> 00:00:25,665
+the student navigation, the refusal of admin pages, and logout.
+
+9
+00:00:26,619 --> 00:00:30,825
+A new student, Priya Shah, opens the login page and chooses Create an
+
+10
+00:00:30,825 --> 00:00:31,312
+account.
+
+11
+00:00:31,764 --> 00:00:35,816
+If she submits the empty form, every field explains what is missing,
+
+12
+00:00:35,816 --> 00:00:37,247
+before anything is sent.
+
+13
+00:00:37,697 --> 00:00:39,461
+She enters her name, her email,
+
+14
+00:00:39,461 --> 00:00:41,964
+and a password of at least eight characters.
+
+15
+00:00:42,534 --> 00:00:45,239
+The account is created with the student role.
+
+16
+00:00:45,239 --> 00:00:49,446
+The application confirms it, and fills in her email on the login page.
+
+17
+00:00:49,900 --> 00:00:51,969
+She types her password and logs in.
+
+18
+00:00:52,419 --> 00:00:54,910
+Students land on their own dashboard.
+
+19
+00:00:54,910 --> 00:00:59,758
+The menu has student pages only: courses, my courses, tests and history.
+
+20
+00:01:00,209 --> 00:01:04,131
+If she opens an admin address, the application refuses.
+
+21
+00:01:04,131 --> 00:01:07,910
+The API rejects admin requests from students as well.
+
+22
+00:01:08,363 --> 00:01:09,814
+Logout ends her session.
+
+23
+00:01:10,429 --> 00:01:13,071
+Registration always creates a student:
+
+24
+00:01:13,071 --> 00:01:15,712
+a role sent by the client is rejected.
+
+25
+00:01:15,712 --> 00:01:20,648
+Passwords are hashed with argon2, and each email can be used only once.
+
+26
+00:01:21,099 --> 00:01:23,966
+Each page checks the role in the browser,
+
+27
+00:01:23,966 --> 00:01:27,463
+and every API route checks it again on the server,
+
+28
+00:01:27,463 --> 00:01:30,400
+answering 403 Forbidden to the wrong role.
+
+29
+00:01:30,858 --> 00:01:32,132
+Priya has an account.
+
+30
+00:01:32,132 --> 00:01:36,255
+In the next video she browses the catalogue and enrolls in a course.
+
+31
+00:01:36,709 --> 00:01:38,032
+Thank you for watching.

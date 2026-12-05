@@ -15,11 +15,22 @@
     "build": "npm run build -w @elearn/web",
     "start": "npm run start -w @elearn/api",
     "test": "npm run test --workspaces --if-present",
+    "test:web": "npm run test -w @elearn/web",
+    "test:api": "npm run test -w @elearn/api",
+    "coverage:web": "npm run test:coverage -w @elearn/web",
+    "coverage:api": "npm run test:coverage -w @elearn/api",
+    "test:report": "node scripts/test-report.js",
+    "api:test": "npm run test:http -w @elearn/api --",
+    "api:test:report": "node scripts/api-report.js",
+    "api:inventory": "node scripts/api-report.js --skip-run",
     "test:e2e": "playwright test",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "db:indexes": "npm run db:indexes -w @elearn/api"
+    "db:indexes": "npm run db:indexes -w @elearn/api",
+    "db:seed": "npm run db:seed -w @elearn/api",
+    "docs:openapi": "npm run docs:openapi -w @elearn/api",
+    "postman:build": "node scripts/postman-collection.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

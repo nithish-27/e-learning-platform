@@ -1,6 +1,7 @@
 // Guards and the main workflows, run against the mock API.
 import { questionsSchema, testCreateSchema } from '@elearn/shared';
 import { render, screen, within } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
@@ -9,6 +10,7 @@ import { secondsLeft } from '../features/tests/student/useCountdown.js';
 import { safeReturnPath } from '../hooks/useAuth.js';
 import { setAccessToken } from '../lib/apiClient.js';
 import { DEMO_ACCOUNTS } from '../test/mockData.js';
+import { server } from '../test/setup.js';
 import { Providers } from './providers.jsx';
 import { routes } from './router.jsx';
 
@@ -59,6 +61,22 @@ describe('rules', () => {
 });
 
 describe('workflows', () => {
+  it('explains a rate-limited session restore instead of blaming the network', async () => {
+    server.use(
+      http.post('*/api/v1/auth/refresh', () =>
+        HttpResponse.json(
+          { error: { code: 'RATE_LIMITED', message: 'Too many requests.', details: [] } },
+          { status: 429 },
+        ),
+      ),
+    );
+    open('/login');
+    expect(
+      await screen.findByText('Too many requests. Wait a moment, then retry.', {}, WAIT),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
+  });
+
   it('sends a visitor to login, returns them, and forbids the other role', async () => {
     const { router, user } = open('/student/history');
     await logIn(user, DEMO_ACCOUNTS.student);
