@@ -22,18 +22,18 @@ Run on 2026-12-04 on branch `docs/delivery`: commit `3b322a4` (module 7) plus th
 
 | File | Tests | Covers |
 |---|---|---|
-| `apps/api/test/app.test.js` | 7 | Health, envelope, broken JSON, body limit, rate limit, API description lists E01 to E31, validation, environment checks |
-| `apps/api/test/database.test.js` | 2 | Transactions on the replica set, health when connected |
-| `apps/api/test/auth.test.js` | 11 | TC-AUTH-01 to 12 |
-| `apps/api/test/courses.test.js` | 9 | TC-CRS-01 to 06, 08, 09, TC-PLT-07 |
-| `apps/api/test/enrollments.test.js` | 6 | TC-STU-01 to 06, TC-CRS-07, 10 |
-| `apps/api/test/tests.test.js` | 9 | TC-TST-01 to 08 |
-| `apps/api/test/attempts.test.js` | 16 | TC-ATT-01 to 12, 15, 16, TC-TST-08, concurrency |
-| `apps/api/test/dashboard.test.js` | 12 | TC-STU-07 to 09, TC-DASH-01 to 04 |
-| `apps/api/test/integration.test.js` | 8 | TC-INT-02, 03 |
-| `apps/api/test/security.test.js` | 82 | Role matrix over every protected endpoint, headers, CORS, injection, log redaction |
-| `apps/api/src/**/*.test.js` | 13 | Password hashing, scoring and deadline, progress |
-| `apps/web/src/**/*.test.*` | 9 | Guards, return paths, countdown, forms, test taking and course creation against the mock API, rate-limited session restore |
+| `server/test/app.test.js` | 7 | Health, envelope, broken JSON, body limit, rate limit, API description lists E01 to E31, validation, environment checks |
+| `server/test/database.test.js` | 2 | Transactions on the replica set, health when connected |
+| `server/test/auth.test.js` | 11 | TC-AUTH-01 to 12 |
+| `server/test/courses.test.js` | 9 | TC-CRS-01 to 06, 08, 09, TC-PLT-07 |
+| `server/test/enrollments.test.js` | 6 | TC-STU-01 to 06, TC-CRS-07, 10 |
+| `server/test/tests.test.js` | 9 | TC-TST-01 to 08 |
+| `server/test/attempts.test.js` | 16 | TC-ATT-01 to 12, 15, 16, TC-TST-08, concurrency |
+| `server/test/dashboard.test.js` | 12 | TC-STU-07 to 09, TC-DASH-01 to 04 |
+| `server/test/integration.test.js` | 8 | TC-INT-02, 03 |
+| `server/test/security.test.js` | 82 | Role matrix over every protected endpoint, headers, CORS, injection, log redaction |
+| `server/src/**/*.test.js` | 13 | Password hashing, scoring and deadline, progress |
+| `client/src/**/*.test.*` | 9 | Guards, return paths, countdown, forms, test taking and course creation against the mock API, rate-limited session restore |
 | `e2e/journeys.spec.js` | 3 | TC-INT-01 in a real browser |
 
 ## Results by test case

@@ -17,7 +17,7 @@ module.exports = {
     'Logout revokes the session; admin pages are no longer reachable',
   ],
   technical: [
-    'Passwords are stored as argon2 hashes (`apps/api/src/lib/password.js`).',
+    'Passwords are stored as argon2 hashes (`server/src/lib/password.js`).',
     'Login returns a JWT access token (HS256, 15 minutes) in the response body; the web app keeps it in memory only.',
     'The refresh token is set as an `HttpOnly; Secure; SameSite=Strict` cookie limited to `/api/v1/auth`. Each refresh rotates it; reusing an old token revokes the whole token family.',
     'Refresh and logout also require the `Origin` header to match the web app origin.',

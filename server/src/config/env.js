@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { z } from 'zod';
 
-const rootDir = path.resolve(import.meta.dirname, '../../../..');
+const rootDir = path.resolve(import.meta.dirname, '../../..');
 
 const schema = z
   .object({

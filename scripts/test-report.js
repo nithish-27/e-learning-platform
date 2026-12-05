@@ -10,14 +10,14 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'reports');
 const SUITES = [
-  { key: 'web', name: 'Frontend', workspace: '@elearn/web', dir: 'apps/web', prefix: 'WEB' },
-  { key: 'api', name: 'Backend', workspace: '@elearn/api', dir: 'apps/api', prefix: 'API' },
+  { key: 'web', name: 'Frontend', workspace: '@elearn/web', dir: 'client', prefix: 'WEB' },
+  { key: 'api', name: 'Backend', workspace: '@elearn/api', dir: 'server', prefix: 'API' },
   // The HTTP suite against the running server; its own report is in reports/api-testing.
   {
     key: 'api-testing',
     name: 'API (HTTP)',
     script: 'scripts/api-report.js',
-    dir: 'apps/api',
+    dir: 'server',
     prefix: 'HTTP',
     noCoverage: true,
   },

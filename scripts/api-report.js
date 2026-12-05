@@ -1,4 +1,4 @@
-// API testing report. Runs the HTTP suite against the real server (apps/api/api-tests), then
+// API testing report. Runs the HTTP suite against the real server (server/api-tests), then
 // builds the inventory, the API reference and the report from what actually happened:
 //   reports/api-testing/results.json         Vitest results (machine-readable)
 //   reports/api-testing/calls.jsonl          every HTTP call: request, expected, actual, timing
@@ -16,7 +16,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const apiDir = path.join(root, 'apps/api');
+const apiDir = path.join(root, 'server');
 const out = path.join(root, 'reports/api-testing');
 const args = process.argv.slice(2);
 const skipRun = args.includes('--skip-run');
@@ -34,8 +34,8 @@ if (!skipRun) {
       '--reporter=default',
       '--reporter=json',
       '--reporter=junit',
-      '--outputFile.json=../../reports/api-testing/results.json',
-      '--outputFile.junit=../../reports/api-testing/junit.xml',
+      '--outputFile.json=../reports/api-testing/results.json',
+      '--outputFile.junit=../reports/api-testing/junit.xml',
       ...filters,
     ],
     { cwd: apiDir, stdio: 'inherit' },
@@ -212,7 +212,7 @@ const environment = {
   node: process.version,
   platform: `${os.type()} ${os.release()}`,
   server:
-    'node apps/api/src/server.js, NODE_ENV=test, one process per test file on a free local port',
+    'node server/src/server.js, NODE_ENV=test, one process per test file on a free local port',
   database:
     'MongoDB 8 replica set, database elearn_api_test (dropped and re-created per test file)',
   data: 'Admin seeded with the db:seed function; all other data created through the API; test-only credentials',
@@ -473,7 +473,7 @@ md.push('# API testing report', '');
 md.push('## 1. Executive summary', '');
 md.push('| | |', '|---|---|');
 md.push(
-  '| Project | E-Learning Platform API (`apps/api`) |',
+  '| Project | E-Learning Platform API (`server`) |',
   `| Date | ${generated} |`,
   `| Environment | ${environment.server}; ${environment.database}; Node ${environment.node}; ${environment.platform} |`,
   `| Test data | ${environment.data} |`,

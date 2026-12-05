@@ -10,7 +10,7 @@ How to test the E-Learning Platform API with the Postman collection in `postman/
 | [scripts/postman-collection.js](../scripts/postman-collection.js) | Generator for the two JSON files (`npm run postman:build`) |
 | [reports/postman/](../reports/postman/) | Output and JUnit XML of the last recorded run |
 
-The requests follow the routes in `apps/api/src` and the contract in [system-architecture.md, section 7](system-architecture.md#7-api-architecture-and-specification). Every request name starts with its endpoint id. Field-level details are in [api-documentation.md](api-documentation.md).
+The requests follow the routes in `server/src` and the contract in [system-architecture.md, section 7](system-architecture.md#7-api-architecture-and-specification). Every request name starts with its endpoint id. Field-level details are in [api-documentation.md](api-documentation.md).
 
 ## Contents
 
@@ -198,4 +198,4 @@ The JSON files are generated: change `scripts/postman-collection.js`, then rebui
 npm run postman:build
 ```
 
-When an endpoint changes, update its request and tests there, along with `apps/api/src/docs/openapi.js` and [api-documentation.md](api-documentation.md).
+When an endpoint changes, update its request and tests there, along with `server/src/docs/openapi.js` and [api-documentation.md](api-documentation.md).

@@ -19,10 +19,10 @@ Branch `feat/auth`.
 | T-033 | Login 10, register 10, refresh 60 per 15 minutes; limits injectable for tests |
 | T-034 | `npm run db:seed` upserts the admin with `$setOnInsert`; `db:indexes` now registers the models |
 | T-035 to T-037 | Frontend already built against the contract; verified against the real API (below) |
-| T-038 | `apps/api/test/auth.test.js`: TC-AUTH-01 to 12 |
+| T-038 | `server/test/auth.test.js`: TC-AUTH-01 to 12 |
 | T-039 (P1) | Not added as UI tests; the existing `apiClient` tests cover refresh-once. TC-AUTH-13 checked in a browser |
 
-**Files changed**: `apps/api/src/lib/{password,jwt,tokens,pagination}.js`, `apps/api/src/middleware/auth.js`, `apps/api/src/modules/{auth,users}/`, `apps/api/src/routes/`, `apps/api/src/db/{models,seed,syncIndexes}.js`, `apps/api/src/app.js`, `apps/api/test/{helpers,auth.test}.js`, `package.json` scripts.
+**Files changed**: `server/src/lib/{password,jwt,tokens,pagination}.js`, `server/src/middleware/auth.js`, `server/src/modules/{auth,users}/`, `server/src/routes/`, `server/src/db/{models,seed,syncIndexes}.js`, `server/src/app.js`, `server/test/{helpers,auth.test}.js`, `package.json` scripts.
 
 **Tests performed**
 
@@ -47,12 +47,12 @@ Branch `feat/courses` (stacked on `feat/auth`).
 | T-041, T-042 | E06 list (newest first, `enrolledCount` from one aggregation), E07 create, E08 view, E09 partial update incl. status, E10 soft delete |
 | T-043, T-044 | multer memory upload (2 MB, one file, no fields), `sharp` decode check (JPEG, PNG, WebP; 24 MP limit), 800x450 WebP under a random name, old file removed after the database update; `/uploads` static with long cache and `nosniff`; multer errors mapped to 400 `INVALID_FILE` and 413 |
 | T-045, T-046 | Existing screens verified against the real API |
-| T-047 | `apps/api/test/courses.test.js`: TC-CRS-01 to 06, 08, 09 and TC-PLT-07 |
+| T-047 | `server/test/courses.test.js`: TC-CRS-01 to 06, 08, 09 and TC-PLT-07 |
 | T-048 (P1) | Not added |
 
 The `enrollments` model (T-049) was added here because E06 and E08 return `enrolledCount`; its routes come in module 3.
 
-**Files changed**: `packages/shared/src/schemas/{common,course}.js`, `apps/api/src/modules/courses/`, `apps/api/src/modules/enrollments/{enrollment.model,enrollments.service}.js`, `apps/api/src/middleware/{upload,error}.js`, `apps/api/src/routes/admin.router.js`, `apps/api/src/app.js`, `apps/api/src/db/models.js`, `apps/api/vitest.config.js`, `apps/api/test/{helpers,courses.test}.js`.
+**Files changed**: `packages/shared/src/schemas/{common,course}.js`, `server/src/modules/courses/`, `server/src/modules/enrollments/{enrollment.model,enrollments.service}.js`, `server/src/middleware/{upload,error}.js`, `server/src/routes/admin.router.js`, `server/src/app.js`, `server/src/db/models.js`, `server/vitest.config.js`, `server/test/{helpers,courses.test}.js`.
 
 **Tests performed**
 
@@ -77,11 +77,11 @@ Branch `feat/enrollment` (stacked on `feat/courses`).
 | T-052 | E23 my courses: one aggregation joins non-deleted courses, newest enrollment first, paged |
 | T-053, T-054, T-056 | Existing screens verified against the real API |
 | T-055 | E12 roster: name, email and date only, newest first, 404 for unknown or deleted course |
-| T-057 | `apps/api/test/enrollments.test.js`: TC-STU-01 to 06, TC-CRS-07, TC-CRS-10 |
+| T-057 | `server/test/enrollments.test.js`: TC-STU-01 to 06, TC-CRS-07, TC-CRS-10 |
 
 Progress (T-080, T-081) is module 6. Until then E21 and E23 return `{ completed: 0, total: 0, percent: null }` for enrolled courses, which is correct while no tests exist.
 
-**Files changed**: `apps/api/src/modules/enrollments/enrollments.service.js`, `apps/api/src/modules/courses/{course.serializer,courses.admin.routes,courses.student.service,courses.student.routes}.js`, `apps/api/src/routes/student.router.js`, `apps/api/test/enrollments.test.js`.
+**Files changed**: `server/src/modules/enrollments/enrollments.service.js`, `server/src/modules/courses/{course.serializer,courses.admin.routes,courses.student.service,courses.student.routes}.js`, `server/src/routes/student.router.js`, `server/test/enrollments.test.js`.
 
 **Tests performed**
 
@@ -104,11 +104,11 @@ Branch `feat/tests` (stacked on `feat/enrollment`).
 | T-061 | E18 replace questions: ids kept on edit, unknown or repeated ids give 400 with the field path, filter `hasAttempts: false` (409 `TEST_LOCKED`), an active test cannot be emptied (409 `TEST_INCOMPLETE`); 1 MB parser on this route only |
 | T-062 | Activation filters on `questions.0` existing; one conditional update, then a re-read picks 404 or 409; the whole request fails together |
 | T-063 to T-065 | Existing screens verified against the real API |
-| T-066 | `apps/api/test/tests.test.js`: TC-TST-01 to 07; the lock of TC-TST-08 with the flag set directly (the full case runs with real attempts in module 5) |
+| T-066 | `server/test/tests.test.js`: TC-TST-01 to 07; the lock of TC-TST-08 with the flag set directly (the full case runs with real attempts in module 5) |
 
-**UI fix**: notifications moved from bottom-right to top-center (`apps/web/src/app/providers.jsx`). At the bottom they covered the question builder's sticky Save and Activate bar, and hovering a toast pauses its timer; top-right would cover Logout.
+**UI fix**: notifications moved from bottom-right to top-center (`client/src/app/providers.jsx`). At the bottom they covered the question builder's sticky Save and Activate bar, and hovering a toast pauses its timer; top-right would cover Logout.
 
-**Files changed**: `packages/shared/src/schemas/test.js`, `apps/api/src/modules/tests/`, `apps/api/src/routes/admin.router.js`, `apps/api/src/app.js`, `apps/api/src/db/models.js`, `apps/api/test/{helpers,tests.test}.js`, `apps/web/src/app/providers.jsx`.
+**Files changed**: `packages/shared/src/schemas/test.js`, `server/src/modules/tests/`, `server/src/routes/admin.router.js`, `server/src/app.js`, `server/src/db/models.js`, `server/test/{helpers,tests.test}.js`, `client/src/app/providers.jsx`.
 
 **Tests performed**
 
@@ -133,10 +133,10 @@ Branch `feat/attempts` (stacked on `feat/tests`).
 | T-072 | `expireOverdue()` (score 0, no answers) runs before student reads |
 | T-073 | E29 history and E30 result, filtered by the token's student id; review only once finished |
 | T-074 to T-077 | Existing screens verified against the real API |
-| T-078 | `apps/api/test/attempts.test.js`: TC-ATT-01 to 12, 15, 16, TC-TST-08, 15 students starting one test at once, and parallel starts by one student |
+| T-078 | `server/test/attempts.test.js`: TC-ATT-01 to 12, 15, 16, TC-TST-08, 15 students starting one test at once, and parallel starts by one student |
 | T-079 (P1) | Not automated; TC-ATT-13 and 14 checked in a browser (below) |
 
-**Files changed**: `apps/api/src/modules/attempts/`, `apps/api/src/routes/student.router.js`, `apps/api/src/db/models.js`, `apps/api/test/attempts.test.js`.
+**Files changed**: `server/src/modules/attempts/`, `server/src/routes/student.router.js`, `server/src/db/models.js`, `server/test/attempts.test.js`.
 
 **Tests performed**
 
@@ -159,9 +159,9 @@ Branch `feat/dashboards` (stacked on `feat/attempts`).
 | T-083 | Existing S01 screen verified against the real API |
 | T-084 | E19 `GET /admin/stats`: `expireOverdue()`, then four counts (students; non-deleted courses and tests; every attempt) and the 5 latest enrollments and submissions in parallel, names only |
 | T-085 | Existing A01 screen verified against the real API |
-| T-086 | `apps/api/test/dashboard.test.js`: TC-STU-07 to 09, TC-DASH-01 to 04, expiry before counting, own data only |
+| T-086 | `server/test/dashboard.test.js`: TC-STU-07 to 09, TC-DASH-01 to 04, expiry before counting, own data only |
 
-**Files changed**: `apps/api/src/modules/dashboard/` (new), `apps/api/src/modules/courses/courses.student.service.js`, `apps/api/src/routes/{admin,student}.router.js`, `apps/api/test/dashboard.test.js`.
+**Files changed**: `server/src/modules/dashboard/` (new), `server/src/modules/courses/courses.student.service.js`, `server/src/routes/{admin,student}.router.js`, `server/test/dashboard.test.js`.
 
 **Tests performed**
 
@@ -179,8 +179,8 @@ Branch `feat/qa` (stacked on `feat/dashboards`).
 
 | Task | Result |
 |---|---|
-| T-087 | `apps/api/test/security.test.js`: every protected endpoint (E05 to E30) answers 401 with no token and with a forged token, 403 for the other role, and lets its own role through |
-| T-088 | `apps/api/test/integration.test.js`: TC-INT-02 (disabled course leaves the catalogue, stays visible to enrolled students as unavailable, blocks new attempts and enrollments, keeps the running attempt submittable, comes back when re-enabled) and TC-INT-03 (deleted course gone from every list; history, result and running attempt kept) |
+| T-087 | `server/test/security.test.js`: every protected endpoint (E05 to E30) answers 401 with no token and with a forged token, 403 for the other role, and lets its own role through |
+| T-088 | `server/test/integration.test.js`: TC-INT-02 (disabled course leaves the catalogue, stays visible to enrolled students as unavailable, blocks new attempts and enrollments, keeps the running attempt submittable, comes back when re-enabled) and TC-INT-03 (deleted course gone from every list; history, result and running attempt kept) |
 | T-089 (P1) | Not automated in the repository. TC-INT-01 run by hand in a headless browser (below) |
 | T-090 | Every screen opened with data, empty data and a failing request; loading skeletons, empty messages, error with Retry and recovery confirmed. TC-PLT-01 passes |
 | T-091 (P1) | Not done |
@@ -219,7 +219,7 @@ Branch `docs/delivery` (stacked on `feat/qa`).
 
 | Task | Result |
 |---|---|
-| T-096 | `apps/api/src/docs/openapi.js` documents all 31 endpoints (request schemas are the shared Zod schemas; response schemas follow the serializers), served at `/api/docs` outside production and exported to `docs/api/openapi.json` with `npm run docs:openapi`. A test checks that E01 to E31 are all present |
+| T-096 | `server/src/docs/openapi.js` documents all 31 endpoints (request schemas are the shared Zod schemas; response schemas follow the serializers), served at `/api/docs` outside production and exported to `docs/api/openapi.json` with `npm run docs:openapi`. A test checks that E01 to E31 are all present |
 | T-097 | `README.md`: requirements, setup, run, mock mode, tests, API files, production notes, layout |
 | T-098 (P1) | `docs/database.md` (now `docs/database-schema.md`): collections, fields, rules, indexes, relationships |
 | T-104 | `docs/ai-usage.md` updated for modules 2 to 8; test report and handover below |
@@ -230,7 +230,7 @@ Branch `docs/delivery` (stacked on `feat/qa`).
 | T-109 | Clean-clone check, secrets scan and link check (below). Repository access for the assessor is blocked: branches could not be pushed |
 | T-099 to T-103, T-108 (P1/P2) | Not done: no deployment, no demo data script |
 
-**Defect found and fixed**: the Inter font's contextual alternates drew `->` in quiz text as an arrow. `apps/web/src/app/global.css` turns them off for body text and inputs.
+**Defect found and fixed**: the Inter font's contextual alternates drew `->` in quiz text as an arrow. `client/src/app/global.css` turns them off for body text and inputs.
 
 **Tests performed**
 
