@@ -1,143 +1,143 @@
 1
-00:00:00,304 --> 00:00:02,509
+00:00:00,319 --> 00:00:02,536
 Welcome to the E-Learning Platform.
 
 2
-00:00:02,509 --> 00:00:06,352
+00:00:02,536 --> 00:00:06,399
 This overview introduces the application, its two user roles,
 
 3
-00:00:06,352 --> 00:00:08,368
+00:00:06,399 --> 00:00:08,426
 and the demo videos that follow.
 
 4
-00:00:08,824 --> 00:00:12,794
+00:00:08,898 --> 00:00:12,879
 The platform lets an organisation publish courses with short multiple
 
 5
-00:00:12,794 --> 00:00:16,419
+00:00:12,879 --> 00:00:16,514
 choice tests, and lets students learn and check their progress.
 
 6
-00:00:16,873 --> 00:00:19,230
+00:00:16,973 --> 00:00:19,330
 Everything runs in one web application,
 
 7
-00:00:19,230 --> 00:00:22,313
+00:00:19,330 --> 00:00:22,413
 and each user sees only the screens for their role.
 
 8
-00:00:22,766 --> 00:00:24,964
+00:00:22,873 --> 00:00:25,071
 There are seven functional modules.
 
 9
-00:00:24,964 --> 00:00:28,355
+00:00:25,071 --> 00:00:28,462
 Administrators manage courses, tests, and a dashboard.
 
 10
-00:00:28,808 --> 00:00:32,426
+00:00:28,943 --> 00:00:32,561
 Students browse and enroll in courses, take timed tests,
 
 11
-00:00:32,426 --> 00:00:34,816
+00:00:32,561 --> 00:00:34,951
 and review their results and history.
 
 12
-00:00:34,816 --> 00:00:37,917
+00:00:34,951 --> 00:00:38,052
 Both roles share the same secure authentication.
 
 13
-00:00:38,871 --> 00:00:41,044
+00:00:39,021 --> 00:00:41,201
 Let's start as the administrator.
 
 14
-00:00:41,044 --> 00:00:44,994
+00:00:41,201 --> 00:00:45,165
 The demo uses a dedicated demo account and safe sample data.
 
 15
-00:00:45,445 --> 00:00:49,742
+00:00:45,615 --> 00:00:49,890
 The administrator lands on the dashboard: totals for students, courses,
 
 16
-00:00:49,742 --> 00:00:53,616
+00:00:49,890 --> 00:00:53,743
 tests and attempts, with the latest enrollments and submissions.
 
 17
-00:00:54,070 --> 00:00:57,790
+00:00:54,194 --> 00:00:57,982
 The Courses page lists every course with its image, its status,
 
 18
-00:00:57,790 --> 00:00:59,915
+00:00:57,982 --> 00:01:00,146
 and the number of enrolled students.
 
 19
-00:01:00,370 --> 00:01:04,538
+00:01:00,615 --> 00:01:04,766
 The Tests page lists the tests of every course, with their questions,
 
 20
-00:01:04,538 --> 00:01:05,746
+00:01:04,766 --> 00:01:05,970
 duration and status.
 
 21
-00:01:06,200 --> 00:01:07,550
+00:01:06,432 --> 00:01:07,776
 Now the student view.
 
 22
-00:01:07,550 --> 00:01:11,021
+00:01:07,776 --> 00:01:11,232
 After logging out, Asha Rao, a demo student, signs in.
 
 23
-00:01:12,494 --> 00:01:16,184
+00:01:13,613 --> 00:01:17,326
 Her dashboard shows her enrolled courses, her completed tests,
 
 24
-00:01:16,184 --> 00:01:19,278
+00:01:17,326 --> 00:01:20,440
 the progress in each course, and her latest results.
 
 25
-00:01:19,729 --> 00:01:23,121
+00:01:20,894 --> 00:01:24,286
 The catalogue shows every course that is open for enrollment.
 
 26
-00:01:23,572 --> 00:01:25,448
+00:01:24,746 --> 00:01:26,631
 Tests lists the tests she can take,
 
 27
-00:01:25,448 --> 00:01:27,967
+00:01:26,631 --> 00:01:29,162
 and History keeps every test she has submitted.
 
 28
-00:01:28,421 --> 00:01:33,216
+00:01:29,621 --> 00:01:34,429
 Under the hood, a React single-page application talks to an Express
 
 29
-00:01:33,216 --> 00:01:36,293
+00:01:34,429 --> 00:01:37,514
 REST API, which stores its data in MongoDB.
 
 30
-00:01:36,748 --> 00:01:41,115
+00:01:37,980 --> 00:01:42,377
 Requests are validated with Zod schemas shared by the browser and the
 
 31
-00:01:41,115 --> 00:01:45,356
+00:01:42,377 --> 00:01:46,646
 server, and sessions use a short-lived access token with a rotating
 
 32
-00:01:45,356 --> 00:01:46,305
+00:01:46,646 --> 00:01:47,601
 refresh cookie.
 
 33
-00:01:46,760 --> 00:01:51,049
+00:01:48,071 --> 00:01:52,378
 The next videos show each module in detail: first the administrator,
 
 34
-00:01:51,049 --> 00:01:54,454
+00:01:52,378 --> 00:01:55,798
 then the student, then a complete end-to-end workflow,
 
 35
-00:01:54,454 --> 00:01:56,851
+00:01:55,798 --> 00:01:58,204
 and finally a technical demonstration.
 
 36
-00:01:57,306 --> 00:01:58,629
+00:01:58,669 --> 00:01:59,992
 Thank you for watching.

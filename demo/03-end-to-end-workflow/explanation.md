@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Administrator, then student |
-| Video | [video.mp4](video.mp4), 2 min 04 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 2 min 05 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Summary
@@ -31,8 +31,8 @@ Shows that the modules work together: content created by the administrator reach
 | 0:10 | Purpose | All modules working together |
 | 0:17 | Functionality | The workflow |
 | 0:28 | Live demonstration | The complete workflow, administrator then student |
-| 1:36 | Technical explanation | What happened behind the scenes |
-| 1:53 | Conclusion | Summary and closing title |
+| 1:38 | Technical explanation | What happened behind the scenes |
+| 1:55 | Conclusion | Summary and closing title |
 
 ## Technical explanation
 

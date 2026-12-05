@@ -12,6 +12,8 @@ These scripts record the demo videos in `demo/` from the real running applicatio
 | `thumbnails.cjs`     | Generates the course thumbnails used by the demo data                                                                                             |
 | `videos/`            | One spec per video, and `index.cjs` with the recording order                                                                                      |
 | `timelines/`         | The timings of the last recording of each video, used to regenerate the documents                                                                 |
+| `readme.cjs`         | Writes `demo/README.md` and the persona READMEs from the specs and the video files (needs ffprobe)                                                |
+| `screenshots.cjs`    | Captures the screenshots in `docs/screenshots` from the running application on freshly seeded data                                                |
 
 ## Requirements
 
@@ -54,7 +56,19 @@ Use a dedicated demo database. The videos depend on each other: the administrato
 
    Give video ids to record only some of them, for example `node demo/tools/run.cjs a1-admin-authentication`. The login rate limit allows 10 attempts per 15 minutes; restart the API between videos when recording many in a row.
 
-To rewrite only the documents from the saved timelines, without recording: `node demo/tools/run.cjs --docs-only`.
+The chapter label uses Inter SemiBold on Linux and Segoe UI Semibold on Windows; set `DEMO_FONT` to a font file to use another.
+
+To rewrite only the documents from the saved timelines, without recording: `node demo/tools/run.cjs --docs-only`. Then run `node demo/tools/readme.cjs` to update the video lists.
+
+## Screenshots
+
+With the same running application and freshly seeded data:
+
+```bash
+DEMO_ADMIN_PASSWORD='<admin password>' DEMO_STUDENT_PASSWORD='<student password>' node demo/tools/screenshots.cjs
+```
+
+It starts one test attempt, so seed again before recording videos.
 
 ## Safety
 

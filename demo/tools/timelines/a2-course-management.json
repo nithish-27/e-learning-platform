@@ -1,14 +1,14 @@
 {
   "id": "a2-course-management",
   "title": "Course management",
-  "duration": 113.36500000953674,
-  "frames": 1004,
+  "duration": 113.27799987792969,
+  "frames": 1157,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.30299997329711914,
-      "end": 7.711999893188477,
+      "start": 0.30699992179870605,
+      "end": 7.7170000076293945,
       "card": true,
       "say": "This video shows how the administrator creates and manages courses: from a new draft to a course that students can see.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 7.7149999141693115,
-      "end": 17.0239999294281,
+      "start": 7.7200000286102295,
+      "end": 17.078999996185303,
       "card": true,
       "say": "Courses organise the learning content. The administrator decides what each course is called, how it looks in the catalogue, and when students can see it.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Functionality",
-      "start": 17.028000116348267,
-      "end": 26.694999933242798,
+      "start": 17.082000017166138,
+      "end": 26.728999853134155,
       "card": true,
       "say": "An administrator can create a course with a thumbnail, enable or disable it, edit it, see its enrolled students, and delete it after a confirmation.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Live demonstration",
-      "start": 27.197999954223633,
-      "end": 34.71000003814697,
+      "start": 27.244999885559082,
+      "end": 34.776999950408936,
       "card": false,
       "say": "The Courses page lists the existing demo courses, with their image, their status, and how many students are enrolled.",
       "shows": "Courses page with the seeded courses"
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Live demonstration",
-      "start": 34.71000003814697,
-      "end": 38.170000076293945,
+      "start": 34.77799987792969,
+      "end": 38.25699996948242,
       "card": false,
       "say": "To add a course, the administrator selects New course.",
       "shows": "New course form"
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 38.170000076293945,
-      "end": 44.99900007247925,
+      "start": 38.25699996948242,
+      "end": 45.11899995803833,
       "card": false,
       "say": "The title and description are required. The form counts the characters and checks them before anything is sent.",
       "shows": "Title \"Python for Beginners\" and a description typed; the character counter updates"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 44.99900007247925,
-      "end": 53.19099998474121,
+      "start": 45.11899995803833,
+      "end": 53.305999994277954,
       "card": false,
       "say": "The status starts as Disabled, so students will not see the course until it is ready. A thumbnail image is added for the catalogue.",
       "shows": "Status left at Disabled; thumbnail image chosen and previewed"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 53.19099998474121,
-      "end": 57.609999895095825,
+      "start": 53.305999994277954,
+      "end": 57.73599982261658,
       "card": false,
       "say": "Save creates the course, uploads the image, and opens the course page.",
       "shows": "Save; the new course detail page opens"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Live demonstration",
-      "start": 57.609999895095825,
-      "end": 64.4390001296997,
+      "start": 57.73599982261658,
+      "end": 64.57599997520447,
       "card": false,
       "say": "In the course list, the new course is disabled. One click on its switch enables it, and a confirmation appears.",
       "shows": "Course list; the switch of \"Python for Beginners\" turned on; toast \"Course enabled.\""
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Live demonstration",
-      "start": 64.4390001296997,
-      "end": 69.0920000076294,
+      "start": 64.57599997520447,
+      "end": 69.21399998664856,
       "card": false,
       "say": "Edit changes the details. Here the description gets one more sentence.",
       "shows": "Edit form; one sentence added to the description; Save"
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Live demonstration",
-      "start": 69.0920000076294,
-      "end": 74.49200010299683,
+      "start": 69.21399998664856,
+      "end": 74.61199998855591,
       "card": false,
       "say": "The page of JavaScript Basics shows its enrolled students: who joined, and when.",
       "shows": "JavaScript Basics detail page, scrolled to the enrolled students"
@@ -106,8 +106,8 @@
     {
       "index": 11,
       "section": "Live demonstration",
-      "start": 74.49200010299683,
-      "end": 81.32200002670288,
+      "start": 74.61199998855591,
+      "end": 81.34799981117249,
       "card": false,
       "say": "Delete asks for confirmation first and explains what happens to the course. Here the administrator cancels.",
       "shows": "Delete opens a confirmation dialog; Cancel"
@@ -115,8 +115,8 @@
     {
       "index": 12,
       "section": "Technical explanation",
-      "start": 81.32500004768372,
-      "end": 91.16199994087219,
+      "start": 81.35099983215332,
+      "end": 91.15599989891052,
       "card": true,
       "say": "Each form calls the admin course endpoints. The server validates every field with the same Zod schema as the form, and only administrators may call them.",
       "shows": null
@@ -124,8 +124,8 @@
     {
       "index": 13,
       "section": "Technical explanation",
-      "start": 91.16499996185303,
-      "end": 99.4449999332428,
+      "start": 91.1579999923706,
+      "end": 99.39499998092651,
       "card": true,
       "say": "Thumbnails are checked by their content, not by their file name, and converted on the server to a standard size without metadata.",
       "shows": null
@@ -133,8 +133,8 @@
     {
       "index": 14,
       "section": "Technical explanation",
-      "start": 99.44799995422363,
-      "end": 104.84999990463257,
+      "start": 99.39800000190735,
+      "end": 104.77999997138977,
       "card": true,
       "say": "Deleting a course is a soft delete, so the students' past results stay in their history.",
       "shows": null
@@ -142,8 +142,8 @@
     {
       "index": 15,
       "section": "Conclusion",
-      "start": 104.85199999809265,
-      "end": 110.78800010681152,
+      "start": 104.7829999923706,
+      "end": 110.69899988174438,
       "card": true,
       "say": "The new course is ready and visible to students. Next, the administrator adds a test to it.",
       "shows": null
@@ -151,12 +151,12 @@
     {
       "index": 16,
       "section": "Conclusion",
-      "start": 110.78999996185303,
-      "end": 112.5640001296997,
+      "start": 110.70199990272522,
+      "end": 112.47499990463257,
       "card": true,
       "say": "Thank you for watching.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

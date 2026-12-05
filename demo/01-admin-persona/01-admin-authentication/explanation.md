@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Administrator |
-| Video | [video.mp4](video.mp4), 2 min 02 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 2 min 03 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Summary
@@ -31,7 +31,7 @@ Course and test management must be limited to administrators. This video shows h
 | 0:20 | Functionality | What the module does |
 | 0:32 | Live demonstration | Protected route, wrong password, login, reload, logout |
 | 1:21 | Technical explanation | Tokens, cookies, hashing and rate limits |
-| 1:53 | Conclusion | Summary and closing title |
+| 1:54 | Conclusion | Summary and closing title |
 
 ## Technical explanation
 

@@ -30,7 +30,7 @@ Results help students learn from their mistakes and follow their progress. This 
 | 0:06 | Purpose | Learn from every attempt |
 | 0:15 | Functionality | What the module does |
 | 0:24 | Live demonstration | Priya reviews her result for "Python basics", her history and her progress |
-| 0:54 | Technical explanation | Result, history and dashboard endpoints; ownership of results |
+| 0:53 | Technical explanation | Result, history and dashboard endpoints; ownership of results |
 | 1:13 | Conclusion | Summary and closing title |
 
 ## Technical explanation

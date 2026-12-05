@@ -26,7 +26,7 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **0:36** [New test form: course "Python for Beginners", title "Python basics", duration 10 minutes] New test starts with the basics: the course, a title, and the duration in minutes.
 
-**0:41** [Create and add questions; the question builder opens] Create and add questions saves the test as a draft and opens the question builder.
+**0:42** [Create and add questions; the question builder opens] Create and add questions saves the test as a draft and opens the question builder.
 
 **0:47** [Question 1 typed with three options; option 1 marked correct] Each question has a text, two or more options, and exactly one correct answer.
 
@@ -38,15 +38,15 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **1:18** [Activate; the button changes to Deactivate] Activate publishes the test to the students of the course. The button now offers Deactivate instead.
 
-**1:25** [Tests page filtered by "Python for Beginners": "Python basics", 3 questions, 10 min, Active] Back in the list, filtering by course shows the new test: three questions, ten minutes, and active.
+**1:24** [Tests page filtered by "Python for Beginners": "Python basics", 3 questions, 10 min, Active] Back in the list, filtering by course shows the new test: three questions, ten minutes, and active.
 
-**1:31** [Filter back to all courses; the draft "Error handling" shows "Add a question to activate."] The draft test Error handling has no questions yet, so its switch is disabled and explains why.
+**1:30** [Filter back to all courses; the draft "Error handling" shows "Add a question to activate."] The draft test Error handling has no questions yet, so its switch is disabled and explains why.
 
 ## Technical explanation (1:37 to 2:03)
 
 **1:37** [Card: "Test endpoints"] Questions are saved together in one request, and the server checks that each question has a text, at least two options, and exactly one correct option.
 
-**1:47** [Card: "Rules enforced by the server"] A test cannot be activated without questions, and students only see active tests of the courses they joined.
+**1:46** [Card: "Rules enforced by the server"] A test cannot be activated without questions, and students only see active tests of the courses they joined.
 
 **1:53** [Card: "Rules enforced by the server"] Correct answers never leave the server while a student is taking a test, and once someone has started, the duration is locked so every attempt is timed the same way.
 

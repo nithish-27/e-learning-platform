@@ -1,14 +1,14 @@
 {
   "id": "a3-test-management",
   "title": "Test management",
-  "duration": 133.01199984550476,
-  "frames": 1595,
+  "duration": 132.55299997329712,
+  "frames": 1721,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.30499982833862305,
-      "end": 7.413999795913696,
+      "start": 0.3169999122619629,
+      "end": 7.466000080108643,
       "card": true,
       "say": "This video shows how the administrator writes a timed multiple choice test and publishes it to the students of a course.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 7.416999816894531,
-      "end": 18.389999866485596,
+      "start": 7.4679999351501465,
+      "end": 18.372999906539917,
       "card": true,
       "say": "Tests let students check what they learned. Each test belongs to one course, has a time limit, and becomes visible to enrolled students only when the administrator activates it.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Functionality",
-      "start": 18.39199995994568,
-      "end": 29.018999814987183,
+      "start": 18.375,
+      "end": 29.007999897003174,
       "card": true,
       "say": "The administrator creates a test, writes its questions in the question builder, saves them, and activates or deactivates the test. The list can be filtered by course.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Live demonstration",
-      "start": 29.521999835968018,
-      "end": 36.01599979400635,
+      "start": 29.522000074386597,
+      "end": 36.05800008773804,
       "card": false,
       "say": "The Tests page shows every test with its course, the number of questions, the duration and the status.",
       "shows": "Tests page with the seeded tests"
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Live demonstration",
-      "start": 36.01599979400635,
-      "end": 41.329999923706055,
+      "start": 36.05800008773804,
+      "end": 41.598999977111816,
       "card": false,
       "say": "New test starts with the basics: the course, a title, and the duration in minutes.",
       "shows": "New test form: course \"Python for Beginners\", title \"Python basics\", duration 10 minutes"
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 41.329999923706055,
-      "end": 46.98599982261658,
+      "start": 41.598999977111816,
+      "end": 47.23399996757507,
       "card": false,
       "say": "Create and add questions saves the test as a draft and opens the question builder.",
       "shows": "Create and add questions; the question builder opens"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 46.98599982261658,
-      "end": 55.34599995613098,
+      "start": 47.23399996757507,
+      "end": 55.490999937057495,
       "card": false,
       "say": "Each question has a text, two or more options, and exactly one correct answer.",
       "shows": "Question 1 typed with three options; option 1 marked correct"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 55.34599995613098,
-      "end": 63.13699984550476,
+      "start": 55.490999937057495,
+      "end": 63.2739999294281,
       "card": false,
       "say": "The second question checks Boolean values.",
       "shows": "Question 2 typed; option 2 marked correct"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Live demonstration",
-      "start": 63.13699984550476,
-      "end": 71.72399997711182,
+      "start": 63.2739999294281,
+      "end": 71.5220000743866,
       "card": false,
       "say": "And a third question about loops.",
       "shows": "Question 3 typed; option 3 marked correct"
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Live demonstration",
-      "start": 71.72399997711182,
-      "end": 78.25499987602234,
+      "start": 71.5220000743866,
+      "end": 77.90599989891052,
       "card": false,
       "say": "Save stores all the questions at once. The test is still inactive, so students cannot see it yet.",
       "shows": "Save; message \"All changes saved.\""
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Live demonstration",
-      "start": 78.25499987602234,
-      "end": 84.69999980926514,
+      "start": 77.90599989891052,
+      "end": 84.3289999961853,
       "card": false,
       "say": "Activate publishes the test to the students of the course. The button now offers Deactivate instead.",
       "shows": "Activate; the button changes to Deactivate"
@@ -106,8 +106,8 @@
     {
       "index": 11,
       "section": "Live demonstration",
-      "start": 84.69999980926514,
-      "end": 90.67699980735779,
+      "start": 84.3289999961853,
+      "end": 90.375,
       "card": false,
       "say": "Back in the list, filtering by course shows the new test: three questions, ten minutes, and active.",
       "shows": "Tests page filtered by \"Python for Beginners\": \"Python basics\", 3 questions, 10 min, Active"
@@ -115,8 +115,8 @@
     {
       "index": 12,
       "section": "Live demonstration",
-      "start": 90.67699980735779,
-      "end": 96.91199994087219,
+      "start": 90.375,
+      "end": 96.59299993515015,
       "card": false,
       "say": "The draft test Error handling has no questions yet, so its switch is disabled and explains why.",
       "shows": "Filter back to all courses; the draft \"Error handling\" shows \"Add a question to activate.\""
@@ -124,8 +124,8 @@
     {
       "index": 13,
       "section": "Technical explanation",
-      "start": 96.91599988937378,
-      "end": 106.56499981880188,
+      "start": 96.59599995613098,
+      "end": 106.24499988555908,
       "card": true,
       "say": "Questions are saved together in one request, and the server checks that each question has a text, at least two options, and exactly one correct option.",
       "shows": null
@@ -133,8 +133,8 @@
     {
       "index": 14,
       "section": "Technical explanation",
-      "start": 106.56699991226196,
-      "end": 113.24899983406067,
+      "start": 106.24900007247925,
+      "end": 112.9300000667572,
       "card": true,
       "say": "A test cannot be activated without questions, and students only see active tests of the courses they joined.",
       "shows": null
@@ -142,8 +142,8 @@
     {
       "index": 15,
       "section": "Technical explanation",
-      "start": 113.2519998550415,
-      "end": 123.36899995803833,
+      "start": 112.93400001525879,
+      "end": 123.03399991989136,
       "card": true,
       "say": "Correct answers never leave the server while a student is taking a test, and once someone has started, the duration is locked so every attempt is timed the same way.",
       "shows": null
@@ -151,8 +151,8 @@
     {
       "index": 16,
       "section": "Conclusion",
-      "start": 123.37199997901917,
-      "end": 130.43499994277954,
+      "start": 123.04299998283386,
+      "end": 129.96000003814697,
       "card": true,
       "say": "The test is live for the students of Python for Beginners. The last administrator video covers the dashboard.",
       "shows": null
@@ -160,12 +160,12 @@
     {
       "index": 17,
       "section": "Conclusion",
-      "start": 130.43799996376038,
-      "end": 132.21099996566772,
+      "start": 129.9630000591278,
+      "end": 131.74699997901917,
       "card": true,
       "say": "Thank you for watching.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

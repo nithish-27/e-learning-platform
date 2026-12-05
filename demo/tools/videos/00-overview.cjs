@@ -17,7 +17,7 @@ module.exports = {
     'Role-based navigation: each role sees only its own menu',
   ],
   technical: [
-    'React 19 single-page application (Vite, Mantine, TanStack Query, React Router) in `application/client`.',
+    'React 19 single-page application (Vite, Tailwind CSS with daisyUI, TanStack Query, React Router) in `application/client`.',
     'Express 5 REST API under `/api/v1` in `application/server`, with Mongoose models on MongoDB.',
     'Zod schemas shared by the browser and the server in `packages/shared`.',
     'Authentication with a 15-minute JWT access token kept in memory and a rotating refresh token in an HttpOnly cookie.',
@@ -155,7 +155,7 @@ module.exports = {
             title: 'How it is built',
             rows: [
               [
-                'React 19 + Mantine',
+                'React 19 + Tailwind',
                 'Single-page web app, routes by role, server state with TanStack Query',
               ],
               ['Express 5 + Zod', 'REST API under /api/v1; every request validated'],

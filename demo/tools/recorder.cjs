@@ -251,7 +251,7 @@ const CARD_CSS = `
 #demo-card table { border-collapse: collapse; margin-top: 16px; width: 100%; }
 #demo-card td { font-size: 19px; padding: 9px 14px; border-bottom: 1px solid #d0ebff; color: #343a40; vertical-align: top; }
 #demo-card td.m { font-family: 'DejaVu Sans Mono', monospace; font-size: 17px; color: #1864ab; white-space: nowrap; }
-#demo-card .f { position: absolute; bottom: 34px; left: 0; right: 0; text-align: center; font-size: 16px; color: #868e96; }
+#demo-card .f { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; font-size: 16px; color: #868e96; }
 `;
 
 // ---------- recording ----------
@@ -484,7 +484,7 @@ async function record(spec, { outDir, buildDir, baseUrl }) {
   fs.writeFileSync(path.join(outDir, 'subtitles.srt'), srt);
   fs.writeFileSync(path.join(buildDir, 'subtitles.srt'), srt);
 
-  // Chapter label in the application header (top left, or top right with spec.chip = 'right'), while no card is shown.
+  // Chapter label in the application header (top centre, or top right with spec.chip = 'right'), while no card is shown.
   const chips = timeline
     .filter((s) => !s.card)
     .map((s) => ({ ...s }))
@@ -494,21 +494,28 @@ async function record(spec, { outDir, buildDir, baseUrl }) {
       else acc.push({ section: s.section, start: s.start, end: s.end });
       return acc;
     }, []);
-  const font = '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf';
+  // ffmpeg runs inside buildDir so filter paths stay bare names: Windows drive colons break them.
+  const windows = process.platform === 'win32';
+  fs.copyFileSync(
+    process.env.DEMO_FONT ??
+      (windows
+        ? 'C:/Windows/Fonts/seguisb.ttf'
+        : '/usr/share/fonts/opentype/inter/Inter-SemiBold.otf'),
+    path.join(buildDir, 'chip-font'),
+  );
   const draw = chips.map(
     (c) =>
-      `drawtext=fontfile=${font}:text='${c.section.replace(/'/g, '')}':fontsize=26:fontcolor=0x1864ab:box=1:boxcolor=0xd0ebff:boxborderw=14:${spec.chip === 'right' ? 'x=w-text_w-40' : 'x=250'}:y=30:enable='between(t,${c.start.toFixed(2)},${c.end.toFixed(2)})'`,
+      `drawtext=fontfile=chip-font:text='${c.section.replace(/'/g, '')}':fontsize=26:fontcolor=0x1864ab:box=1:boxcolor=0xd0ebff:boxborderw=14:${spec.chip === 'right' ? 'x=w-text_w-40' : 'x=(w-text_w)/2'}:y=30:enable='between(t,${c.start.toFixed(2)},${c.end.toFixed(2)})'`,
   );
-  const subStyle =
-    'FontName=Inter,FontSize=12,PrimaryColour=&H00FFFFFF,BackColour=&H33000000,OutlineColour=&H33000000,BorderStyle=3,Outline=7,Shadow=0,MarginV=26';
+  const subStyle = `FontName=${windows ? 'Segoe UI' : 'Inter'},FontSize=12,PrimaryColour=&H00FFFFFF,BackColour=&H33000000,OutlineColour=&H33000000,BorderStyle=3,Outline=7,Shadow=0,MarginV=26`;
   const filters = [
     `fps=${FPS}`,
     'scale=1920:1080:flags=lanczos',
     ...draw,
-    `subtitles=${path.join(buildDir, 'subtitles.srt')}:force_style='${subStyle}'`,
+    `subtitles=subtitles.srt:force_style='${subStyle}'`,
     'format=yuv420p',
   ].join(',');
-  const video = path.join(outDir, 'video.mp4');
+  const video = path.resolve(outDir, 'video.mp4');
   execFileSync(
     'ffmpeg',
     [
@@ -549,7 +556,7 @@ async function record(spec, { outDir, buildDir, baseUrl }) {
       `title=${spec.title}`,
       video,
     ],
-    { stdio: 'inherit' },
+    { cwd: buildDir, stdio: 'inherit' },
   );
 
   const result = {

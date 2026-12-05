@@ -17,8 +17,8 @@ One row per shot. Every application shot is the real application running against
 | 5 | 0:30 to 0:35 | Live demonstration | History: the attempt with date, score 2 / 3 and status Submitted | History lists every test she has submitted, with the date, the score and the status. |
 | 6 | 0:35 to 0:40 | Live demonstration | View: result page with the score and the percentage | View opens the full result: the score, the percentage, the course and the time she fini... |
 | 7 | 0:40 to 0:48 | Live demonstration | Question review: her answer and the correct answer for each question | Below, every question shows the answer she chose and the correct answer. Here she sees... |
-| 8 | 0:48 to 0:54 | Live demonstration | My courses: progress 1 of 1 tests | My courses shows the progress: one of the one active test in the course is done. |
-| 9 | 0:54 to 1:02 | Technical explanation | Card: "Result endpoints" | The review with the correct answers is only returned once the attempt is finished. Befo... |
+| 8 | 0:48 to 0:53 | Live demonstration | My courses: progress 1 of 1 tests | My courses shows the progress: one of the one active test in the course is done. |
+| 9 | 0:53 to 1:02 | Technical explanation | Card: "Result endpoints" | The review with the correct answers is only returned once the attempt is finished. Befo... |
 | 10 | 1:02 to 1:13 | Technical explanation | Card: "Results belong to the student" | Each result belongs to its student, and other accounts cannot open it. Results stay in... |
 | 11 | 1:13 to 1:21 | Conclusion | Card: "Summary" | That completes the student journey. The next video runs the whole workflow end to end,... |
 | 12 | 1:21 to 1:23 | Conclusion | Card: "Thank you for watching" | Thank you for watching. |

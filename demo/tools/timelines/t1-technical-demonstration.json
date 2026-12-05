@@ -1,14 +1,14 @@
 {
   "id": "t1-technical-demonstration",
   "title": "Technical demonstration",
-  "duration": 154.92700004577637,
-  "frames": 249,
+  "duration": 155.29300022125244,
+  "frames": 253,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.30699992179870605,
-      "end": 9.634999990463257,
+      "start": 0.3250000476837158,
+      "end": 9.651000022888184,
       "card": true,
       "say": "This technical demonstration looks behind the user interface: the API, the tests, and the design decisions that keep the platform secure.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 9.63700008392334,
-      "end": 20.973999977111816,
+      "start": 9.653000116348267,
+      "end": 21.03600001335144,
       "card": true,
       "say": "It is meant for developers and reviewers. Everything shown here runs locally from the repository: the API, its reference documentation, and the test reports.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Functionality",
-      "start": 20.9760000705719,
-      "end": 32.34999990463257,
+      "start": 21.038000106811523,
+      "end": 32.46000003814697,
       "card": true,
       "say": "We will look at the interactive API reference, the health check and the error format, the automated test results, the Postman run, and finally the architecture and security design.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Live demonstration",
-      "start": 32.8529999256134,
-      "end": 45.44799995422363,
+      "start": 32.967000007629395,
+      "end": 45.599000215530396,
       "card": false,
       "say": "In development, the API serves an interactive reference at slash API slash docs. It is generated from the same Zod schemas the server uses to validate every request.",
       "shows": "API reference at /api/docs: the E-Learning API, grouped by module"
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Live demonstration",
-      "start": 45.44799995422363,
-      "end": 54.6949999332428,
+      "start": 45.599000215530396,
+      "end": 54.789000034332275,
       "card": false,
       "say": "The thirty-one endpoints are grouped by module: authentication, courses, enrollments, tests, test attempts, the dashboard, and the system checks.",
       "shows": "Sidebar groups: Authentication, Courses, Enrollments, Tests, Test attempts, Dashboard, System"
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 54.6949999332428,
-      "end": 63.763999938964844,
+      "start": 54.789000034332275,
+      "end": 63.86900019645691,
       "card": false,
       "say": "Each operation states who may call it, the request body, and every possible response with an example. Here is the endpoint that submits a test.",
       "shows": "Operation \"E28 Submit answers\": access, request body, responses with examples"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 63.763999938964844,
-      "end": 69.91100001335144,
+      "start": 63.86900019645691,
+      "end": 70.04900002479553,
       "card": false,
       "say": "The health endpoint reports whether the server and its database are up. Monitoring tools can call it.",
       "shows": "GET /api/health in the browser: status ok"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 69.91100001335144,
-      "end": 81.34999990463257,
+      "start": 70.04900002479553,
+      "end": 81.51300001144409,
       "card": false,
       "say": "Errors share one envelope: a code, a message, and details. This request has no token, so the answer is 401, with no stack trace or internal detail.",
       "shows": "GET /api/v1/auth/me without a token: 401 error envelope"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Live demonstration",
-      "start": 81.34999990463257,
-      "end": 97.26699995994568,
+      "start": 81.51300001144409,
+      "end": 97.58000016212463,
       "card": false,
       "say": "The automated test summary covers 137 frontend tests, 241 backend tests and 206 HTTP API tests: 584 in total, with no failures, and code coverage for each suite.",
       "shows": "Test summary (reports/summary.html): 584 tests, 0 failed, coverage per suite"
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Live demonstration",
-      "start": 97.26699995994568,
-      "end": 108.98600006103516,
+      "start": 97.58000016212463,
+      "end": 109.29700016975403,
       "card": false,
       "say": "The Postman collection exercises all thirty-one endpoints. Its last recorded run with Newman sent eighty-four requests and passed all three hundred sixty-nine assertions.",
       "shows": "Newman output (reports/postman/newman-run.txt): 84 requests, 369 assertions, 0 failed"
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Technical explanation",
-      "start": 108.98900008201599,
-      "end": 121.68600010871887,
+      "start": 109.30100011825562,
+      "end": 122.00100016593933,
       "card": true,
       "say": "The repository is a monorepo: a React web app, an Express API, and a shared package with the Zod schemas, error codes and limits that both sides use, over MongoDB.",
       "shows": null
@@ -106,8 +106,8 @@
     {
       "index": 11,
       "section": "Technical explanation",
-      "start": 121.68899989128113,
-      "end": 130.91100001335144,
+      "start": 122.00300002098083,
+      "end": 131.14900016784668,
       "card": true,
       "say": "Security is built in: argon2 password hashes, access tokens kept in memory, and refresh cookies that rotate and detect reuse.",
       "shows": null
@@ -115,8 +115,8 @@
     {
       "index": 12,
       "section": "Technical explanation",
-      "start": 130.91400003433228,
-      "end": 142.2079999446869,
+      "start": 131.15300011634827,
+      "end": 142.54800009727478,
       "card": true,
       "say": "Authentication routes check the request origin and are rate limited. Every request is strictly validated, unknown fields are rejected, and every route checks the user role.",
       "shows": null
@@ -124,8 +124,8 @@
     {
       "index": 13,
       "section": "Conclusion",
-      "start": 142.21099996566772,
-      "end": 150.68799996376038,
+      "start": 142.55100011825562,
+      "end": 151.02900004386902,
       "card": true,
       "say": "The platform is documented from its own schemas, tested at every level, and secure by design. That concludes the demo series.",
       "shows": null
@@ -133,12 +133,12 @@
     {
       "index": 14,
       "section": "Conclusion",
-      "start": 150.69000005722046,
-      "end": 154.12700009346008,
+      "start": 151.03200006484985,
+      "end": 154.4800000190735,
       "card": true,
       "say": "Thank you for watching the E-Learning Platform demo series.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

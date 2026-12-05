@@ -128,7 +128,6 @@ function master() {
     '## Limitations',
     '',
     '- The narration is synthetic speech. Re-record with a human narrator by reading `narration-script.md` over the video, keeping the time codes.',
-    '- In the recording environment the network blocks cdn.jsdelivr.net, where the API reference page loads its Scalar script. For the technical demonstration the recorder served the identical script from the `@scalar/api-reference` npm package. The page, the API and the OpenAPI document are otherwise unchanged.',
     '- The videos show the application as of the recording date in each `recording-checklist.md`. Re-record after interface changes.',
     '',
   ];

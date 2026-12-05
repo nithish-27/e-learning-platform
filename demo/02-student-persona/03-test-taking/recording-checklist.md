@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Student |
-| Video | [video.mp4](video.mp4), 1 min 29 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 1 min 30 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Before recording
@@ -43,9 +43,9 @@
 
 | Item | Value |
 |---|---|
-| Recorded | 2026-12-04 |
-| Duration | 1 min 29 s |
-| Captured frames | 603 (variable rate, encoded at 30 fps) |
+| Recorded | 2026-12-05 |
+| Duration | 1 min 30 s |
+| Captured frames | 727 (variable rate, encoded at 30 fps) |
 | Capture | Chromium screencast through the DevTools protocol, driven by Playwright (`demo/tools/run.cjs`) |
 | Narration | Kokoro-82M text-to-speech, voice af_heart, generated offline |
 | Encoding | H.264 (libx264, CRF 27), AAC 96 kbit/s mono, subtitles burned in |

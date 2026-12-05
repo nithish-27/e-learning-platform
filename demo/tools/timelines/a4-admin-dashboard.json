@@ -1,14 +1,14 @@
 {
   "id": "a4-admin-dashboard",
   "title": "Admin dashboard",
-  "duration": 84.31399989128113,
-  "frames": 369,
+  "duration": 84.26399993896484,
+  "frames": 461,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.307999849319458,
-      "end": 5.858000040054321,
+      "start": 0.3189997673034668,
+      "end": 5.892999887466431,
       "card": true,
       "say": "This video shows the administrator dashboard: how the platform is being used, at a glance.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 5.860999822616577,
-      "end": 14.763999938964844,
+      "start": 5.894999980926514,
+      "end": 14.803999900817871,
       "card": true,
       "say": "Administrators need to know how the platform is used: how much content there is, who is joining courses, and how students are doing in their tests.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Functionality",
-      "start": 14.766000032424927,
-      "end": 24.710000038146973,
+      "start": 14.806999921798706,
+      "end": 24.81599998474121,
       "card": true,
       "say": "The dashboard shows four totals, the most recent enrollments, and the most recent submissions with their scores. Course pages and the test list add the details.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Live demonstration",
-      "start": 25.211999893188477,
-      "end": 34.04900002479553,
+      "start": 25.330999851226807,
+      "end": 34.103999853134155,
       "card": false,
       "say": "The dashboard opens with four totals: students, courses, tests and attempts. They include everything created in the earlier videos.",
       "shows": "Dashboard totals: students, courses, tests, attempts"
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Live demonstration",
-      "start": 34.04900002479553,
-      "end": 40.942999839782715,
+      "start": 34.103999853134155,
+      "end": 40.99799990653992,
       "card": false,
       "say": "Recent enrollments lists the latest students to join a course, with Maya Patel and Priya Shah at the top.",
       "shows": "Recent enrollments: Maya Patel and Priya Shah at the top"
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 40.942999839782715,
-      "end": 45.83099985122681,
+      "start": 40.99799990653992,
+      "end": 45.8989999294281,
       "card": false,
       "say": "Recent submissions shows the latest results: who took which test, and the score.",
       "shows": "Recent submissions: test, score and date for each student"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 45.83099985122681,
-      "end": 51.33999991416931,
+      "start": 45.8989999294281,
+      "end": 51.36399984359741,
       "card": false,
       "say": "For the details of one course, its page lists the enrolled students and when they joined.",
       "shows": "Python for Beginners course page: enrolled students"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 51.33999991416931,
-      "end": 55.907999992370605,
+      "start": 51.36399984359741,
+      "end": 55.94599986076355,
       "card": false,
       "say": "And the test list can be filtered by course, to check the tests of one course.",
       "shows": "Tests page filtered by JavaScript Basics"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Technical explanation",
-      "start": 55.91199994087219,
-      "end": 64.49000000953674,
+      "start": 55.948999881744385,
+      "end": 64.48999977111816,
       "card": true,
       "say": "The whole dashboard comes from one request. The totals are counted in MongoDB, and deleted courses and tests are left out.",
       "shows": null
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Technical explanation",
-      "start": 64.49300003051758,
-      "end": 72.55900001525879,
+      "start": 64.49199986457825,
+      "end": 72.50399994850159,
       "card": true,
       "say": "The recent lists carry names and titles only, never email addresses or answers, and only administrators can read them.",
       "shows": null
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Conclusion",
-      "start": 72.56200003623962,
-      "end": 81.73699998855591,
+      "start": 72.50699996948242,
+      "end": 81.6819999217987,
       "card": true,
       "say": "That completes the administrator tools. The last video is a technical demonstration of the API and the tests behind the platform.",
       "shows": null
@@ -106,12 +106,12 @@
     {
       "index": 11,
       "section": "Conclusion",
-      "start": 81.74000000953674,
-      "end": 83.51399993896484,
+      "start": 81.68399977684021,
+      "end": 83.45699977874756,
       "card": true,
       "say": "Thank you for watching.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

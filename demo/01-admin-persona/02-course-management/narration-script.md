@@ -34,11 +34,11 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **0:58** [Course list; the switch of "Python for Beginners" turned on; toast "Course enabled."] In the course list, the new course is disabled. One click on its switch enables it, and a confirmation appears.
 
-**1:04** [Edit form; one sentence added to the description; Save] Edit changes the details. Here the description gets one more sentence.
+**1:05** [Edit form; one sentence added to the description; Save] Edit changes the details. Here the description gets one more sentence.
 
 **1:09** [JavaScript Basics detail page, scrolled to the enrolled students] The page of JavaScript Basics shows its enrolled students: who joined, and when.
 
-**1:14** [Delete opens a confirmation dialog; Cancel] Delete asks for confirmation first and explains what happens to the course. Here the administrator cancels.
+**1:15** [Delete opens a confirmation dialog; Cancel] Delete asks for confirmation first and explains what happens to the course. Here the administrator cancels.
 
 ## Technical explanation (1:21 to 1:45)
 
@@ -48,7 +48,7 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **1:39** [Card: "Images and deletion"] Deleting a course is a soft delete, so the students' past results stay in their history.
 
-## Conclusion (1:45 to 1:53)
+## Conclusion (1:45 to 1:52)
 
 **1:45** [Card: "Summary"] The new course is ready and visible to students. Next, the administrator adds a test to it.
 

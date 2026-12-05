@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Administrator |
-| Video | [video.mp4](video.mp4), 2 min 02 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 2 min 03 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Before recording
@@ -43,9 +43,9 @@
 
 | Item | Value |
 |---|---|
-| Recorded | 2026-12-04 |
-| Duration | 2 min 02 s |
-| Captured frames | 450 (variable rate, encoded at 30 fps) |
+| Recorded | 2026-12-05 |
+| Duration | 2 min 03 s |
+| Captured frames | 626 (variable rate, encoded at 30 fps) |
 | Capture | Chromium screencast through the DevTools protocol, driven by Playwright (`demo/tools/run.cjs`) |
 | Narration | Kokoro-82M text-to-speech, voice af_heart, generated offline |
 | Encoding | H.264 (libx264, CRF 27), AAC 96 kbit/s mono, subtitles burned in |

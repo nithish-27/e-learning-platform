@@ -21,7 +21,7 @@ One row per shot. Every application shot is the real application running against
 | 9 | 0:56 to 1:04 | Technical explanation | Card: "Dashboard data" | The whole dashboard comes from one request. The totals are counted in MongoDB, and dele... |
 | 10 | 1:04 to 1:13 | Technical explanation | Card: "Only what is needed" | The recent lists carry names and titles only, never email addresses or answers, and onl... |
 | 11 | 1:13 to 1:22 | Conclusion | Card: "Summary" | That completes the administrator tools. The last video is a technical demonstration of... |
-| 12 | 1:22 to 1:24 | Conclusion | Card: "Thank you for watching" | Thank you for watching. |
+| 12 | 1:22 to 1:23 | Conclusion | Card: "Thank you for watching" | Thank you for watching. |
 
 ## Visual design
 

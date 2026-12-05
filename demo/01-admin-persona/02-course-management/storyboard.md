@@ -18,15 +18,15 @@ One row per shot. Every application shot is the real application running against
 | 6 | 0:38 to 0:45 | Live demonstration | Title "Python for Beginners" and a description typed; the character counter updates | The title and description are required. The form counts the characters and checks them... |
 | 7 | 0:45 to 0:53 | Live demonstration | Status left at Disabled; thumbnail image chosen and previewed | The status starts as Disabled, so students will not see the course until it is ready. A... |
 | 8 | 0:53 to 0:58 | Live demonstration | Save; the new course detail page opens | Save creates the course, uploads the image, and opens the course page. |
-| 9 | 0:58 to 1:04 | Live demonstration | Course list; the switch of "Python for Beginners" turned on; toast "Course enabled." | In the course list, the new course is disabled. One click on its switch enables it, and... |
-| 10 | 1:04 to 1:09 | Live demonstration | Edit form; one sentence added to the description; Save | Edit changes the details. Here the description gets one more sentence. |
-| 11 | 1:09 to 1:14 | Live demonstration | JavaScript Basics detail page, scrolled to the enrolled students | The page of JavaScript Basics shows its enrolled students: who joined, and when. |
-| 12 | 1:14 to 1:21 | Live demonstration | Delete opens a confirmation dialog; Cancel | Delete asks for confirmation first and explains what happens to the course. Here the ad... |
+| 9 | 0:58 to 1:05 | Live demonstration | Course list; the switch of "Python for Beginners" turned on; toast "Course enabled." | In the course list, the new course is disabled. One click on its switch enables it, and... |
+| 10 | 1:05 to 1:09 | Live demonstration | Edit form; one sentence added to the description; Save | Edit changes the details. Here the description gets one more sentence. |
+| 11 | 1:09 to 1:15 | Live demonstration | JavaScript Basics detail page, scrolled to the enrolled students | The page of JavaScript Basics shows its enrolled students: who joined, and when. |
+| 12 | 1:15 to 1:21 | Live demonstration | Delete opens a confirmation dialog; Cancel | Delete asks for confirmation first and explains what happens to the course. Here the ad... |
 | 13 | 1:21 to 1:31 | Technical explanation | Card: "Course endpoints" | Each form calls the admin course endpoints. The server validates every field with the s... |
 | 14 | 1:31 to 1:39 | Technical explanation | Card: "Images and deletion" | Thumbnails are checked by their content, not by their file name, and converted on the s... |
 | 15 | 1:39 to 1:45 | Technical explanation | Card: "Images and deletion" | Deleting a course is a soft delete, so the students' past results stay in their history. |
 | 16 | 1:45 to 1:51 | Conclusion | Card: "Summary" | The new course is ready and visible to students. Next, the administrator adds a test to... |
-| 17 | 1:51 to 1:53 | Conclusion | Card: "Thank you for watching" | Thank you for watching. |
+| 17 | 1:51 to 1:52 | Conclusion | Card: "Thank you for watching" | Thank you for watching. |
 
 ## Visual design
 
