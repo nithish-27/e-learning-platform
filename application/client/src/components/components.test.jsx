@@ -1,5 +1,4 @@
 // Shared components: status labels, progress, page states, paging, review marks and the timer.
-import { MantineProvider } from '@mantine/core';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
@@ -13,12 +12,7 @@ import { ProgressBar } from './ProgressBar.jsx';
 import { StateBoundary } from './StateBoundary.jsx';
 import { StatusBadge } from './StatusBadge.jsx';
 
-const show = (ui) =>
-  render(
-    <MantineProvider>
-      <MemoryRouter>{ui}</MemoryRouter>
-    </MantineProvider>,
-  );
+const show = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe('StatusBadge', () => {
   it.each([
@@ -140,9 +134,9 @@ describe('countdown', () => {
     const { rerender } = show(<CountdownTimer seconds={301} />);
     expect(screen.getByRole('timer', { name: 'Time remaining 05:01' })).toHaveTextContent('05:01');
     const wrap = (s) => (
-      <MantineProvider>
+      <MemoryRouter>
         <CountdownTimer seconds={s} />
-      </MantineProvider>
+      </MemoryRouter>
     );
     rerender(wrap(45));
     expect(screen.getByText('Less than 1 minute left')).toBeInTheDocument();

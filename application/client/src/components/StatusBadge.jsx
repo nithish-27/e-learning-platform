@@ -1,20 +1,16 @@
-import { Badge } from '@mantine/core';
+import { Badge } from './ui/feedback.jsx';
 
 const STATUS = {
-  not_started: ['Not started', 'gray'],
-  in_progress: ['In progress', 'blue'],
-  submitted: ['Submitted', 'teal'],
-  completed: ['Completed', 'teal'],
-  expired: ['Expired', 'red'],
-  enrolled: ['Enrolled', 'teal'],
-  unavailable: ['Unavailable', 'gray'],
+  not_started: ['Not started', 'neutral'],
+  in_progress: ['In progress', 'info'],
+  submitted: ['Submitted', 'success'],
+  completed: ['Completed', 'success'],
+  expired: ['Expired', 'error'],
+  enrolled: ['Enrolled', 'success'],
+  unavailable: ['Unavailable', 'neutral'],
 };
 
 export function StatusBadge({ status }) {
-  const [label, color] = STATUS[status];
-  return (
-    <Badge color={color} variant="light" tt="none" style={{ flexShrink: 0 }}>
-      {label}
-    </Badge>
-  );
+  const [label, tone] = STATUS[status];
+  return <Badge tone={tone}>{label}</Badge>;
 }

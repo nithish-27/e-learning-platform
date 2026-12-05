@@ -1,10 +1,10 @@
 // Course is chosen on create only; duration is read-only once there are attempts.
+import { Button } from '../../../../components/ui/Button.jsx';
+import { NumberInput, Select, TextInput } from '../../../../components/ui/fields.jsx';
 import { LIMITS, testCreateSchema, testUpdateSchema } from '@elearn/shared';
-import { Button, Group, NativeSelect, NumberInput, Stack, TextInput } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { FormErrorBanner } from '../../../../components/FormErrorBanner.jsx';
 import { SubmitButton } from '../../../../components/SubmitButton.jsx';
 import { applyFormError, fieldErrors, focusFirstError } from '../../../../lib/errors.js';
@@ -33,12 +33,12 @@ export function TestForm({ test, courses, onSubmit, submitLabel, cancelTo, child
         mutation.mutate(values);
       }, focusFirstError)}
     >
-      <Stack maw={560}>
+      <div className="surface flex max-w-2xl flex-col gap-5 p-5 sm:p-6">
         <FormErrorBanner message={banner} />
         {test ? (
-          <TextInput label="Course" value={test.courseTitle} readOnly variant="filled" />
+          <TextInput label="Course" value={test.courseTitle} readOnly />
         ) : (
-          <NativeSelect
+          <Select
             label="Course"
             required
             data={[
@@ -65,23 +65,21 @@ export function TestForm({ test, courses, onSubmit, submitLabel, cancelTo, child
               : `1 to ${LIMITS.MAX_DURATION_MINUTES}.`
           }
           required
-          hideControls
           readOnly={test?.hasAttempts}
-          variant={test?.hasAttempts ? 'filled' : 'default'}
           {...form.getInputProps('durationMinutes')}
         />
-        <Group>
+        <div className="border-base-300 flex flex-wrap gap-2 border-t pt-5">
           <SubmitButton pending={mutation.isPending} disabled={Boolean(test) && !form.isDirty()}>
             {submitLabel}
           </SubmitButton>
           {cancelTo && (
-            <Button variant="default" component={Link} to={cancelTo}>
+            <Button variant="secondary" to={cancelTo}>
               Cancel
             </Button>
           )}
           {children}
-        </Group>
-      </Stack>
+        </div>
+      </div>
     </form>
   );
 }

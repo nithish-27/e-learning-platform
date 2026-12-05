@@ -1,6 +1,6 @@
 // Checks type and size before upload and shows a preview (IX-18).
+import { FileInput } from '../../../components/ui/fields.jsx';
 import { LIMITS } from '@elearn/shared';
-import { FileInput, Stack } from '@mantine/core';
 import { useEffect, useMemo, useState } from 'react';
 import { CourseThumbnail } from '../../../components/CourseThumbnail.jsx';
 
@@ -18,15 +18,12 @@ export function ImageUpload({ file, onChange, currentUrl, title }) {
   useEffect(() => () => preview && URL.revokeObjectURL(preview), [preview]);
 
   return (
-    <Stack gap="xs">
+    <div className="flex flex-col gap-2">
       <FileInput
         label="Thumbnail"
         description="JPEG, PNG or WebP, up to 2 MB. Cropped to 16:9."
-        placeholder={currentUrl ? 'Choose a new image' : 'Choose an image'}
         accept={TYPES.join(',')}
-        clearable
-        clearButtonProps={{ 'aria-label': 'Remove chosen image' }}
-        value={file}
+        file={file}
         error={error}
         onChange={(next) => {
           const problem = next ? imageError(next) : null;
@@ -38,9 +35,9 @@ export function ImageUpload({ file, onChange, currentUrl, title }) {
         <CourseThumbnail
           src={preview ?? currentUrl}
           title={preview ? 'Preview of the chosen image' : `Current image of ${title}`}
-          w={240}
+          className="rounded-field w-60"
         />
       )}
-    </Stack>
+    </div>
   );
 }

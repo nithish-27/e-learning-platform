@@ -1,7 +1,10 @@
 // One implementation of the loading, error, not-found, empty and success states.
-import { Alert, Anchor, Button, Skeleton, Stack, Text, Title } from '@mantine/core';
+import { IconInbox } from '@tabler/icons-react';
 import { Link, Navigate } from 'react-router';
 import { errorMessage } from '../lib/errors.js';
+import { Button } from './ui/Button.jsx';
+import { Alert } from './ui/feedback.jsx';
+import { Reveal } from './ui/motion.jsx';
 
 export function StateBoundary({
   isPending,
@@ -15,33 +18,29 @@ export function StateBoundary({
 }) {
   if (isPending) {
     return (
-      <Stack role="status" aria-label="Loading">
-        <Skeleton height={28} width="40%" />
-        <Skeleton height={80} />
-        <Skeleton height={80} />
-      </Stack>
+      <div role="status" aria-label="Loading" className="flex flex-col gap-4">
+        <div className="skeleton h-7 w-2/5" />
+        <div className="skeleton h-20 w-full" />
+        <div className="skeleton h-20 w-full" />
+      </div>
     );
   }
   if (isError) {
     if (error?.status === 403) return <Navigate to="/403" replace />;
     if (error?.status === 404) {
       return (
-        <Stack align="flex-start">
-          <Title order={2} size="h3">
-            We could not find that page.
-          </Title>
-          <Anchor component={Link} to="/">
+        <div className="surface flex flex-col items-start gap-3 p-6">
+          <h2 className="text-xl font-bold tracking-tight">We could not find that page.</h2>
+          <Link to="/" className="link link-primary">
             Go to home
-          </Anchor>
-        </Stack>
+          </Link>
+        </div>
       );
     }
     return (
-      <Alert color="red" title="Could not load this page">
-        <Text size="sm" mb="sm">
-          {errorMessage(error)}
-        </Text>
-        <Button variant="light" color="red" onClick={() => onRetry()}>
+      <Alert title="Could not load this page">
+        <p className="mb-3">{errorMessage(error)}</p>
+        <Button variant="secondary" size="sm" onClick={() => onRetry()}>
           Retry
         </Button>
       </Alert>
@@ -49,12 +48,13 @@ export function StateBoundary({
   }
   if (isEmpty) {
     return (
-      <Stack align="center" py="xl">
-        <Text c="dimmed" ta="center">
-          {emptyMessage}
-        </Text>
+      <Reveal className="rounded-box border-base-300 bg-base-100 flex flex-col items-center gap-4 border border-dashed px-6 py-14 text-center">
+        <span className="bg-base-200 text-muted grid size-12 place-items-center rounded-full">
+          <IconInbox size={24} aria-hidden />
+        </span>
+        <p className="text-muted">{emptyMessage}</p>
         {emptyAction}
-      </Stack>
+      </Reveal>
     );
   }
   return children;

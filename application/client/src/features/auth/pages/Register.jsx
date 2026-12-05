@@ -1,12 +1,12 @@
 // SCR-P02. No role field: registration always creates a student.
 import { ERROR_CODES, registerSchema } from '@elearn/shared';
-import { Anchor, Paper, PasswordInput, Stack, Text, TextInput, Title } from '@mantine/core';
 import { useForm } from '@mantine/form';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { FormErrorBanner } from '../../../components/FormErrorBanner.jsx';
 import { SubmitButton } from '../../../components/SubmitButton.jsx';
+import { PasswordInput, TextInput } from '../../../components/ui/fields.jsx';
 import {
   applyFormError,
   fieldErrors,
@@ -44,10 +44,9 @@ export function Component() {
   });
 
   return (
-    <Paper withBorder p="xl">
-      <Title order={1} size="h2" mb="md">
-        Create account
-      </Title>
+    <div className="surface shadow-raised p-6 sm:p-8">
+      <h1 className="text-2xl font-bold tracking-[-0.02em]">Create account</h1>
+      <p className="text-muted mt-1 mb-6 text-sm">Students register here to browse and enroll.</p>
       <form
         noValidate
         onSubmit={form.onSubmit((values) => {
@@ -56,7 +55,7 @@ export function Component() {
           mutation.mutate(values);
         }, focusFirstError)}
       >
-        <Stack>
+        <div className="flex flex-col gap-4">
           <FormErrorBanner message={banner} />
           <TextInput label="Name" autoComplete="name" required {...form.getInputProps('name')} />
           <TextInput
@@ -67,27 +66,28 @@ export function Component() {
             {...form.getInputProps('email')}
           />
           {emailTaken && (
-            <Anchor component={Link} to="/login" size="sm" underline="always">
+            <Link to="/login" className="link link-primary self-start text-sm">
               Log in instead
-            </Anchor>
+            </Link>
           )}
           <PasswordInput
             label="Password"
             description="8 to 128 characters."
             autoComplete="new-password"
             required
-            visibilityToggleButtonProps={{ 'aria-label': 'Show password', tabIndex: 0 }}
             {...form.getInputProps('password')}
           />
-          <SubmitButton pending={mutation.isPending}>Create account</SubmitButton>
-          <Text size="sm" ta="center">
+          <SubmitButton pending={mutation.isPending} className="mt-2">
+            Create account
+          </SubmitButton>
+          <p className="text-center text-sm">
             Have an account?{' '}
-            <Anchor component={Link} to="/login" inherit underline="always">
+            <Link to="/login" className="link link-primary font-semibold">
               Log in
-            </Anchor>
-          </Text>
-        </Stack>
+            </Link>
+          </p>
+        </div>
       </form>
-    </Paper>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 // Warns before navigation, reload or logout drops work.
 import { useBeforeUnload, useBlocker } from 'react-router';
 import { useCallback, useEffect, useRef } from 'react';
-import { confirmDialog } from '../components/ConfirmDialog.jsx';
+import { confirmDialog } from '../components/dialogStore.js';
 
 const dirtyPages = new Set();
 export const hasUnsavedChanges = () => dirtyPages.size > 0;

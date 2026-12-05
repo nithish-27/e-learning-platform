@@ -1,14 +1,14 @@
 // SCR-S06. Selections live in page state only; correct answers are never present here.
 import { ERROR_CODES, LIMITS } from '@elearn/shared';
-import { Alert, Button, Group, Paper, Stack, Text, Title } from '@mantine/core';
-import { modals } from '@mantine/modals';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
-import { confirmDialog } from '../../../../components/ConfirmDialog.jsx';
+import { useNavigate, useParams } from 'react-router';
+import { closeAllDialogs, confirmDialog } from '../../../../components/dialogStore.js';
 import { PageHeader } from '../../../../components/PageHeader.jsx';
 import { QuestionCard } from '../../../../components/QuestionCard.jsx';
 import { StateBoundary } from '../../../../components/StateBoundary.jsx';
+import { Button } from '../../../../components/ui/Button.jsx';
+import { Alert } from '../../../../components/ui/feedback.jsx';
 import { useUnsavedChanges } from '../../../../hooks/useUnsavedChanges.js';
 import { errorMessage, notifyError, notifyWarning } from '../../../../lib/errors.js';
 import { plural } from '../../../../lib/format.js';
@@ -39,7 +39,7 @@ function Running({ attempt }) {
   const finish = (to) => {
     setDone(true);
     allowLeave();
-    modals.closeAll();
+    closeAllDialogs();
     invalidate(queryClient, 'submit');
     // Back must not return to a finished attempt (E-08).
     navigate(to, { replace: true });
@@ -79,7 +79,7 @@ function Running({ attempt }) {
   useEffect(() => {
     if (seconds > 0 || autoSent.current || done) return;
     autoSent.current = true;
-    modals.closeAll();
+    closeAllDialogs();
     sendRef.current();
   }, [seconds, done]);
 
@@ -113,29 +113,33 @@ function Running({ attempt }) {
   );
 
   return (
-    <Stack>
-      <Paper withBorder p="sm" pos="sticky" top={8} style={{ zIndex: 3 }} component="header">
-        <Group justify="space-between" gap="sm">
-          <div style={{ minWidth: 0, flex: 1 }}>
-            <Title order={1} size="h4" lineClamp={2} style={{ overflowWrap: 'anywhere' }}>
+    <div className="flex flex-col gap-4">
+      <header className="surface shadow-raised sticky top-2 z-30 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:px-5">
+          <div className="min-w-0 flex-1">
+            <h1 className="line-clamp-2 text-base font-bold tracking-tight [overflow-wrap:anywhere]">
               {attempt.title}
-            </Title>
-            <Text size="sm" c="dimmed">
+            </h1>
+            <p className="text-muted text-sm tabular-nums">
               Answered {answered} of {questions.length}
-            </Text>
+            </p>
           </div>
-          <Group gap="md" wrap="nowrap">
+          <div className="flex items-center gap-3">
             <CountdownTimer seconds={seconds} />
             {submitButton}
-          </Group>
-        </Group>
-      </Paper>
+          </div>
+        </div>
+        <div className="bg-base-300 h-1" aria-hidden>
+          <div
+            className="bg-primary h-full transition-[width] duration-300 ease-out"
+            style={{ width: `${(answered / questions.length) * 100}%` }}
+          />
+        </div>
+      </header>
       {unsent && (
-        <Alert color="red" title="Not submitted yet" role="alert">
-          <Text size="sm" mb="sm">
-            {errorMessage(submit.error)} Your answers are kept.
-          </Text>
-          <Button color="red" variant="light" onClick={send}>
+        <Alert title="Not submitted yet" role="alert">
+          <p className="mb-3">{errorMessage(submit.error)} Your answers are kept.</p>
+          <Button variant="secondary" size="sm" onClick={send}>
             Retry
           </Button>
         </Alert>
@@ -153,8 +157,8 @@ function Running({ attempt }) {
           }}
         />
       ))}
-      <Group justify="flex-end">{submitButton}</Group>
-    </Stack>
+      <div className="flex justify-end">{submitButton}</div>
+    </div>
   );
 }
 
@@ -173,35 +177,31 @@ function StartPanel({ testId, onStarted }) {
     return (
       <>
         <PageHeader title="You must enroll first" back={back} />
-        <Button component={Link} to="/student/courses">
-          Browse courses
-        </Button>
+        <Button to="/student/courses">Browse courses</Button>
       </>
     );
   }
   return (
     <StateBoundary {...query} onRetry={query.refetch}>
       {test && (
-        <Stack align="flex-start">
+        <div className="surface flex max-w-xl flex-col items-start gap-3 p-6">
           <PageHeader title={test.title} back={back} />
-          <Text>{test.courseTitle}</Text>
-          <Text c="dimmed">
+          <p className="-mt-3 font-semibold">{test.courseTitle}</p>
+          <p className="text-muted">
             {plural(test.durationMinutes, 'minute')}, {plural(test.questionCount, 'question')}. This
             test can be taken once.
-          </Text>
+          </p>
           {finished ? (
             <>
-              <Text>You have already completed this test.</Text>
-              <Button component={Link} to={`/student/results/${test.attemptId}`}>
-                View result
-              </Button>
+              <p>You have already completed this test.</p>
+              <Button to={`/student/results/${test.attemptId}`}>View result</Button>
             </>
           ) : (
             <Button onClick={() => start.mutate(testId)} loading={start.isPending}>
               {test.myStatus === 'in_progress' ? 'Resume' : 'Start test'}
             </Button>
           )}
-        </Stack>
+        </div>
       )}
     </StateBoundary>
   );

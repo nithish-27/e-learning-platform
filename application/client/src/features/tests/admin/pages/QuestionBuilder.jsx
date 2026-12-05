@@ -1,9 +1,11 @@
 // SCR-A09.
 // shortcut: controlled form re-renders every card per keystroke, switch to uncontrolled if
 // 100-question tests feel slow.
+import { Button } from '../../../../components/ui/Button.jsx';
+import { Alert, Badge } from '../../../../components/ui/feedback.jsx';
 import { ERROR_CODES, LIMITS, questionsSchema, TEST_STATUS } from '@elearn/shared';
-import { Alert, Badge, Button, Group, Paper, Stack, Text } from '@mantine/core';
 import { useForm } from '@mantine/form';
+import { IconPlus } from '@tabler/icons-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useParams } from 'react-router';
@@ -77,27 +79,25 @@ function Builder({ test }) {
         save.mutate(values);
       }, focusFirstError)}
     >
-      <Stack>
-        <Group gap="sm">
-          <Badge color={active ? 'teal' : 'gray'} variant="light" tt="none">
-            {active ? 'Active' : 'Inactive'}
-          </Badge>
-          <Text size="sm" c="dimmed">
+      <div className="flex max-w-3xl flex-col gap-4">
+        <div className="flex items-center gap-3">
+          <Badge tone={active ? 'success' : 'neutral'}>{active ? 'Active' : 'Inactive'}</Badge>
+          <p className="text-muted text-sm tabular-nums">
             {total} / {LIMITS.MAX_QUESTIONS_PER_TEST} questions
-          </Text>
-        </Group>
+          </p>
+        </div>
         {locked && (
-          <Alert color="yellow">
+          <Alert tone="warning">
             Students have already started this test, so its questions are read-only.
           </Alert>
         )}
         <FormErrorBanner message={banner} />
         {invalid.length > 0 && (
-          <Alert color="red" role="alert">
+          <Alert role="alert">
             Fix {invalid.length === 1 ? 'question' : 'questions'} {invalid.join(', ')}.
           </Alert>
         )}
-        {total === 0 && <Text c="dimmed">Add the first question.</Text>}
+        {total === 0 && <p className="text-muted">Add the first question.</p>}
         {form.values.questions.map((question, index) => (
           <QuestionEditor
             key={question.key}
@@ -109,39 +109,37 @@ function Builder({ test }) {
           />
         ))}
         {!locked && (
-          <Group>
-            <Button
-              variant="default"
-              disabled={total >= LIMITS.MAX_QUESTIONS_PER_TEST}
-              onClick={() => form.insertListItem('questions', newQuestion())}
-            >
-              Add question
-            </Button>
-          </Group>
+          <Button
+            variant="secondary"
+            className="self-start"
+            disabled={total >= LIMITS.MAX_QUESTIONS_PER_TEST}
+            onClick={() => form.insertListItem('questions', newQuestion())}
+          >
+            <IconPlus size={18} aria-hidden />
+            Add question
+          </Button>
         )}
-        <Paper withBorder p="sm" pos="sticky" bottom={12} style={{ zIndex: 2 }}>
-          <Group justify="space-between">
-            <Text size="sm" c="dimmed">
-              {dirty ? 'Unsaved changes. Save before changing the status.' : 'All changes saved.'}
-            </Text>
-            <Group gap="sm">
-              {!locked && (
-                <SubmitButton pending={save.isPending} disabled={!dirty}>
-                  Save
-                </SubmitButton>
-              )}
-              <Button
-                variant="light"
-                loading={actions.pendingId === test.id}
-                disabled={dirty || (!active && !test.isComplete)}
-                onClick={() => actions.setStatus(test, !active)}
-              >
-                {active ? 'Deactivate' : 'Activate'}
-              </Button>
-            </Group>
-          </Group>
-        </Paper>
-      </Stack>
+        <div className="surface shadow-raised sticky bottom-3 z-10 flex flex-wrap items-center justify-between gap-3 p-3">
+          <p className="text-muted text-sm">
+            {dirty ? 'Unsaved changes. Save before changing the status.' : 'All changes saved.'}
+          </p>
+          <div className="flex gap-2">
+            {!locked && (
+              <SubmitButton pending={save.isPending} disabled={!dirty}>
+                Save
+              </SubmitButton>
+            )}
+            <Button
+              variant="secondary"
+              loading={actions.pendingId === test.id}
+              disabled={dirty || (!active && !test.isComplete)}
+              onClick={() => actions.setStatus(test, !active)}
+            >
+              {active ? 'Deactivate' : 'Activate'}
+            </Button>
+          </div>
+        </div>
+      </div>
     </form>
   );
 }

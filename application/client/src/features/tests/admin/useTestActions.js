@@ -1,7 +1,7 @@
 // Activate, deactivate and delete, shared by the list, edit page and builder (IX-30, IX-31).
 import { ERROR_CODES, TEST_STATUS } from '@elearn/shared';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { confirmDialog } from '../../../components/ConfirmDialog.jsx';
+import { confirmDialog } from '../../../components/dialogStore.js';
 import { notifyError, notifySuccess, notifyWarning } from '../../../lib/errors.js';
 import { invalidate } from '../../../lib/queryKeys.js';
 import * as api from './api.js';

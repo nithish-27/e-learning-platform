@@ -1,6 +1,6 @@
 // IX-06.
+import { Button } from '../../../components/ui/Button.jsx';
 import { ERROR_CODES } from '@elearn/shared';
-import { Button } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { notifyError, notifySuccess } from '../../../lib/errors.js';
 import { invalidate } from '../../../lib/queryKeys.js';

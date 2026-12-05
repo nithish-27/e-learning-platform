@@ -1,17 +1,187 @@
-/* Secondary text at 4.5:1 or better on white. */
-:root[data-mantine-color-scheme='light'] {
-  --mantine-color-dimmed: var(--mantine-color-gray-7);
+/* Design system: tokens, theme and the few patterns utilities cannot express. */
+@import 'tailwindcss';
+
+@plugin 'daisyui' {
+  themes: false;
 }
 
-h1 {
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+@plugin 'daisyui/theme' {
+  name: 'elearn';
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f5f7;
+  --color-base-300: #e3e6ec;
+  --color-base-content: #161e2e;
+  --color-primary: #163a66;
+  --color-primary-content: #ffffff;
+  --color-secondary: #e8eef6;
+  --color-secondary-content: #163a66;
+  --color-accent: #e8a33d;
+  --color-accent-content: #2b1c00;
+  --color-neutral: #161e2e;
+  --color-neutral-content: #ffffff;
+  --color-info: #1f5fbf;
+  --color-info-content: #ffffff;
+  --color-success: #13704a;
+  --color-success-content: #ffffff;
+  --color-warning: #8a5300;
+  --color-warning-content: #ffffff;
+  --color-error: #b4232c;
+  --color-error-content: #ffffff;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
-/* Show text exactly as typed: Inter's contextual alternates turn "->" into an arrow,
-   which changes the meaning of code in questions and options. */
-body,
-input,
-textarea {
-  font-feature-settings: 'calt' 0;
+@theme {
+  /* Secondary text: above 4.5:1 on white and on the page ground. */
+  --color-muted: #545f73;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --shadow-surface: 0 1px 2px rgb(22 30 46 / 0.05), 0 1px 1px rgb(22 30 46 / 0.03);
+  --shadow-raised: 0 8px 24px -8px rgb(22 30 46 / 0.16), 0 2px 6px rgb(22 30 46 / 0.05);
+}
+
+@utility surface {
+  background-color: var(--color-base-100);
+  border: 1px solid var(--color-base-300);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-surface);
+}
+
+/* Text exactly as typed, wrapped even without spaces. */
+@utility prose-plain {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@layer base {
+  html {
+    background: var(--color-base-200);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* Show text exactly as typed: some fonts turn "->" into an arrow. */
+  body,
+  input,
+  textarea {
+    font-feature-settings: 'calt' 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    font-weight: 600;
+  }
+
+  /* Navigation ground: deep navy with a soft light at the foot. */
+  .nav-ground {
+    color: #cfd9e8;
+    background:
+      radial-gradient(120% 40% at 50% 105%, rgb(120 150 190 / 0.3), transparent),
+      linear-gradient(180deg, #0c1f3a, #122f52);
+  }
+
+  .nav-ground :focus-visible {
+    outline-color: #ffffff;
+  }
+
+  .data-table th {
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .data-table td {
+    vertical-align: middle;
+  }
+
+  /* Outer columns line up with the card title; daisyUI's layer outranks this one. */
+  .data-table :is(th, td):first-child {
+    padding-inline-start: 1.25rem !important;
+  }
+
+  .data-table :is(th, td):last-child {
+    padding-inline-end: 1.25rem !important;
+  }
+
+  .data-table tbody tr {
+    transition: background-color 150ms ease;
+  }
+
+  .data-table tbody tr:hover {
+    background: color-mix(in srgb, var(--color-base-200) 60%, transparent);
+  }
+
+  /* `stack` tables become one card per row on phones. */
+  @media (max-width: 48rem) {
+    .data-table.stack thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .data-table.stack,
+    .data-table.stack tbody,
+    .data-table.stack tr,
+    .data-table.stack td {
+      display: block;
+    }
+
+    .data-table.stack tr {
+      border-bottom: 1px solid var(--color-base-300);
+      padding: 0.5rem 0;
+    }
+
+    .data-table.stack tr:last-child {
+      border-bottom: 0;
+    }
+
+    .data-table.stack td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      overflow-wrap: anywhere;
+      text-align: right;
+      padding-inline: 1.25rem !important;
+      /* Cards are separated by the row border only; daisyUI's layer outranks this one. */
+      border-bottom: 0 !important;
+    }
+
+    .data-table.stack td::before {
+      content: attr(data-label);
+      color: var(--color-muted);
+      text-align: left;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

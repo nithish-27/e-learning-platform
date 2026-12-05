@@ -1,5 +1,5 @@
 // Rules shown before the timer starts.
-import { confirmDialog } from '../../../../components/ConfirmDialog.jsx';
+import { confirmDialog } from '../../../../components/dialogStore.js';
 import { plural } from '../../../../lib/format.js';
 
 export const openStartDialog = (test, onConfirm) =>

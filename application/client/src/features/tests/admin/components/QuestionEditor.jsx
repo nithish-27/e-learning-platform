@@ -1,18 +1,10 @@
 // Edit mode of one question: text, 2 to 6 options, exactly one marked correct (IX-26 to IX-28).
+import { Button } from '../../../../components/ui/Button.jsx';
+import { Textarea } from '../../../../components/ui/fields.jsx';
+import { Badge } from '../../../../components/ui/feedback.jsx';
 import { LIMITS } from '@elearn/shared';
-import {
-  ActionIcon,
-  Badge,
-  Button,
-  Group,
-  Radio,
-  Stack,
-  Text,
-  Textarea,
-  TextInput,
-} from '@mantine/core';
 import { IconArrowDown, IconArrowUp, IconTrash, IconX } from '@tabler/icons-react';
-import { confirmDialog } from '../../../../components/ConfirmDialog.jsx';
+import { confirmDialog } from '../../../../components/dialogStore.js';
 import { QuestionCard } from '../../../../components/QuestionCard.jsx';
 import { isCompleteQuestion, newOption } from './questionValues.js';
 
@@ -45,112 +37,112 @@ export function QuestionEditor({ form, index, total, locked, onMove }) {
     });
   };
 
+  const icon = (label, Icon, disabled, onClick, variant = 'secondary') => (
+    <Button
+      variant={variant}
+      size="sm"
+      square
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <Icon size={16} aria-hidden />
+    </Button>
+  );
   return (
     <QuestionCard mode="edit" number={number}>
-      <Stack mt="xs">
-        <Group justify="space-between">
-          <Badge color={complete ? 'teal' : 'yellow'} variant="light" tt="none">
+      <div className="mt-3 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Badge tone={complete ? 'success' : 'warning'}>
             {complete ? 'Complete' : 'Incomplete'}
           </Badge>
           {!locked && (
-            <Group gap="xs">
-              <ActionIcon
-                variant="default"
-                size="lg"
-                aria-label={`Move question ${number} up`}
-                disabled={index === 0}
-                onClick={() => onMove(index, index - 1)}
-              >
-                <IconArrowUp size={16} aria-hidden />
-              </ActionIcon>
-              <ActionIcon
-                variant="default"
-                size="lg"
-                aria-label={`Move question ${number} down`}
-                disabled={index === total - 1}
-                onClick={() => onMove(index, index + 1)}
-              >
-                <IconArrowDown size={16} aria-hidden />
-              </ActionIcon>
-              <ActionIcon
-                variant="light"
-                color="red"
-                size="lg"
-                aria-label={`Remove question ${number}`}
-                onClick={remove}
-              >
-                <IconTrash size={16} aria-hidden />
-              </ActionIcon>
-            </Group>
+            <div className="flex gap-2">
+              {icon(`Move question ${number} up`, IconArrowUp, index === 0, () =>
+                onMove(index, index - 1),
+              )}
+              {icon(`Move question ${number} down`, IconArrowDown, index === total - 1, () =>
+                onMove(index, index + 1),
+              )}
+              {icon(`Remove question ${number}`, IconTrash, false, remove, 'danger-soft')}
+            </div>
           )}
-        </Group>
+        </div>
         <Textarea
           id={`question-${question.key}`}
           label={`Question ${number} text`}
-          autosize
-          minRows={2}
+          rows={2}
           readOnly={locked}
           {...form.getInputProps(`${path}.text`)}
         />
-        <Radio.Group
-          label="Options"
-          description="Mark the one correct answer."
-          value={correct}
-          onChange={markCorrect}
-          error={optionsError}
+        <fieldset
           data-invalid={optionsError ? true : undefined}
           tabIndex={optionsError ? -1 : undefined}
         >
-          <Stack gap="xs" mt="xs">
-            {question.options.map((option, i) => (
-              <Group key={option.key} align="flex-start" wrap="nowrap" gap="xs">
-                <Radio
-                  value={option.key}
-                  aria-label={`Option ${i + 1} of question ${number} is correct`}
-                  disabled={locked}
-                  mt={8}
-                />
-                <TextInput
-                  aria-label={`Question ${number}, option ${i + 1}`}
-                  placeholder={`Option ${i + 1}`}
-                  readOnly={locked}
-                  style={{ flex: 1 }}
-                  {...form.getInputProps(`${path}.options.${i}.text`)}
-                />
-                {!locked && (
-                  <ActionIcon
-                    variant="subtle"
-                    color="gray"
-                    size="lg"
-                    aria-label={`Remove option ${i + 1} of question ${number}`}
-                    disabled={question.options.length <= LIMITS.MIN_OPTIONS}
-                    onClick={() => form.removeListItem(`${path}.options`, i)}
-                  >
-                    <IconX size={16} aria-hidden />
-                  </ActionIcon>
-                )}
-              </Group>
-            ))}
-          </Stack>
-        </Radio.Group>
+          <legend className="text-sm font-semibold">Options</legend>
+          <p className="text-muted text-[0.8125rem]">Mark the one correct answer.</p>
+          <div className="mt-2 flex flex-col gap-2">
+            {question.options.map((option, i) => {
+              const field = form.getInputProps(`${path}.options.${i}.text`);
+              return (
+                <div key={option.key} className="flex items-start gap-2">
+                  <input
+                    type="radio"
+                    className="radio radio-sm radio-success mt-2.5 shrink-0"
+                    name={`correct-${question.key}`}
+                    aria-label={`Option ${i + 1} of question ${number} is correct`}
+                    disabled={locked}
+                    checked={correct === option.key}
+                    onChange={() => markCorrect(option.key)}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <input
+                      className={`input w-full ${field.error ? 'input-error' : ''} ${locked ? 'bg-base-200' : ''}`}
+                      aria-label={`Question ${number}, option ${i + 1}`}
+                      aria-invalid={field.error ? true : undefined}
+                      placeholder={`Option ${i + 1}`}
+                      readOnly={locked}
+                      value={field.value}
+                      onChange={field.onChange}
+                      onFocus={field.onFocus}
+                      onBlur={field.onBlur}
+                    />
+                    {field.error && (
+                      <p className="text-error mt-1 text-[0.8125rem] font-medium">{field.error}</p>
+                    )}
+                  </div>
+                  {!locked &&
+                    icon(
+                      `Remove option ${i + 1} of question ${number}`,
+                      IconX,
+                      question.options.length <= LIMITS.MIN_OPTIONS,
+                      () => form.removeListItem(`${path}.options`, i),
+                      'ghost',
+                    )}
+                </div>
+              );
+            })}
+          </div>
+          {optionsError && (
+            <p className="text-error mt-2 text-[0.8125rem] font-medium">{optionsError}</p>
+          )}
+        </fieldset>
         {!locked && (
-          <Group>
+          <div className="flex items-center gap-3">
             <Button
-              variant="subtle"
-              size="xs"
+              variant="ghost"
+              size="sm"
               disabled={question.options.length >= LIMITS.MAX_OPTIONS}
               onClick={() => form.insertListItem(`${path}.options`, newOption())}
             >
               Add option
             </Button>
             {question.options.length >= LIMITS.MAX_OPTIONS && (
-              <Text size="xs" c="dimmed">
-                Up to {LIMITS.MAX_OPTIONS} options.
-              </Text>
+              <p className="text-muted text-xs">Up to {LIMITS.MAX_OPTIONS} options.</p>
             )}
-          </Group>
+          </div>
         )}
-      </Stack>
+      </div>
     </QuestionCard>
   );
 }

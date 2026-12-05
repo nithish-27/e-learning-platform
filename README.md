@@ -45,7 +45,7 @@ A web application where an administrator publishes courses and timed multiple-ch
 
 | Part                            | Technology                                                                                                                         |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Frontend (`application/client`) | React 19, Vite, Mantine 9, TanStack Query 5, React Router                                                                          |
+| Frontend (`application/client`) | React 19, Vite, Tailwind CSS 4, daisyUI 5, Radix Dialog, Motion, TanStack Query 5, React Router                                    |
 | Backend (`application/server`)  | Node.js 24, Express 5, Mongoose 9, Zod 4, jose (JWT), argon2id, multer and sharp (images), pino (logs), helmet, express-rate-limit |
 | Database                        | MongoDB 8 as a replica set (transactions need one); a single node locally through Docker                                           |
 | Shared (`packages/shared`)      | Zod schemas, constants and error codes used by both sides                                                                          |

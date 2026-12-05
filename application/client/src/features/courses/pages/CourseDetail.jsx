@@ -1,12 +1,13 @@
 // SCR-A05.
+import { Button } from '../../../components/ui/Button.jsx';
 import { COURSE_STATUS } from '@elearn/shared';
-import { Button, Stack, Text } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
-import { Link, useNavigate, useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { CourseThumbnail } from '../../../components/CourseThumbnail.jsx';
 import { PageHeader } from '../../../components/PageHeader.jsx';
 import { StateBoundary } from '../../../components/StateBoundary.jsx';
 import { StatusSwitch } from '../../../components/StatusSwitch.jsx';
+import { SectionCard } from '../../../components/Summary.jsx';
 import { keys } from '../../../lib/queryKeys.js';
 import * as api from '../api.js';
 import { EnrolledStudentsTable } from '../components/EnrolledStudentsTable.jsx';
@@ -25,7 +26,7 @@ export function Component() {
   return (
     <StateBoundary {...query} onRetry={query.refetch}>
       {course && (
-        <Stack gap="xl">
+        <div className="flex flex-col gap-8">
           <div>
             <PageHeader
               title={course.title}
@@ -39,31 +40,28 @@ export function Component() {
                 pending={actions.pendingId === course.id}
                 onChange={(enabled) => actions.setStatus(course, enabled)}
               />
-              <Button variant="default" component={Link} to={`/admin/courses/${course.id}/edit`}>
+              <Button variant="edit" to={`/admin/courses/${course.id}/edit`}>
                 Edit
               </Button>
               <Button
-                color="red"
-                variant="light"
+                variant="danger-soft"
                 loading={actions.deletingId === course.id}
                 onClick={() => actions.confirmDelete(course)}
               >
                 Delete
               </Button>
             </PageHeader>
-            <Stack>
+            <SectionCard title="Course details" className="flex flex-col gap-5 p-5 lg:flex-row">
               <CourseThumbnail
                 src={course.thumbnailUrl}
                 title={course.title}
-                w="min(100%, 360px)"
+                className="rounded-field w-full max-w-sm self-start"
               />
-              <Text maw="70ch" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                {course.description}
-              </Text>
-            </Stack>
+              <p className="prose-plain max-w-[70ch] leading-relaxed">{course.description}</p>
+            </SectionCard>
           </div>
           <EnrolledStudentsTable courseId={course.id} />
-        </Stack>
+        </div>
       )}
     </StateBoundary>
   );

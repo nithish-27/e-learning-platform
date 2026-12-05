@@ -1,5 +1,5 @@
 // Normal, warning (last minute) and expired; announced at 5 minutes, 1 minute, 10 seconds (UX-08).
-import { Text, VisuallyHidden } from '@mantine/core';
+import { IconClock } from '@tabler/icons-react';
 import { formatClock } from '../../../../lib/format.js';
 
 const announcement = (seconds) => {
@@ -13,17 +13,21 @@ const announcement = (seconds) => {
 export function CountdownTimer({ seconds }) {
   return (
     <>
-      <Text
-        role="timer"
-        aria-label={`Time remaining ${formatClock(seconds)}`}
-        fw={700}
-        size="xl"
-        c={seconds <= 60 ? 'red' : undefined}
-        style={{ fontVariantNumeric: 'tabular-nums' }}
+      <div
+        className={`rounded-field flex items-center gap-2 px-3 py-1.5 transition-colors ${seconds <= 60 ? 'bg-error/10 text-error' : 'bg-base-200'}`}
       >
-        {seconds === 0 ? 'Time is up' : formatClock(seconds)}
-      </Text>
-      <VisuallyHidden aria-live="assertive">{announcement(seconds)}</VisuallyHidden>
+        <IconClock size={18} aria-hidden />
+        <span
+          role="timer"
+          aria-label={`Time remaining ${formatClock(seconds)}`}
+          className="text-xl font-bold tabular-nums"
+        >
+          {seconds === 0 ? 'Time is up' : formatClock(seconds)}
+        </span>
+      </div>
+      <span className="sr-only" aria-live="assertive">
+        {announcement(seconds)}
+      </span>
     </>
   );
 }

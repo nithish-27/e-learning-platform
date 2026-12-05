@@ -1,33 +1,47 @@
 // SCR-A01. Recent rows are not links: the admin has no student or attempt page (IX-34).
-import { Button, SimpleGrid, Stack, Text, Title } from '@mantine/core';
+import { COURSE_STATUS } from '@elearn/shared';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router';
 import { DataTable } from '../../../components/DataTable.jsx';
 import { PageHeader } from '../../../components/PageHeader.jsx';
 import { StatCard } from '../../../components/StatCard.jsx';
 import { StateBoundary } from '../../../components/StateBoundary.jsx';
+import { SectionCard, SummaryPanel } from '../../../components/Summary.jsx';
+import { Button } from '../../../components/ui/Button.jsx';
+import { useAllRows } from '../../../hooks/useAllRows.js';
 import { formatDate } from '../../../lib/format.js';
 import { keys } from '../../../lib/queryKeys.js';
+import { listCourses } from '../../courses/api.js';
 import * as api from '../api.js';
 
 const newCourse = (
-  <Button component={Link} to="/admin/courses/new" w="fit-content">
+  <Button to="/admin/courses/new" className="w-fit">
     New course
   </Button>
 );
 
-function Recent({ title, columns, rows, rowKey }) {
+const seeAll = (to, label) => (
+  <Button size="sm" variant="secondary" to={to}>
+    {label}
+  </Button>
+);
+
+function Recent({ title, action, columns, rows, rowKey }) {
+  if (rows.length === 0) {
+    return (
+      <SectionCard title={title} action={action}>
+        <p className="text-muted p-6 text-sm">No activity yet.</p>
+      </SectionCard>
+    );
+  }
   return (
-    <Stack>
-      <Title order={2} size="h3">
-        {title}
-      </Title>
-      {rows.length === 0 ? (
-        <Text c="dimmed">No activity yet.</Text>
-      ) : (
-        <DataTable label={title} columns={columns} rows={rows} rowKey={rowKey} />
-      )}
-    </Stack>
+    <DataTable
+      title={title}
+      action={action}
+      label={title}
+      columns={columns}
+      rows={rows}
+      rowKey={rowKey}
+    />
   );
 }
 
@@ -37,22 +51,39 @@ export function Component() {
     queryFn: ({ signal }) => api.getStats(signal),
   });
   const stats = query.data?.data;
+  const courses = useAllRows(keys.adminCourses, listCourses);
+  const enabled = courses?.filter((c) => c.status === COURSE_STATUS.ENABLED).length;
 
   return (
     <>
-      <PageHeader title="Dashboard" />
+      <PageHeader title="Dashboard" description="Where courses, tests and students stand today." />
       <StateBoundary {...query} onRetry={query.refetch}>
         {stats && (
-          <Stack gap="xl">
-            <SimpleGrid cols={{ base: 1, xs: 2, md: 4 }}>
-              <StatCard label="Students" value={stats.totals.students} />
-              <StatCard label="Courses" value={stats.totals.courses} />
-              <StatCard label="Tests" value={stats.totals.tests} />
-              <StatCard label="Attempts" value={stats.totals.attempts} />
-            </SimpleGrid>
+          <div className="flex flex-col gap-4">
+            {courses && (
+              <SummaryPanel
+                title="active courses"
+                note="Enabled and disabled. Deleted courses are not counted."
+                segments={[
+                  { label: 'Enabled', value: enabled, tone: 'success' },
+                  { label: 'Disabled', value: courses.length - enabled, tone: 'neutral' },
+                ]}
+              />
+            )}
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <StatCard
+                label="Students"
+                value={stats.totals.students}
+                caption="Registered accounts"
+              />
+              <StatCard label="Courses" value={stats.totals.courses} caption="Not deleted" />
+              <StatCard label="Tests" value={stats.totals.tests} caption="Not deleted" />
+              <StatCard label="Attempts" value={stats.totals.attempts} caption="All time" />
+            </div>
             {!stats.recentEnrollments.length && !stats.recentSubmissions.length && newCourse}
             <Recent
               title="Recent enrollments"
+              action={seeAll('/admin/courses', 'See courses')}
               rows={stats.recentEnrollments}
               rowKey={(r) => `${r.studentName}-${r.courseTitle}-${r.enrolledAt}`}
               columns={[
@@ -63,6 +94,7 @@ export function Component() {
             />
             <Recent
               title="Recent submissions"
+              action={seeAll('/admin/tests', 'See tests')}
               rows={stats.recentSubmissions}
               rowKey={(r) => `${r.studentName}-${r.testTitle}-${r.submittedAt}`}
               columns={[
@@ -72,7 +104,7 @@ export function Component() {
                 { key: 'submittedAt', label: 'Date', render: (r) => formatDate(r.submittedAt) },
               ]}
             />
-          </Stack>
+          </div>
         )}
       </StateBoundary>
     </>
