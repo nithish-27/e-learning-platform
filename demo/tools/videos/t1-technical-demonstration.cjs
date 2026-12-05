@@ -86,9 +86,6 @@ module.exports = {
     'API running in development mode (the API reference is not served in production)',
     'Reports present in reports/ (`npm run test:report`)',
   ],
-  notes: [
-    'In the recording environment, the network proxy blocks cdn.jsdelivr.net, where the API reference page loads its Scalar script. The recorder served the identical script from the `@scalar/api-reference` npm package instead. On a normal network no substitution is needed.',
-  ],
   related: relatedTop(['api', 'architecture', 'testing', 'postman']),
   setup: async (r) => {
     await routeScalar(r.page);
@@ -206,7 +203,10 @@ module.exports = {
           card: {
             title: 'Architecture',
             rows: [
-              ['application/client', 'React 19, Vite, Mantine, TanStack Query, React Router'],
+              [
+                'application/client',
+                'React 19, Vite, Tailwind CSS, daisyUI, TanStack Query, React Router',
+              ],
               ['application/server', 'Express 5, Mongoose 9, Zod 4, jose (JWT), argon2'],
               ['packages/shared', 'Zod schemas, error codes and limits used by both'],
               ['MongoDB 8', 'Users, courses, tests, enrollments, attempts, refresh tokens'],

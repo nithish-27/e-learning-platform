@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Student |
-| Video | [video.mp4](video.mp4), 1 min 29 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 1 min 30 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Summary
@@ -30,8 +30,8 @@ Taking a test is the core of the student experience. This video shows a complete
 | 0:07 | Purpose | Check what you learned, against the clock |
 | 0:15 | Functionality | What the module does |
 | 0:25 | Live demonstration | Priya takes "Python basics" and submits it |
-| 1:02 | Technical explanation | Attempts, deadlines, answer secrecy and server-side scoring |
-| 1:21 | Conclusion | Summary and closing title |
+| 1:03 | Technical explanation | Attempts, deadlines, answer secrecy and server-side scoring |
+| 1:22 | Conclusion | Summary and closing title |
 
 ## Technical explanation
 

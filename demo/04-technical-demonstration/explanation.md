@@ -31,7 +31,7 @@ Shows developers and reviewers how the platform is built and how it is verified,
 | 0:21 | Functionality | What this video covers |
 | 0:33 | Live demonstration | API reference, health check, error envelope, test summary, Postman run |
 | 1:49 | Technical explanation | Architecture, security design and quality checks |
-| 2:22 | Conclusion | Summary and closing title |
+| 2:23 | Conclusion | Summary and closing title |
 
 ## Technical explanation
 
@@ -53,10 +53,6 @@ Shows developers and reviewers how the platform is built and how it is verified,
 ## Demonstration data
 
 - No accounts are used. The API reference, the health check and the error response come from the running demo API; the reports are the files committed in `reports/`.
-
-## Notes
-
-- In the recording environment, the network proxy blocks cdn.jsdelivr.net, where the API reference page loads its Scalar script. The recorder served the identical script from the `@scalar/api-reference` npm package instead. On a normal network no substitution is needed.
 
 ## Related documents
 

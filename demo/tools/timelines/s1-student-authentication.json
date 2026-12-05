@@ -1,14 +1,14 @@
 {
   "id": "s1-student-authentication",
   "title": "Student authentication",
-  "duration": 99.28200006484985,
-  "frames": 593,
+  "duration": 99.63899993896484,
+  "frames": 714,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.3059999942779541,
-      "end": 7.308000087738037,
+      "start": 0.30499982833862305,
+      "end": 7.394999980926514,
       "card": true,
       "say": "This video shows how a new student creates an account, signs in, and what the student role can and cannot open.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 7.309999942779541,
-      "end": 17.57699990272522,
+      "start": 7.398000001907349,
+      "end": 17.67199993133545,
       "card": true,
       "say": "Students sign up on their own. Registration gives them a personal account with the student role, so they see their own courses and results, and nothing from the admin area.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Functionality",
-      "start": 17.579999923706055,
-      "end": 26.117000102996826,
+      "start": 17.673999786376953,
+      "end": 26.192999839782715,
       "card": true,
       "say": "The module covers registration with validation, login, the student navigation, the refusal of admin pages, and logout.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Live demonstration",
-      "start": 26.61899995803833,
-      "end": 31.763999938964844,
+      "start": 26.697999954223633,
+      "end": 31.870999813079834,
       "card": false,
       "say": "A new student, Priya Shah, opens the login page and chooses Create an account.",
       "shows": "Login page; \"Create an account\" link"
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Live demonstration",
-      "start": 31.763999938964844,
-      "end": 37.69700002670288,
+      "start": 31.870999813079834,
+      "end": 37.811999797821045,
       "card": false,
       "say": "If she submits the empty form, every field explains what is missing, before anything is sent.",
       "shows": "Empty form submitted; each field shows its error"
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 37.69700002670288,
-      "end": 42.53399991989136,
+      "start": 37.811999797821045,
+      "end": 43.163999795913696,
       "card": false,
       "say": "She enters her name, her email, and a password of at least eight characters.",
       "shows": "Name, email and password typed (password as dots)"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 42.53399991989136,
-      "end": 49.90000009536743,
+      "start": 43.163999795913696,
+      "end": 50.50599980354309,
       "card": false,
       "say": "The account is created with the student role. The application confirms it, and fills in her email on the login page.",
       "shows": "Create account; login page with the confirmation and the email filled in"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 49.90000009536743,
-      "end": 52.418999910354614,
+      "start": 50.50599980354309,
+      "end": 53.03499984741211,
       "card": false,
       "say": "She types her password and logs in.",
       "shows": "Password typed; Log in; the student dashboard opens"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Live demonstration",
-      "start": 52.418999910354614,
-      "end": 60.20900011062622,
+      "start": 53.03499984741211,
+      "end": 60.788999795913696,
       "card": false,
       "say": "Students land on their own dashboard. The menu has student pages only: courses, my courses, tests and history.",
       "shows": "Student dashboard; sidebar with Dashboard, Courses, My courses, Tests, History"
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Live demonstration",
-      "start": 60.20900011062622,
-      "end": 68.36299991607666,
+      "start": 60.788999795913696,
+      "end": 68.95199990272522,
       "card": false,
       "say": "If she opens an admin address, the application refuses. The API rejects admin requests from students as well.",
       "shows": "Address /admin opened; page \"You do not have access to this page.\""
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Live demonstration",
-      "start": 68.36299991607666,
-      "end": 70.42600011825562,
+      "start": 68.95199990272522,
+      "end": 70.86099982261658,
       "card": false,
       "say": "Logout ends her session.",
       "shows": "Logout; back on the login page"
@@ -106,8 +106,8 @@
     {
       "index": 11,
       "section": "Technical explanation",
-      "start": 70.42899990081787,
-      "end": 81.09700012207031,
+      "start": 70.86299991607666,
+      "end": 81.44799995422363,
       "card": true,
       "say": "Registration always creates a student: a role sent by the client is rejected. Passwords are hashed with argon2, and each email can be used only once.",
       "shows": null
@@ -115,8 +115,8 @@
     {
       "index": 12,
       "section": "Technical explanation",
-      "start": 81.09899997711182,
-      "end": 90.85500001907349,
+      "start": 81.45199990272522,
+      "end": 91.16499996185303,
       "card": true,
       "say": "Each page checks the role in the browser, and every API route checks it again on the server, answering 403 Forbidden to the wrong role.",
       "shows": null
@@ -124,8 +124,8 @@
     {
       "index": 13,
       "section": "Conclusion",
-      "start": 90.85800004005432,
-      "end": 96.70700001716614,
+      "start": 91.18099999427795,
+      "end": 97.04099988937378,
       "card": true,
       "say": "Priya has an account. In the next video she browses the catalogue and enrolls in a course.",
       "shows": null
@@ -133,12 +133,12 @@
     {
       "index": 14,
       "section": "Conclusion",
-      "start": 96.70900011062622,
-      "end": 98.48099994659424,
+      "start": 97.04399991035461,
+      "end": 98.82999992370605,
       "card": true,
       "say": "Thank you for watching.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

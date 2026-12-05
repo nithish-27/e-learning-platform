@@ -43,9 +43,9 @@
 
 | Item | Value |
 |---|---|
-| Recorded | 2026-12-04 |
+| Recorded | 2026-12-05 |
 | Duration | 2 min 35 s |
-| Captured frames | 249 (variable rate, encoded at 30 fps) |
+| Captured frames | 253 (variable rate, encoded at 30 fps) |
 | Capture | Chromium screencast through the DevTools protocol, driven by Playwright (`demo/tools/run.cjs`) |
 | Narration | Kokoro-82M text-to-speech, voice af_heart, generated offline |
 | Encoding | H.264 (libx264, CRF 27), AAC 96 kbit/s mono, subtitles burned in |

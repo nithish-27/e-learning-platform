@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Both (administrator and student) |
-| Video | [video.mp4](video.mp4), 2 min 00 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 2 min 01 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Summary
@@ -30,12 +30,12 @@ Gives a first-time viewer the context for the module videos: who uses the platfo
 | 0:09 | Purpose | Courses, tests and progress in one place |
 | 0:23 | Functionality | Seven modules, two roles |
 | 0:39 | Live demonstration | Tour of the administrator screens, then the student screens |
-| 1:28 | Technical explanation | Architecture of the web app, API and database |
-| 1:47 | Conclusion | Summary and closing title |
+| 1:30 | Technical explanation | Architecture of the web app, API and database |
+| 1:48 | Conclusion | Summary and closing title |
 
 ## Technical explanation
 
-- React 19 single-page application (Vite, Mantine, TanStack Query, React Router) in `application/client`.
+- React 19 single-page application (Vite, Tailwind CSS with daisyUI, TanStack Query, React Router) in `application/client`.
 - Express 5 REST API under `/api/v1` in `application/server`, with Mongoose models on MongoDB.
 - Zod schemas shared by the browser and the server in `packages/shared`.
 - Authentication with a 15-minute JWT access token kept in memory and a rotating refresh token in an HttpOnly cookie.

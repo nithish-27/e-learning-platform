@@ -1,111 +1,111 @@
 1
-00:00:00,308 --> 00:00:02,886
+00:00:00,319 --> 00:00:02,908
 This video shows the administrator dashboard:
 
 2
-00:00:02,886 --> 00:00:05,407
+00:00:02,908 --> 00:00:05,439
 how the platform is being used, at a glance.
 
 3
-00:00:05,861 --> 00:00:08,949
+00:00:05,895 --> 00:00:08,983
 Administrators need to know how the platform is used:
 
 4
-00:00:08,949 --> 00:00:11,862
+00:00:08,983 --> 00:00:11,896
 how much content there is, who is joining courses,
 
 5
-00:00:11,862 --> 00:00:14,309
+00:00:11,896 --> 00:00:14,343
 and how students are doing in their tests.
 
 6
-00:00:14,766 --> 00:00:18,431
+00:00:14,807 --> 00:00:18,497
 The dashboard shows four totals, the most recent enrollments,
 
 7
-00:00:18,431 --> 00:00:21,435
+00:00:18,497 --> 00:00:21,521
 and the most recent submissions with their scores.
 
 8
-00:00:21,435 --> 00:00:24,259
+00:00:21,521 --> 00:00:24,364
 Course pages and the test list add the details.
 
 9
-00:00:25,212 --> 00:00:28,852
+00:00:25,331 --> 00:00:28,943
 The dashboard opens with four totals: students, courses,
 
 10
-00:00:28,852 --> 00:00:30,086
+00:00:28,943 --> 00:00:30,168
 tests and attempts.
 
 11
-00:00:30,086 --> 00:00:33,596
+00:00:30,168 --> 00:00:33,651
 They include everything created in the earlier videos.
 
 12
-00:00:34,049 --> 00:00:37,890
+00:00:34,104 --> 00:00:37,945
 Recent enrollments lists the latest students to join a course,
 
 13
-00:00:37,890 --> 00:00:40,492
+00:00:37,945 --> 00:00:40,547
 with Maya Patel and Priya Shah at the top.
 
 14
-00:00:40,943 --> 00:00:44,594
+00:00:40,998 --> 00:00:44,649
 Recent submissions shows the latest results: who took which test,
 
 15
-00:00:44,594 --> 00:00:45,380
+00:00:44,649 --> 00:00:45,435
 and the score.
 
 16
-00:00:45,831 --> 00:00:47,555
+00:00:45,899 --> 00:00:47,608
 For the details of one course,
 
 17
-00:00:47,555 --> 00:00:50,887
+00:00:47,608 --> 00:00:50,912
 its page lists the enrolled students and when they joined.
 
 18
-00:00:51,340 --> 00:00:53,693
+00:00:51,364 --> 00:00:53,717
 And the test list can be filtered by course,
 
 19
-00:00:53,693 --> 00:00:55,457
+00:00:53,717 --> 00:00:55,481
 to check the tests of one course.
 
 20
-00:00:55,912 --> 00:00:58,825
+00:00:55,949 --> 00:00:58,846
 The whole dashboard comes from one request.
 
 21
-00:00:58,825 --> 00:01:01,127
+00:00:58,846 --> 00:01:01,137
 The totals are counted in MongoDB,
 
 22
-00:01:01,127 --> 00:01:04,040
+00:01:01,137 --> 00:01:04,034
 and deleted courses and tests are left out.
 
 23
-00:01:04,493 --> 00:01:07,422
+00:01:04,492 --> 00:01:07,397
 The recent lists carry names and titles only,
 
 24
-00:01:07,422 --> 00:01:12,109
+00:01:07,397 --> 00:01:12,044
 never email addresses or answers, and only administrators can read them.
 
 25
-00:01:12,562 --> 00:01:15,241
+00:01:12,507 --> 00:01:15,186
 That completes the administrator tools.
 
 26
-00:01:15,241 --> 00:01:19,913
+00:01:15,186 --> 00:01:19,858
 The last video is a technical demonstration of the API and the tests
 
 27
-00:01:19,913 --> 00:01:21,287
+00:01:19,858 --> 00:01:21,232
 behind the platform.
 
 28
-00:01:21,740 --> 00:01:23,063
+00:01:21,684 --> 00:01:23,007
 Thank you for watching.

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Administrator |
-| Video | [video.mp4](video.mp4), 2 min 02 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 2 min 03 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 The narration as recorded. Times are from the start of the video. Text in brackets describes what is on screen; it is not spoken.
@@ -28,30 +28,30 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **0:41** [Demo email typed; a wrong password typed; Log in] The administrator enters the demo email, but mistypes the password.
 
-**0:45** [Error banner: "Email or password is incorrect."] The API answers with one general message, Email or password is incorrect, so it never reveals which accounts exist.
+**0:46** [Error banner: "Email or password is incorrect."] The API answers with one general message, Email or password is incorrect, so it never reveals which accounts exist.
 
 **0:54** [Correct password typed (dots only); Log in; the dashboard opens] Now with the correct password. The password field shows dots only.
 
 **0:59** [Admin dashboard, the page that was requested] After login, the application returns to the page that was requested: the admin dashboard.
 
-**1:04** [Browser reload; the dashboard comes back without a new login] Reloading the page does not log the administrator out. The application restores the session from a secure refresh cookie.
+**1:05** [Browser reload; the dashboard comes back without a new login] Reloading the page does not log the administrator out. The application restores the session from a secure refresh cookie.
 
-**1:12** [Logout; opening /admin/courses afterwards lands on the login page] Finally, Logout ends the session. The refresh token is revoked on the server, and the admin pages can no longer be opened.
+**1:13** [Logout; opening /admin/courses afterwards lands on the login page] Finally, Logout ends the session. The refresh token is revoked on the server, and the admin pages can no longer be opened.
 
-## Technical explanation (1:21 to 1:53)
+## Technical explanation (1:21 to 1:54)
 
 **1:21** [Card: "Authentication endpoints"] The login endpoint verifies the password hash with argon2 and returns a JWT access token that lasts fifteen minutes. The web app keeps it in memory only, never in local storage.
 
 **1:34** [Card: "Session security"] The refresh token travels in an HttpOnly, Secure, SameSite Strict cookie. Every refresh replaces it, and reusing an old token revokes the whole session.
 
-**1:46** [Card: "Session security"] Refresh and logout also check the request origin, and login attempts are limited to ten per fifteen minutes.
+**1:47** [Card: "Session security"] Refresh and logout also check the request origin, and login attempts are limited to ten per fifteen minutes.
 
-## Conclusion (1:53 to 2:01)
+## Conclusion (1:54 to 2:02)
 
-**1:53** [Card: "Summary"] The administrator can now sign in safely, and only administrators can reach the admin pages.
+**1:54** [Card: "Summary"] The administrator can now sign in safely, and only administrators can reach the admin pages.
 
 **2:00** [Card: "Thank you for watching"] Thank you for watching.
 
 ---
 
-288 words of narration in 2 min 02 s.
+288 words of narration in 2 min 03 s.

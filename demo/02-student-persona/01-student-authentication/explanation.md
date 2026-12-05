@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Persona | Student |
-| Video | [video.mp4](video.mp4), 1 min 39 s, 1920 x 1080, narrated, subtitles burned in |
+| Video | [video.mp4](video.mp4), 1 min 40 s, 1920 x 1080, narrated, subtitles burned in |
 | Subtitles | [subtitles.srt](subtitles.srt) |
 
 ## Summary
@@ -31,7 +31,7 @@ Students create their own accounts. This video shows registration, login and the
 | 0:07 | Purpose | Students create their own accounts |
 | 0:18 | Functionality | What the module does |
 | 0:27 | Live demonstration | Register Priya Shah, log in, try an admin page, log out |
-| 1:10 | Technical explanation | Registration rules and role checks |
+| 1:11 | Technical explanation | Registration rules and role checks |
 | 1:31 | Conclusion | Summary and closing title |
 
 ## Technical explanation

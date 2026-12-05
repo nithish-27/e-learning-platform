@@ -1,119 +1,119 @@
 1
-00:00:00,304 --> 00:00:03,859
+00:00:00,311 --> 00:00:03,866
 This video shows how a student finds a course in the catalogue and
 
 2
-00:00:03,859 --> 00:00:04,613
+00:00:03,866 --> 00:00:04,620
 enrolls in it.
 
 3
-00:00:05,066 --> 00:00:07,389
+00:00:05,075 --> 00:00:07,398
 Students decide which courses to take.
 
 4
-00:00:07,389 --> 00:00:09,833
+00:00:07,398 --> 00:00:09,842
 Enrolling in a course unlocks its tests,
 
 5
-00:00:09,833 --> 00:00:12,767
+00:00:09,842 --> 00:00:12,776
 and the platform tracks progress in each course.
 
 6
-00:00:13,224 --> 00:00:17,106
+00:00:13,234 --> 00:00:17,155
 The student browses the catalogue, opens a course to read about it,
 
 7
-00:00:17,106 --> 00:00:21,221
+00:00:17,155 --> 00:00:21,310
 enrolls with one click, and follows the course in My courses and on the
 
 8
-00:00:21,221 --> 00:00:21,800
+00:00:21,310 --> 00:00:21,895
 dashboard.
 
 9
-00:00:22,759 --> 00:00:23,958
+00:00:22,903 --> 00:00:24,102
 Priya is signed in.
 
 10
-00:00:23,958 --> 00:00:28,121
+00:00:24,102 --> 00:00:28,265
 Her dashboard is still empty, and invites her to start by browsing
 
 11
-00:00:28,121 --> 00:00:28,626
+00:00:28,265 --> 00:00:28,770
 courses.
 
 12
-00:00:29,080 --> 00:00:32,576
+00:00:29,221 --> 00:00:32,654
 She opens Courses, the catalogue of every enabled course,
 
 13
-00:00:32,576 --> 00:00:34,968
+00:00:32,654 --> 00:00:35,002
 including the new Python for Beginners.
 
 14
-00:00:35,422 --> 00:00:39,609
+00:00:35,458 --> 00:00:39,661
 Each course opens a detail page with its image, the full description,
 
 15
-00:00:39,609 --> 00:00:40,883
+00:00:39,661 --> 00:00:40,941
 and an Enroll button.
 
 16
-00:00:41,334 --> 00:00:43,702
+00:00:41,398 --> 00:00:43,809
 Enroll adds the course to her list straight away.
 
 17
-00:00:44,155 --> 00:00:46,909
+00:00:44,267 --> 00:00:47,008
 My courses shows her courses with their progress.
 
 18
-00:00:46,909 --> 00:00:48,763
+00:00:47,008 --> 00:00:48,854
 She has not completed a test yet.
 
 19
-00:00:49,214 --> 00:00:51,774
+00:00:49,314 --> 00:00:51,914
 Her dashboard now counts one enrolled course,
 
 20
-00:00:51,774 --> 00:00:53,310
+00:00:51,914 --> 00:00:53,474
 with a progress bar for it.
 
 21
-00:00:53,767 --> 00:00:58,541
+00:00:53,929 --> 00:00:58,733
 The catalogue endpoint returns enabled courses only, page by page.
 
 22
-00:00:58,541 --> 00:01:01,651
+00:00:58,733 --> 00:01:01,862
 Enrolling twice is refused with a conflict,
 
 23
-00:01:01,651 --> 00:01:06,786
+00:01:01,862 --> 00:01:07,030
 and a unique index in MongoDB guarantees one enrollment per student and
 
 24
-00:01:06,786 --> 00:01:07,292
+00:01:07,030 --> 00:01:07,540
 course.
 
 25
-00:01:07,748 --> 00:01:10,830
+00:01:08,003 --> 00:01:11,073
 Progress is computed from her submitted attempts:
 
 26
-00:01:10,830 --> 00:01:14,290
+00:01:11,073 --> 00:01:14,520
 completed tests out of the active tests in each course.
 
 27
-00:01:14,290 --> 00:01:18,756
+00:01:14,520 --> 00:01:18,968
 After she enrolls, the app refreshes every page that shows her courses.
 
 28
-00:01:19,214 --> 00:01:22,682
+00:01:19,431 --> 00:01:22,913
 Priya is enrolled and the course test is now open to her.
 
 29
-00:01:22,682 --> 00:01:24,569
+00:01:22,913 --> 00:01:24,807
 In the next video she takes it.
 
 30
-00:01:25,022 --> 00:01:26,345
+00:01:25,271 --> 00:01:26,594
 Thank you for watching.

@@ -20,7 +20,7 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **0:15** [Card: "What this module does"] The student sees a summary on the dashboard, the full history of her tests, a detailed review of each result, and her progress in each course.
 
-## Live demonstration (0:24 to 0:54)
+## Live demonstration (0:24 to 0:53)
 
 **0:24** [Dashboard: one completed test, course progress, latest results] Her dashboard now shows one completed test, her progress in the course, and her latest result.
 
@@ -32,9 +32,9 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **0:48** [My courses: progress 1 of 1 tests] My courses shows the progress: one of the one active test in the course is done.
 
-## Technical explanation (0:54 to 1:13)
+## Technical explanation (0:53 to 1:13)
 
-**0:54** [Card: "Result endpoints"] The review with the correct answers is only returned once the attempt is finished. Before that, the correct answers never leave the server.
+**0:53** [Card: "Result endpoints"] The review with the correct answers is only returned once the attempt is finished. Before that, the correct answers never leave the server.
 
 **1:02** [Card: "Results belong to the student"] Each result belongs to its student, and other accounts cannot open it. Results stay in the history even if a course or test is deleted later, because deletion is soft.
 

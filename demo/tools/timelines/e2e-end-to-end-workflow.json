@@ -1,14 +1,14 @@
 {
   "id": "e2e-end-to-end-workflow",
   "title": "End-to-end workflow",
-  "duration": 123.74200010299683,
-  "frames": 2415,
+  "duration": 125.34899997711182,
+  "frames": 2840,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.30500006675720215,
-      "end": 9.760000228881836,
+      "start": 0.309999942779541,
+      "end": 9.76199984550476,
       "card": true,
       "say": "This video runs the whole platform in one go: the administrator publishes a new course and test, and a brand new student takes it and sees her result.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 9.763000011444092,
-      "end": 17.234000205993652,
+      "start": 9.763999938964844,
+      "end": 17.301999807357788,
       "card": true,
       "say": "The module videos show each feature on its own. This one shows them working together, without any preparation in between.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Functionality",
-      "start": 17.237000226974487,
-      "end": 27.44000005722046,
+      "start": 17.30399990081787,
+      "end": 27.51799988746643,
       "card": true,
       "say": "The administrator creates a course, then creates and activates a test. A new student registers, enrolls, takes and submits the test, and views her result.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Live demonstration",
-      "start": 27.943000078201294,
-      "end": 33.055999994277954,
+      "start": 28.030999898910522,
+      "end": 33.459999799728394,
       "card": false,
       "say": "The administrator signs in.",
       "shows": "Administrator logs in"
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Live demonstration",
-      "start": 33.055999994277954,
-      "end": 41.180999994277954,
+      "start": 33.459999799728394,
+      "end": 42.11699986457825,
       "card": false,
       "say": "Step one: a new course, Data Visualization. This time it is enabled straight away, with a thumbnail.",
       "shows": "New course \"Data Visualization\": title, description, status Enabled, thumbnail"
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 41.180999994277954,
-      "end": 43.08300018310547,
+      "start": 42.11699986457825,
+      "end": 44.032999992370605,
       "card": false,
       "say": "Save creates the course.",
       "shows": "Save; the course page opens"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 43.08300018310547,
-      "end": 49.98700022697449,
+      "start": 44.032999992370605,
+      "end": 51.03499984741211,
       "card": false,
       "say": "Step two: a five-minute test called Charts quiz for the new course.",
       "shows": "New test \"Charts quiz\" for \"Data Visualization\", 5 minutes; Create and add questions"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 49.98700022697449,
-      "end": 61.914000034332275,
+      "start": 51.03499984741211,
+      "end": 62.86899995803833,
       "card": false,
       "say": "Two questions, each with one correct option.",
       "shows": "Two questions added, each with its correct option marked"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Live demonstration",
-      "start": 61.914000034332275,
-      "end": 66.5460000038147,
+      "start": 62.86899995803833,
+      "end": 67.48699998855591,
       "card": false,
       "say": "Save, then Activate. The test is now live for students of the course.",
       "shows": "Save, then Activate"
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Live demonstration",
-      "start": 66.5460000038147,
-      "end": 68.59800004959106,
+      "start": 67.48699998855591,
+      "end": 69.54399991035461,
       "card": false,
       "say": "The administrator logs out.",
       "shows": "Logout"
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Live demonstration",
-      "start": 68.59800004959106,
-      "end": 74.6690001487732,
+      "start": 69.54399991035461,
+      "end": 76.29499983787537,
       "card": false,
       "say": "Step three: a new student, Maya Patel, creates an account.",
       "shows": "Register: Maya Patel; Create account"
@@ -106,8 +106,8 @@
     {
       "index": 11,
       "section": "Live demonstration",
-      "start": 74.6690001487732,
-      "end": 77.42400002479553,
+      "start": 76.29499983787537,
+      "end": 79.04999995231628,
       "card": false,
       "say": "She logs in and lands on her dashboard.",
       "shows": "Login with the pre-filled email; the student dashboard opens"
@@ -115,8 +115,8 @@
     {
       "index": 12,
       "section": "Live demonstration",
-      "start": 77.42400002479553,
-      "end": 82.1650002002716,
+      "start": 79.04999995231628,
+      "end": 83.82099986076355,
       "card": false,
       "say": "Step four: she finds Data Visualization in the catalogue and enrolls.",
       "shows": "Catalogue; \"Data Visualization\"; Enroll; \"Enrolled.\""
@@ -124,8 +124,8 @@
     {
       "index": 13,
       "section": "Live demonstration",
-      "start": 82.1650002002716,
-      "end": 86.6690001487732,
+      "start": 83.82099986076355,
+      "end": 88.34599995613098,
       "card": false,
       "say": "Step five: the new test is waiting in her Tests page. She starts it.",
       "shows": "Tests; Start \"Charts quiz\"; Start test"
@@ -133,8 +133,8 @@
     {
       "index": 14,
       "section": "Live demonstration",
-      "start": 86.6690001487732,
-      "end": 90.86500000953674,
+      "start": 88.34599995613098,
+      "end": 92.5479998588562,
       "card": false,
       "say": "She answers both questions and submits.",
       "shows": "Both questions answered correctly; Submit; Submit test"
@@ -142,8 +142,8 @@
     {
       "index": 15,
       "section": "Live demonstration",
-      "start": 90.86500000953674,
-      "end": 93.51500010490417,
+      "start": 92.5479998588562,
+      "end": 95.19999980926514,
       "card": false,
       "say": "Step six: her result, two out of two.",
       "shows": "Result page: 2 / 2, 100%"
@@ -151,8 +151,8 @@
     {
       "index": 16,
       "section": "Live demonstration",
-      "start": 93.51500010490417,
-      "end": 95.92700004577637,
+      "start": 95.19999980926514,
+      "end": 97.617999792099,
       "card": false,
       "say": "And the attempt is saved in her history.",
       "shows": "History with the submitted attempt"
@@ -160,8 +160,8 @@
     {
       "index": 17,
       "section": "Technical explanation",
-      "start": 95.9300000667572,
-      "end": 106.2810001373291,
+      "start": 97.62199997901917,
+      "end": 107.93099999427795,
       "card": true,
       "say": "Behind the scenes, every step was a request to the REST API, validated, checked against the user role, and stored in MongoDB. Nothing was mocked.",
       "shows": null
@@ -169,8 +169,8 @@
     {
       "index": 18,
       "section": "Technical explanation",
-      "start": 106.28500008583069,
-      "end": 113.13700008392334,
+      "start": 107.93299984931946,
+      "end": 114.79899978637695,
       "card": true,
       "say": "The same journey also runs as an automated Playwright end-to-end test, so it is checked on every test run.",
       "shows": null
@@ -178,8 +178,8 @@
     {
       "index": 19,
       "section": "Conclusion",
-      "start": 113.14000010490417,
-      "end": 121.1650002002716,
+      "start": 114.80199980735779,
+      "end": 122.77499985694885,
       "card": true,
       "say": "From an empty course to a student result in a few minutes: the administrator and student modules work together as one platform.",
       "shows": null
@@ -187,12 +187,12 @@
     {
       "index": 20,
       "section": "Conclusion",
-      "start": 121.16700005531311,
-      "end": 122.94100022315979,
+      "start": 122.7759997844696,
+      "end": 124.5479998588562,
       "card": true,
       "say": "Thank you for watching.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

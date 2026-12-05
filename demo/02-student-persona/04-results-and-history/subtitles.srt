@@ -1,107 +1,107 @@
 1
-00:00:00,304 --> 00:00:04,064
+00:00:00,310 --> 00:00:04,054
 This video shows how a student reviews her results and follows her
 
 2
-00:00:04,064 --> 00:00:05,147
+00:00:04,054 --> 00:00:05,131
 progress over time.
 
 3
-00:00:05,600 --> 00:00:07,477
+00:00:05,587 --> 00:00:07,460
 A score alone does not help much.
 
 4
-00:00:07,477 --> 00:00:10,094
+00:00:07,460 --> 00:00:10,070
 Students need to see which answers were wrong,
 
 5
-00:00:10,094 --> 00:00:14,133
+00:00:10,070 --> 00:00:14,099
 keep a record of their tests, and follow their progress in each course.
 
 6
-00:00:14,591 --> 00:00:17,166
+00:00:14,555 --> 00:00:17,096
 The student sees a summary on the dashboard,
 
 7
-00:00:17,166 --> 00:00:20,911
+00:00:17,096 --> 00:00:20,792
 the full history of her tests, a detailed review of each result,
 
 8
-00:00:20,911 --> 00:00:22,783
+00:00:20,792 --> 00:00:22,640
 and her progress in each course.
 
 9
-00:00:23,741 --> 00:00:28,090
+00:00:23,600 --> 00:00:27,900
 Her dashboard now shows one completed test, her progress in the course,
 
 10
-00:00:28,090 --> 00:00:29,437
+00:00:27,900 --> 00:00:29,232
 and her latest result.
 
 11
-00:00:29,891 --> 00:00:32,977
+00:00:29,694 --> 00:00:32,840
 History lists every test she has submitted, with the date,
 
 12
-00:00:32,977 --> 00:00:34,307
+00:00:32,840 --> 00:00:34,195
 the score and the status.
 
 13
-00:00:34,760 --> 00:00:37,811
+00:00:34,657 --> 00:00:37,683
 View opens the full result: the score, the percentage,
 
 14
-00:00:37,811 --> 00:00:39,901
+00:00:37,683 --> 00:00:39,756
 the course and the time she finished.
 
 15
-00:00:40,351 --> 00:00:44,705
+00:00:40,218 --> 00:00:44,560
 Below, every question shows the answer she chose and the correct answer.
 
 16
-00:00:44,705 --> 00:00:48,031
+00:00:44,560 --> 00:00:47,877
 Here she sees that the loop keyword is for, not repeat.
 
 17
-00:00:48,487 --> 00:00:50,261
+00:00:48,326 --> 00:00:50,108
 My courses shows the progress:
 
 18
-00:00:50,261 --> 00:00:53,159
+00:00:50,108 --> 00:00:53,019
 one of the one active test in the course is done.
 
 19
-00:00:53,615 --> 00:00:57,615
+00:00:53,477 --> 00:00:57,520
 The review with the correct answers is only returned once the attempt
 
 20
-00:00:57,615 --> 00:01:01,615
+00:00:57,520 --> 00:01:01,562
 is finished. Before that, the correct answers never leave the server.
 
 21
-00:01:02,070 --> 00:01:06,659
+00:01:02,016 --> 00:01:06,577
 Each result belongs to its student, and other accounts cannot open it.
 
 22
-00:01:06,659 --> 00:01:11,247
+00:01:06,577 --> 00:01:11,139
 Results stay in the history even if a course or test is deleted later,
 
 23
-00:01:11,247 --> 00:01:12,886
+00:01:11,139 --> 00:01:12,768
 because deletion is soft.
 
 24
-00:01:13,338 --> 00:01:15,396
+00:01:13,227 --> 00:01:15,309
 That completes the student journey.
 
 25
-00:01:15,396 --> 00:01:18,336
+00:01:15,309 --> 00:01:18,284
 The next video runs the whole workflow end to end,
 
 26
-00:01:18,336 --> 00:01:20,570
+00:01:18,284 --> 00:01:20,544
 from a new course to a student result.
 
 27
-00:01:21,023 --> 00:01:22,346
+00:01:21,003 --> 00:01:22,326
 Thank you for watching.

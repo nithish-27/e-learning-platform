@@ -1,135 +1,135 @@
 1
-00:00:00,303 --> 00:00:04,252
+00:00:00,307 --> 00:00:04,256
 This video shows how the administrator creates and manages courses:
 
 2
-00:00:04,252 --> 00:00:07,258
+00:00:04,256 --> 00:00:07,262
 from a new draft to a course that students can see.
 
 3
-00:00:07,715 --> 00:00:09,943
+00:00:07,720 --> 00:00:09,959
 Courses organise the learning content.
 
 4
-00:00:09,943 --> 00:00:13,050
+00:00:09,959 --> 00:00:13,081
 The administrator decides what each course is called,
 
 5
-00:00:13,050 --> 00:00:16,568
+00:00:13,081 --> 00:00:16,616
 how it looks in the catalogue, and when students can see it.
 
 6
-00:00:17,028 --> 00:00:20,437
+00:00:17,082 --> 00:00:20,483
 An administrator can create a course with a thumbnail,
 
 7
-00:00:20,437 --> 00:00:24,035
+00:00:20,483 --> 00:00:24,072
 enable or disable it, edit it, see its enrolled students,
 
 8
-00:00:24,035 --> 00:00:26,244
+00:00:24,072 --> 00:00:26,277
 and delete it after a confirmation.
 
 9
-00:00:27,198 --> 00:00:31,277
+00:00:27,245 --> 00:00:31,336
 The Courses page lists the existing demo courses, with their image,
 
 10
-00:00:31,277 --> 00:00:34,259
+00:00:31,336 --> 00:00:34,328
 their status, and how many students are enrolled.
 
 11
-00:00:34,710 --> 00:00:37,718
+00:00:34,778 --> 00:00:37,807
 To add a course, the administrator selects New course.
 
 12
-00:00:38,170 --> 00:00:40,432
+00:00:38,257 --> 00:00:40,526
 The title and description are required.
 
 13
-00:00:40,432 --> 00:00:44,549
+00:00:40,526 --> 00:00:44,657
 The form counts the characters and checks them before anything is sent.
 
 14
-00:00:44,999 --> 00:00:46,800
+00:00:45,119 --> 00:00:46,915
 The status starts as Disabled,
 
 15
-00:00:46,800 --> 00:00:50,042
+00:00:46,915 --> 00:00:50,148
 so students will not see the course until it is ready.
 
 16
-00:00:50,042 --> 00:00:52,743
+00:00:50,148 --> 00:00:52,842
 A thumbnail image is added for the catalogue.
 
 17
-00:00:53,191 --> 00:00:57,159
+00:00:53,306 --> 00:00:57,274
 Save creates the course, uploads the image, and opens the course page.
 
 18
-00:00:57,610 --> 00:01:00,335
+00:00:57,736 --> 00:01:00,461
 In the course list, the new course is disabled.
 
 19
-00:01:00,335 --> 00:01:03,989
+00:01:00,461 --> 00:01:04,115
 One click on its switch enables it, and a confirmation appears.
 
 20
-00:01:04,439 --> 00:01:08,642
+00:01:04,576 --> 00:01:08,757
 Edit changes the details. Here the description gets one more sentence.
 
 21
-00:01:09,092 --> 00:01:13,477
+00:01:09,214 --> 00:01:13,599
 The page of JavaScript Basics shows its enrolled students: who joined,
 
 22
-00:01:13,477 --> 00:01:14,041
+00:01:13,599 --> 00:01:14,163
 and when.
 
 23
-00:01:14,492 --> 00:01:18,524
+00:01:14,612 --> 00:01:18,576
 Delete asks for confirmation first and explains what happens to the
 
 24
-00:01:18,524 --> 00:01:20,871
+00:01:18,576 --> 00:01:20,884
 course. Here the administrator cancels.
 
 25
-00:01:21,325 --> 00:01:23,998
+00:01:21,351 --> 00:01:24,012
 Each form calls the admin course endpoints.
 
 26
-00:01:23,998 --> 00:01:28,349
+00:01:24,012 --> 00:01:28,344
 The server validates every field with the same Zod schema as the form,
 
 27
-00:01:28,349 --> 00:01:30,712
+00:01:28,344 --> 00:01:30,695
 and only administrators may call them.
 
 28
-00:01:31,165 --> 00:01:35,080
+00:01:31,158 --> 00:01:35,051
 Thumbnails are checked by their content, not by their file name,
 
 29
-00:01:35,080 --> 00:01:38,994
+00:01:35,051 --> 00:01:38,945
 and converted on the server to a standard size without metadata.
 
 30
-00:01:39,448 --> 00:01:41,439
+00:01:39,398 --> 00:01:41,381
 Deleting a course is a soft delete,
 
 31
-00:01:41,439 --> 00:01:44,397
+00:01:41,381 --> 00:01:44,326
 so the students' past results stay in their history.
 
 32
-00:01:44,852 --> 00:01:47,776
+00:01:44,783 --> 00:01:47,696
 The new course is ready and visible to students.
 
 33
-00:01:47,776 --> 00:01:50,335
+00:01:47,696 --> 00:01:50,244
 Next, the administrator adds a test to it.
 
 34
-00:01:50,790 --> 00:01:52,113
+00:01:50,702 --> 00:01:52,025
 Thank you for watching.

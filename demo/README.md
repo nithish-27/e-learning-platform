@@ -1,6 +1,6 @@
 # E-Learning Platform: demo videos
 
-Narrated demo videos of the E-Learning Platform, recorded from the real running application in light mode at 1920 x 1080. 11 videos, 20 min 11 s in total (32.7 MB).
+Narrated demo videos of the E-Learning Platform, recorded from the real running application in light mode at 1920 x 1080. 11 videos, 20 min 16 s in total (37.3 MB).
 
 Every video follows the same sequence: introduction (opening title), purpose, functionality, live demonstration, technical explanation, and conclusion (closing title). A label at the top of each application shot names the current chapter.
 
@@ -8,7 +8,7 @@ Every video follows the same sequence: introduction (opening title), purpose, fu
 
 | Video | Duration | Description |
 |---|---|---|
-| [Application overview](00-application-overview/) | 2 min 00 s | A short tour of the E-Learning Platform: what it is for, its two roles, the main screens of each role, and how it is built. It introduces the videos that follow. |
+| [Application overview](00-application-overview/) | 2 min 01 s | A short tour of the E-Learning Platform: what it is for, its two roles, the main screens of each role, and how it is built. It introduces the videos that follow. |
 
 ### Administrator persona
 
@@ -16,7 +16,7 @@ See [01-admin-persona/](01-admin-persona/).
 
 | Video | Duration | Description |
 |---|---|---|
-| [Administrator authentication](01-admin-persona/01-admin-authentication/) | 2 min 02 s | The administrator signs in and out. The video shows route protection, the error for a wrong password, the return to the requested page after login, the session surviving a page reload, and logout. |
+| [Administrator authentication](01-admin-persona/01-admin-authentication/) | 2 min 03 s | The administrator signs in and out. The video shows route protection, the error for a wrong password, the return to the requested page after login, the session surviving a page reload, and logout. |
 | [Course management](01-admin-persona/02-course-management/) | 1 min 53 s | The administrator creates the course "Python for Beginners" with a thumbnail, enables it from the course list, edits its description, views the enrolled students of a course, and opens the delete confirmation. |
 | [Test management](01-admin-persona/03-test-management/) | 2 min 13 s | The administrator creates the timed test "Python basics" for the course "Python for Beginners", writes three multiple choice questions in the question builder, saves them, activates the test, and shows why a test without questions cannot be activated. |
 | [Admin dashboard](01-admin-persona/04-admin-dashboard/) | 1 min 24 s | The administrator reads the dashboard after the student activity of the earlier videos: the four totals, the recent enrollments and the recent submissions. They then check the enrolled students of a course and filter the test list by course. |
@@ -27,16 +27,16 @@ See [02-student-persona/](02-student-persona/).
 
 | Video | Duration | Description |
 |---|---|---|
-| [Student authentication](02-student-persona/01-student-authentication/) | 1 min 39 s | A new student, Priya Shah, registers, sees the form validation, logs in, lands on the student dashboard, is refused an admin page, and logs out. |
+| [Student authentication](02-student-persona/01-student-authentication/) | 1 min 40 s | A new student, Priya Shah, registers, sees the form validation, logs in, lands on the student dashboard, is refused an admin page, and logs out. |
 | [Course browsing and enrollment](02-student-persona/02-course-browsing-and-enrollment/) | 1 min 28 s | Priya Shah browses the course catalogue, opens "Python for Beginners", enrolls, and sees the course in My courses and on her dashboard. |
-| [Test taking](02-student-persona/03-test-taking/) | 1 min 29 s | Priya Shah starts the timed test "Python basics", answers its three questions while the timer runs, submits, and sees her score straight away. |
+| [Test taking](02-student-persona/03-test-taking/) | 1 min 30 s | Priya Shah starts the timed test "Python basics", answers its three questions while the timer runs, submits, and sees her score straight away. |
 | [Results and history](02-student-persona/04-results-and-history/) | 1 min 24 s | Priya Shah reviews her result for "Python basics": the score, the percentage and every question with her answer and the correct answer. She then checks her history, her course progress and her dashboard. |
 
 ### Workflow and technical
 
 | Video | Duration | Description |
 |---|---|---|
-| [End-to-end workflow](03-end-to-end-workflow/) | 2 min 04 s | One continuous run through the whole platform: the administrator creates the course "Data Visualization", creates and activates the test "Charts quiz"; a new student, Maya Patel, registers, enrolls, takes and submits the test, and views her result. |
+| [End-to-end workflow](03-end-to-end-workflow/) | 2 min 05 s | One continuous run through the whole platform: the administrator creates the course "Data Visualization", creates and activates the test "Charts quiz"; a new student, Maya Patel, registers, enrolls, takes and submits the test, and views her result. |
 | [Technical demonstration](04-technical-demonstration/) | 2 min 35 s | A look behind the user interface: the interactive API reference generated from the validation schemas, the health check and the error envelope of the running API, the automated test summary, and the Postman run, followed by the architecture and security design. |
 
 ## Suggested viewing order
@@ -83,5 +83,4 @@ All addresses use the reserved `example.test` domain. Passwords were generated f
 ## Limitations
 
 - The narration is synthetic speech. Re-record with a human narrator by reading `narration-script.md` over the video, keeping the time codes.
-- In the recording environment the network blocks cdn.jsdelivr.net, where the API reference page loads its Scalar script. For the technical demonstration the recorder served the identical script from the `@scalar/api-reference` npm package. The page, the API and the OpenAPI document are otherwise unchanged.
 - The videos show the application as of the recording date in each `recording-checklist.md`. Re-record after interface changes.

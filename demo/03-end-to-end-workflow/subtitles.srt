@@ -1,127 +1,127 @@
 1
-00:00:00,305 --> 00:00:03,042
+00:00:00,310 --> 00:00:03,047
 This video runs the whole platform in one go:
 
 2
-00:00:03,042 --> 00:00:06,084
+00:00:03,047 --> 00:00:06,089
 the administrator publishes a new course and test,
 
 3
-00:00:06,084 --> 00:00:09,308
+00:00:06,089 --> 00:00:09,313
 and a brand new student takes it and sees her result.
 
 4
-00:00:09,763 --> 00:00:12,535
+00:00:09,764 --> 00:00:12,561
 The module videos show each feature on its own.
 
 5
-00:00:12,535 --> 00:00:14,717
+00:00:12,561 --> 00:00:14,764
 This one shows them working together,
 
 6
-00:00:14,717 --> 00:00:16,782
+00:00:14,764 --> 00:00:16,847
 without any preparation in between.
 
 7
-00:00:17,237 --> 00:00:21,727
+00:00:17,304 --> 00:00:21,794
 The administrator creates a course, then creates and activates a test.
 
 8
-00:00:21,727 --> 00:00:25,639
+00:00:21,794 --> 00:00:25,706
 A new student registers, enrolls, takes and submits the test,
 
 9
-00:00:25,639 --> 00:00:26,986
+00:00:25,706 --> 00:00:27,053
 and views her result.
 
 10
-00:00:27,943 --> 00:00:29,522
+00:00:28,031 --> 00:00:29,610
 The administrator signs in.
 
 11
-00:00:33,056 --> 00:00:35,771
+00:00:33,460 --> 00:00:36,184
 Step one: a new course, Data Visualization.
 
 12
-00:00:35,771 --> 00:00:39,307
+00:00:36,184 --> 00:00:39,732
 This time it is enabled straight away, with a thumbnail.
 
 13
-00:00:41,181 --> 00:00:42,632
+00:00:42,117 --> 00:00:43,568
 Save creates the course.
 
 14
-00:00:43,083 --> 00:00:46,774
+00:00:44,033 --> 00:00:47,745
 Step two: a five-minute test called Charts quiz for the new course.
 
 15
-00:00:49,987 --> 00:00:52,675
+00:00:51,035 --> 00:00:53,723
 Two questions, each with one correct option.
 
 16
-00:01:01,914 --> 00:01:06,095
+00:01:02,869 --> 00:01:07,029
 Save, then Activate. The test is now live for students of the course.
 
 17
-00:01:06,546 --> 00:01:08,146
+00:01:07,487 --> 00:01:09,087
 The administrator logs out.
 
 18
-00:01:08,598 --> 00:01:11,990
+00:01:09,544 --> 00:01:12,893
 Step three: a new student, Maya Patel, creates an account.
 
 19
-00:01:14,669 --> 00:01:16,973
+00:01:16,295 --> 00:01:18,599
 She logs in and lands on her dashboard.
 
 20
-00:01:17,424 --> 00:01:21,712
+00:01:19,050 --> 00:01:23,359
 Step four: she finds Data Visualization in the catalogue and enrolls.
 
 21
-00:01:22,165 --> 00:01:26,218
+00:01:23,821 --> 00:01:27,896
 Step five: the new test is waiting in her Tests page. She starts it.
 
 22
-00:01:26,669 --> 00:01:29,016
+00:01:28,346 --> 00:01:30,671
 She answers both questions and submits.
 
 23
-00:01:30,865 --> 00:01:33,062
+00:01:32,548 --> 00:01:34,745
 Step six: her result, two out of two.
 
 24
-00:01:33,515 --> 00:01:35,478
+00:01:35,200 --> 00:01:37,163
 And the attempt is saved in her history.
 
 25
-00:01:35,930 --> 00:01:40,845
+00:01:37,622 --> 00:01:42,516
 Behind the scenes, every step was a request to the REST API, validated,
 
 26
-00:01:40,845 --> 00:01:44,513
+00:01:42,516 --> 00:01:46,168
 checked against the user role, and stored in MongoDB.
 
 27
-00:01:44,513 --> 00:01:45,829
+00:01:46,168 --> 00:01:47,478
 Nothing was mocked.
 
 28
-00:01:46,285 --> 00:01:50,552
+00:01:47,933 --> 00:01:52,200
 The same journey also runs as an automated Playwright end-to-end test,
 
 29
-00:01:50,552 --> 00:01:52,685
+00:01:52,200 --> 00:01:54,333
 so it is checked on every test run.
 
 30
-00:01:53,140 --> 00:01:56,626
+00:01:54,802 --> 00:01:58,259
 From an empty course to a student result in a few minutes:
 
 31
-00:01:56,626 --> 00:02:00,713
+00:01:58,259 --> 00:02:02,311
 the administrator and student modules work together as one platform.
 
 32
-00:02:01,167 --> 00:02:02,490
+00:02:02,776 --> 00:02:04,099
 Thank you for watching.

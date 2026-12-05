@@ -38,7 +38,7 @@ A web application for online courses and timed multiple-choice tests with two ro
 |---|---|
 | Student | Register, browse and enroll in courses, take timed tests, see results, history and progress |
 | Administrator | Manage courses and thumbnails, see enrolled students, author and activate tests, see statistics |
-| Frontend | React 19, Vite, Mantine 9, TanStack Query 5, React Router ([application/client](../application/client/)) |
+| Frontend | React 19, Vite, Tailwind CSS 4 and daisyUI 5 (Mantine before the redesign), TanStack Query 5, React Router ([application/client](../application/client/)) |
 | Backend | Express 5, Mongoose 9, JWT with rotating refresh cookie ([application/server](../application/server/)) |
 | Shared rules | Zod schemas used by both sides ([packages/shared](../packages/shared/)) |
 | Database | MongoDB 8 replica set ([docker-compose.yml](../docker-compose.yml)) |
@@ -53,11 +53,23 @@ A web application for online courses and timed multiple-choice tests with two ro
 4. **Evidence over claims.** Later prompts require executed tests, generated reports and honest reporting of what was not done.
 5. **Branch and pull request workflow** from P15 onward: no direct commits to `main` and no merge without the developer's approval.
 
-**Tools recorded**
+**Models and tools used (developer's statement)**
+
+| Work | Model or tool |
+|---|---|
+| Planning, up to the development execution plan | Claude Opus 5.5, medium |
+| All work after the development plan | Claude Sonnet 5.5, medium |
+| Development | Claude Code, both local and cloud |
+| Prompt writing and basic planning | ChatGPT |
+| Narration of the demo videos (text to speech) | Kokoro-82M |
+
+The AI usage log also records Claude Opus 5.5 for the cloud sessions that built modules 1 to 8.
+
+**Tools recorded, prompt by prompt**
 
 | Work | Tool and model | Source of this fact |
 |---|---|---|
-| P01 to P05 (planning documents) | Not recorded | |
+| P01 to P05 (planning documents) | Claude Opus 5.5, medium | Developer's statement |
 | P06 to P08 | Claude Code (desktop), Claude Sonnet 5.5; Draw.io connector for P07; design skills for P08 | [ai-usage.md](ai-usage.md) |
 | P09 | Claude Code (cloud session), Claude Opus 5.5 | [ai-usage.md](ai-usage.md) |
 | P10 to P14 | Not recorded | |

@@ -1,14 +1,14 @@
 {
   "id": "00-overview",
   "title": "Application overview",
-  "duration": 119.88100004196167,
-  "frames": 892,
+  "duration": 121.24799990653992,
+  "frames": 1097,
   "timeline": [
     {
       "index": 0,
       "section": "Introduction",
-      "start": 0.3040001392364502,
-      "end": 8.821000099182129,
+      "start": 0.3190000057220459,
+      "end": 8.890000104904175,
       "card": true,
       "say": "Welcome to the E-Learning Platform. This overview introduces the application, its two user roles, and the demo videos that follow.",
       "shows": null
@@ -16,8 +16,8 @@
     {
       "index": 1,
       "section": "Purpose",
-      "start": 8.824000120162964,
-      "end": 16.871000051498413,
+      "start": 8.898000001907349,
+      "end": 16.969000101089478,
       "card": true,
       "say": "The platform lets an organisation publish courses with short multiple choice tests, and lets students learn and check their progress.",
       "shows": null
@@ -25,8 +25,8 @@
     {
       "index": 2,
       "section": "Purpose",
-      "start": 16.873000144958496,
-      "end": 22.763999938964844,
+      "start": 16.973000049591064,
+      "end": 22.86299991607666,
       "card": true,
       "say": "Everything runs in one web application, and each user sees only the screens for their role.",
       "shows": null
@@ -34,8 +34,8 @@
     {
       "index": 3,
       "section": "Functionality",
-      "start": 22.766000032424927,
-      "end": 28.805999994277954,
+      "start": 22.872999906539917,
+      "end": 28.92900013923645,
       "card": true,
       "say": "There are seven functional modules. Administrators manage courses, tests, and a dashboard.",
       "shows": null
@@ -43,8 +43,8 @@
     {
       "index": 4,
       "section": "Functionality",
-      "start": 28.808000087738037,
-      "end": 38.36800003051758,
+      "start": 28.943000078201294,
+      "end": 38.51099991798401,
       "card": true,
       "say": "Students browse and enroll in courses, take timed tests, and review their results and history. Both roles share the same secure authentication.",
       "shows": null
@@ -52,8 +52,8 @@
     {
       "index": 5,
       "section": "Live demonstration",
-      "start": 38.87100005149841,
-      "end": 45.4449999332428,
+      "start": 39.020999908447266,
+      "end": 45.61500000953674,
       "card": false,
       "say": "Let's start as the administrator. The demo uses a dedicated demo account and safe sample data.",
       "shows": "Login page; the administrator signs in with the demo account"
@@ -61,8 +61,8 @@
     {
       "index": 6,
       "section": "Live demonstration",
-      "start": 45.4449999332428,
-      "end": 54.0699999332428,
+      "start": 45.61500000953674,
+      "end": 54.194000005722046,
       "card": false,
       "say": "The administrator lands on the dashboard: totals for students, courses, tests and attempts, with the latest enrollments and submissions.",
       "shows": "Administrator dashboard: totals, recent enrollments and recent submissions"
@@ -70,8 +70,8 @@
     {
       "index": 7,
       "section": "Live demonstration",
-      "start": 54.0699999332428,
-      "end": 60.37000012397766,
+      "start": 54.194000005722046,
+      "end": 60.61500000953674,
       "card": false,
       "say": "The Courses page lists every course with its image, its status, and the number of enrolled students.",
       "shows": "Courses page: thumbnail, title, status switch, enrolled count, actions"
@@ -79,8 +79,8 @@
     {
       "index": 8,
       "section": "Live demonstration",
-      "start": 60.37000012397766,
-      "end": 66.20000004768372,
+      "start": 60.61500000953674,
+      "end": 66.4319999217987,
       "card": false,
       "say": "The Tests page lists the tests of every course, with their questions, duration and status.",
       "shows": "Tests page: course, questions, duration and status of each test"
@@ -88,8 +88,8 @@
     {
       "index": 9,
       "section": "Live demonstration",
-      "start": 66.20000004768372,
-      "end": 72.49399995803833,
+      "start": 66.4319999217987,
+      "end": 73.61299991607666,
       "card": false,
       "say": "Now the student view. After logging out, Asha Rao, a demo student, signs in.",
       "shows": "Logout, then the demo student Asha Rao signs in"
@@ -97,8 +97,8 @@
     {
       "index": 10,
       "section": "Live demonstration",
-      "start": 72.49399995803833,
-      "end": 79.72900009155273,
+      "start": 73.61299991607666,
+      "end": 80.89400005340576,
       "card": false,
       "say": "Her dashboard shows her enrolled courses, her completed tests, the progress in each course, and her latest results.",
       "shows": "Student dashboard: enrolled courses, completed tests, course progress, latest results"
@@ -106,8 +106,8 @@
     {
       "index": 11,
       "section": "Live demonstration",
-      "start": 79.72900009155273,
-      "end": 83.57200002670288,
+      "start": 80.89400005340576,
+      "end": 84.74500012397766,
       "card": false,
       "say": "The catalogue shows every course that is open for enrollment.",
       "shows": "Course catalogue with the enabled courses"
@@ -115,8 +115,8 @@
     {
       "index": 12,
       "section": "Live demonstration",
-      "start": 83.57200002670288,
-      "end": 88.41799998283386,
+      "start": 84.74600005149841,
+      "end": 89.61400008201599,
       "card": false,
       "say": "Tests lists the tests she can take, and History keeps every test she has submitted.",
       "shows": "Tests page, then History page"
@@ -124,8 +124,8 @@
     {
       "index": 13,
       "section": "Technical explanation",
-      "start": 88.4210000038147,
-      "end": 96.74500012397766,
+      "start": 89.62100005149841,
+      "end": 97.9779999256134,
       "card": true,
       "say": "Under the hood, a React single-page application talks to an Express REST API, which stores its data in MongoDB.",
       "shows": null
@@ -133,8 +133,8 @@
     {
       "index": 14,
       "section": "Technical explanation",
-      "start": 96.7480001449585,
-      "end": 106.75600004196167,
+      "start": 97.98000001907349,
+      "end": 108.06599998474121,
       "card": true,
       "say": "Requests are validated with Zod schemas shared by the browser and the server, and sessions use a short-lived access token with a rotating refresh cookie.",
       "shows": null
@@ -142,8 +142,8 @@
     {
       "index": 15,
       "section": "Conclusion",
-      "start": 106.75999999046326,
-      "end": 117.30400013923645,
+      "start": 108.07100009918213,
+      "end": 118.66400003433228,
       "card": true,
       "say": "The next videos show each module in detail: first the administrator, then the student, then a complete end-to-end workflow, and finally a technical demonstration.",
       "shows": null
@@ -151,12 +151,12 @@
     {
       "index": 16,
       "section": "Conclusion",
-      "start": 117.30599999427795,
-      "end": 119.07999992370605,
+      "start": 118.66899991035461,
+      "end": 120.44700002670288,
       "card": true,
       "say": "Thank you for watching.",
       "shows": null
     }
   ],
-  "recordedOn": "2026-12-04"
+  "recordedOn": "2026-12-05"
 }

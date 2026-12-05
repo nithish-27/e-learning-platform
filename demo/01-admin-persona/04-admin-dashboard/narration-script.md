@@ -38,7 +38,7 @@ The narration as recorded. Times are from the start of the video. Text in bracke
 
 **1:04** [Card: "Only what is needed"] The recent lists carry names and titles only, never email addresses or answers, and only administrators can read them.
 
-## Conclusion (1:13 to 1:24)
+## Conclusion (1:13 to 1:23)
 
 **1:13** [Card: "Summary"] That completes the administrator tools. The last video is a technical demonstration of the API and the tests behind the platform.
 
