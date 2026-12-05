@@ -2,7 +2,7 @@
 import os from 'node:os';
 import path from 'node:path';
 
-export const ROOT = path.resolve(import.meta.dirname, '../..');
+export const ROOT = path.resolve(import.meta.dirname, '../../..');
 export const API_DIR = path.resolve(import.meta.dirname, '..');
 export const OUT_DIR = path.join(ROOT, 'reports', 'api-testing');
 export const CALL_LOG = path.join(OUT_DIR, 'calls.jsonl');

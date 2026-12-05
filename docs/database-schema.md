@@ -1,6 +1,6 @@
 # Database Schema
 
-The MongoDB collections of the E-Learning Platform, as implemented by the Mongoose models in `server/src/modules/*/*.model.js`. The design reasoning is in [system-architecture.md, section 6](system-architecture.md#6-database-architecture-and-data-modeling); this document describes what the code does.
+The MongoDB collections of the E-Learning Platform, as implemented by the Mongoose models in `application/server/src/modules/*/*.model.js`. The design reasoning is in [system-architecture.md, section 6](system-architecture.md#6-database-architecture-and-data-modeling); this document describes what the code does.
 
 ## Contents
 

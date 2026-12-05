@@ -6,9 +6,9 @@ How the project is tested, how to run each suite, where the reports go and how t
 
 | Suite                 | What it covers                                                                                                                                                                                                    | Tools                                                                                     | Where                                                   |
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Frontend              | Pages and components in a simulated browser: rendering, interactions, form validation, auth flows, role guards, course and test management, enrollment, test taking, results, loading, empty and error states | Vitest, jsdom, Testing Library, user-event, MSW (the same mock API as `npm run dev:mock`) | `client/src/**/*.test.{js,jsx}`                       |
-| Backend               | Routes through Express in the same process (supertest), services, models and database rules, password hashing, tokens, scoring, error mapping                                                                    | Vitest, supertest, MongoDB                                                                | `server/test/*.test.js`, `server/src/**/*.test.js` |
-| API (HTTP)            | Every contract endpoint (E01 to E31) called over HTTP on the real server process: success, validation, ids, auth, roles, duplicates, business rules, error envelopes, rate limits                                 | Vitest and `fetch` against `node server/src/server.js`                                  | `server/api-tests/*.api.test.js`                      |
+| Frontend              | Pages and components in a simulated browser: rendering, interactions, form validation, auth flows, role guards, course and test management, enrollment, test taking, results, loading, empty and error states | Vitest, jsdom, Testing Library, user-event, MSW (the same mock API as `npm run dev:mock`) | `application/client/src/**/*.test.{js,jsx}`                       |
+| Backend               | Routes through Express in the same process (supertest), services, models and database rules, password hashing, tokens, scoring, error mapping                                                                    | Vitest, supertest, MongoDB                                                                | `application/server/test/*.test.js`, `application/server/src/**/*.test.js` |
+| API (HTTP)            | Every contract endpoint (E01 to E31) called over HTTP on the real server process: success, validation, ids, auth, roles, duplicates, business rules, error envelopes, rate limits                                 | Vitest and `fetch` against `node application/server/src/server.js`                                  | `application/server/api-tests/*.api.test.js`                      |
 | End-to-end            | Admin and student journeys in a real browser                                                                                                                                                                      | Playwright                                                                                | `e2e/`                                                  |
 | Postman | All 31 endpoints as admin and student journeys, with 369 assertions: validation, auth, roles, ids, duplicates, scoring, answer secrecy (see [postman-testing-guide.md](postman-testing-guide.md)) | Postman or Newman | `postman/E-Learning-Platform.postman_collection.json` |
 
@@ -19,7 +19,7 @@ No tool was added for this setup: Vitest, Testing Library, MSW, supertest and `@
 - **Backend suite**: database `elearn_test`. It is emptied before every test; the helper refuses any database whose name does not end in `_test`.
 - **API (HTTP) suite**: database `elearn_api_test`. For each test file it is dropped and re-created, the admin is seeded with the same function as `npm run db:seed`, and a fresh server process starts on a free port. A fresh process also means fresh rate limit counters. All other data (students, courses, tests, attempts) is created through the API itself.
 - **Frontend suite**: no database. Requests go to the in-memory mock API, which is reset after each test.
-- All credentials and secrets used by tests are test-only values in `server/vitest.config.js` and `server/api-tests/config.js`. No suite reads `.env`, and none touches the development database `elearn` or any production data.
+- All credentials and secrets used by tests are test-only values in `application/server/vitest.config.js` and `application/server/api-tests/config.js`. No suite reads `.env`, and none touches the development database `elearn` or any production data.
 - MongoDB must be running for the backend and API suites:
 
 ```bash
@@ -64,7 +64,7 @@ API (HTTP) suite against the running server:
 npm run api:test
 ```
 
-API suite, chosen files only (names match `server/api-tests/<name>.api.test.js`):
+API suite, chosen files only (names match `application/server/api-tests/<name>.api.test.js`):
 
 ```bash
 npm run api:test -- auth attempts
@@ -120,11 +120,11 @@ Every command exits with a non-zero code when a test fails or a coverage thresho
 | `calls.jsonl`              | Every recorded HTTP call: test, endpoint, request (secrets replaced), expected and actual status, response, duration                                  |
 | `api-test-cases.csv`       | Test case sheet for the HTTP suite                                                                                                                     |
 
-The summary, the sheets and the API report are built only from the results files of the run. If a suite did not run, the summary says "no results"; nothing is filled in by hand except `server/api-tests/FINDINGS.md`, which the API report includes under its own heading as investigation notes.
+The summary, the sheets and the API report are built only from the results files of the run. If a suite did not run, the summary says "no results"; nothing is filled in by hand except `application/server/api-tests/FINDINGS.md`, which the API report includes under its own heading as investigation notes.
 
 ## Reading coverage
 
-Coverage is measured with V8 on the source files of each app (`client/src`, `server/src`). Test files, the mock API and entry points that only start a process (`main.jsx`, `server.js`, `docs/export.js`, `db/syncIndexes.js`) are excluded.
+Coverage is measured with V8 on the source files of each app (`application/client/src`, `application/server/src`). Test files, the mock API and entry points that only start a process (`main.jsx`, `server.js`, `docs/export.js`, `db/syncIndexes.js`) are excluded.
 
 | Metric     | Meaning                                                                       |
 | ---------- | ----------------------------------------------------------------------------- |
@@ -162,9 +162,9 @@ High coverage says code ran, not that it was checked. The suites assert on what 
   - Put a feature test beside the feature, for example `src/features/<feature>/<feature>.test.jsx`.
   - Render a page with `renderApp(path, { as: 'admin' | 'student' })` from `src/test/renderApp.jsx`.
   - To simulate failures or empty data, use `failWith`, `networkError`, `emptyList` and `neverAnswer`.
-- **Backend**: use the factories in `server/test/helpers.js` and call `useDatabase()` once per file.
+- **Backend**: use the factories in `application/server/test/helpers.js` and call `useDatabase()` once per file.
 - **API (HTTP)**
   - Call `useServer()` once per file.
-  - Build data with the helpers in `server/api-tests/harness.js`.
+  - Build data with the helpers in `application/server/api-tests/harness.js`.
   - Name the `describe` block after the contract id (for example `E07 POST /admin/courses`) and start each test name with its scenario type (`[success]`, `[validation]`, `[auth]`, `[role]`, `[not-found]`, `[duplicate]`, `[business]`, `[security]`, `[edge]`, `[error]`), so the report can map it.
   - Keep each file under 10 logins and 10 registrations, the real per-process limits.

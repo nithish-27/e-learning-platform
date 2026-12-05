@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "workspaces": [
-    "client",
-    "server",
+    "application/*",
     "packages/*"
   ],
   "engines": {
@@ -12,7 +11,7 @@
   },
   "scripts": {
     "dev": "concurrently -k -n api,web \"npm run dev -w @elearn/api\" \"npm run dev -w @elearn/web\"",
-    "dev:mock": "npm run dev:mock -w client",
+    "dev:mock": "npm run dev:mock -w application/client",
     "build": "npm run build -w @elearn/web",
     "start": "npm run start -w @elearn/api",
     "test": "npm run test --workspaces --if-present",

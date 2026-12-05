@@ -33,13 +33,16 @@ export default [
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
   {
-    files: ['client/src/**/*.{js,jsx}'],
+    files: ['application/client/src/**/*.{js,jsx}'],
     languageOptions: { globals: globals.browser },
   },
-  { files: ['client/src/**/*.{js,jsx}'], ...reactHooks.configs.flat['recommended-latest'] },
+  {
+    files: ['application/client/src/**/*.{js,jsx}'],
+    ...reactHooks.configs.flat['recommended-latest'],
+  },
   {
     ...reactRefresh.configs.vite(),
-    files: ['client/src/**/*.jsx'],
+    files: ['application/client/src/**/*.jsx'],
     ignores: ['**/*.test.jsx'],
   },
   prettier,

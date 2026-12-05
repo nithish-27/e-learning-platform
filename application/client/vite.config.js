@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => ({
       include: ['src/**/*.{js,jsx}'],
       // The test harness and mock API, and the entry file that only mounts the app.
       exclude: ['src/**/*.test.{js,jsx}', 'src/test/**', 'src/main.jsx'],
-      reportsDirectory: '../reports/web/coverage',
+      reportsDirectory: '../../reports/web/coverage',
       reporter: ['text', 'html', 'json-summary', 'lcov'],
       thresholds: { statements: 88, branches: 80, functions: 88, lines: 88 },
     },
