@@ -16,7 +16,8 @@ export async function getAdminStats() {
     User.countDocuments({ role: ROLES.STUDENT }),
     Course.countDocuments({ deletedAt: null }),
     Test.countDocuments({ deletedAt: null }),
-    Attempt.countDocuments(),
+    // The hint keeps this exact count off a collection scan.
+    Attempt.countDocuments().hint({ _id: 1 }),
     Enrollment.find()
       .sort({ enrolledAt: -1, _id: -1 })
       .limit(RECENT)

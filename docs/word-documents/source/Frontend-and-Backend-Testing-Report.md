@@ -116,7 +116,7 @@ These files had less than 80 percent line coverage in the 4 December run.
 | Gap | Current state |
 |---|---|
 | End-to-end journeys | 3 passed at delivery module 8. Not run again since. |
-| Plan case TC-PLT-06 (query plans) | Not run. Needs a larger data set (task T-094). |
+| Plan case TC-PLT-06 (query plans) | Passed on 5 December 2026, after indexes were added for the admin lists and dashboard. |
 | Manual browser checks | Done during delivery modules. Not repeated after later changes. |
 | Continuous integration | No pull request has passed fully. Pull requests 1, 2 and 4 failed at the dependency audit, pull request 3 at the tests. Pull request 5 was not checked for this report. |
 | Intermittent frontend test | A course status test sometimes timed out. The fix is in pull request 4, not yet merged. 50 repeats of the test and 20 full frontend runs passed with it. |
@@ -126,7 +126,7 @@ These files had less than 80 percent line coverage in the 4 December run.
 
 # Planned test cases
 
-The table records the 73 planned cases at delivery module 8, on 4 December 2026: 72 passed and TC-PLT-06 was not run. The automated suites have grown since then. Evidence names use paths inside the application folders.
+The table records the 73 planned cases. At delivery module 8, on 4 December 2026, 72 passed. TC-PLT-06 passed on 5 December 2026. The automated suites have grown since then. Evidence names use paths inside the application folders.
 
 "Auto" cases are covered by the files named. "Manual" cases were run in headless Chromium against the running app; the module named in the evidence has the details in progress-report.md.
 
@@ -137,7 +137,7 @@ The table records the 73 planned cases at delivery module 8, on 4 December 2026:
 | TC-PLT-03 | { "$ne": null } as email; unknown field; bad ID | P0 (Auto) | Pass | test/app.test.js, test/security.test.js (operator objects, unknown fields, bad ids → 400) |
 | TC-PLT-04 | Forced server error; malformed JSON | P0 (Auto) | Pass | test/app.test.js (generic 500 without detail; broken JSON → 400 INVALID_JSON) |
 | TC-PLT-05 | Start without JWT_ACCESS_SECRET; scan git history | P0 (Auto + manual) | Pass | test/app.test.js (startup refuses a missing or short secret, names only); git history scan: placeholders only, .env never tracked (module 7) |
-| TC-PLT-06 | Run db:indexes; explain() list queries | P1 (Manual) | Not run | Needs P1 task T-094 (explain() on larger seed data). npm run db:indexes was run and succeeds; indexes are created by every API test run (unique indexes are exercised by the duplicate tests) |
+| TC-PLT-06 | Run db:indexes; explain() list queries | P1 (Manual) | Pass | Run 5 December 2026 on generated data after adding indexes. No list or count query reads a whole collection without an index. Details are in test-report.md |
 | TC-PLT-07 | Oversized body; <script> in a title | P0 (Auto + manual) | Pass | test/app.test.js, test/courses.test.js (413, script text stored as text); browser: <script> title and <img onerror> description shown literally, no dialog (module 8) |
 | TC-AUTH-01 | Register a valid student | P0 (Auto) | Pass | test/auth.test.js |
 | TC-AUTH-02 | Same email in different letter case | P0 (Auto) | Pass | test/auth.test.js |

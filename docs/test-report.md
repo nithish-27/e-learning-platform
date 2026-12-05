@@ -9,9 +9,9 @@ Run on 2026-12-04 on branch `docs/delivery`: commit `3b322a4` (module 7) plus th
 | Item | Result |
 |---|---|
 | Test cases in the plan | 73 |
-| Pass | 72 |
+| Pass | 73 (TC-PLT-06 on 2026-12-05) |
 | Fail | 0 |
-| Not run | 1 (TC-PLT-06, needs P1 task T-094) |
+| Not run | 0 |
 | API automated tests (`npm test -w @elearn/api`) | 175 passed in 13 files |
 | Web automated tests (`npm test -w @elearn/web`) | 9 passed in 2 files |
 | End-to-end (`npm run test:e2e`) | 3 passed |
@@ -47,7 +47,7 @@ Run on 2026-12-04 on branch `docs/delivery`: commit `3b322a4` (module 7) plus th
 | TC-PLT-03 | `{ "$ne": null }` as email; unknown field; bad ID | P0 (Auto) | Pass | `test/app.test.js`, `test/security.test.js` (operator objects, unknown fields, bad ids → 400) |
 | TC-PLT-04 | Forced server error; malformed JSON | P0 (Auto) | Pass | `test/app.test.js` (generic 500 without detail; broken JSON → 400 `INVALID_JSON`) |
 | TC-PLT-05 | Start without `JWT_ACCESS_SECRET`; scan git history | P0 (Auto + manual) | Pass | `test/app.test.js` (startup refuses a missing or short secret, names only); git history scan: placeholders only, `.env` never tracked (module 7) |
-| TC-PLT-06 | Run `db:indexes`; `explain()` list queries | P1 (Manual) | Not run | Needs P1 task T-094 (`explain()` on larger seed data). `npm run db:indexes` was run and succeeds; indexes are created by every API test run (unique indexes are exercised by the duplicate tests) |
+| TC-PLT-06 | Run `db:indexes`; `explain()` list queries | P1 (Manual) | Pass | Run 2026-12-05 after adding indexes: no list or count query reads a whole collection without an index. See [Query plan check](#query-plan-check-tc-plt-06) |
 | TC-PLT-07 | Oversized body; `<script>` in a title | P0 (Auto + manual) | Pass | `test/app.test.js`, `test/courses.test.js` (413, script text stored as text); browser: `<script>` title and `<img onerror>` description shown literally, no dialog (module 8) |
 | TC-AUTH-01 | Register a valid student | P0 (Auto) | Pass | `test/auth.test.js` |
 | TC-AUTH-02 | Same email in different letter case | P0 (Auto) | Pass | `test/auth.test.js` |
@@ -129,4 +129,22 @@ Run on 2026-12-04 on branch `docs/delivery`: commit `3b322a4` (module 7) plus th
 
 - `npm audit`: one critical advisory in `cross-spawn` 7.0.6 (reached through `argon2` → `cross-env`; Windows only, not used at runtime). The fix is blocked by the repository's `min-release-age=7` until 2026-12-06.
 - The production build warns that the main chunk is over 500 kB.
-- P1 tasks not done: T-091 (coverage target), T-094 (query `explain()`, hence TC-PLT-06 not run).
+- P1 task not done: T-091 (coverage target).
+
+## Query plan check (TC-PLT-06)
+
+Run on 2026-12-05 on branch `fix/list-query-indexes` against a scratch database: 5,000 students, 500 courses, 2,000 tests, 30,000 enrollments and 30,000 attempts of generated data. Indexes were created with `npm run db:indexes`. The list and dashboard service functions were called, the queries they sent were captured with the MongoDB profiler, and each was passed to `explain()`. Counts below are for this data set. Response times were not measured.
+
+The first run, before any change, found collection scans in the admin course and test lists and counts, the dashboard recent enrollments and attempt total, and a poor index for recent submissions. Three indexes were added, two single-field indexes were replaced by compound ones, and the attempt total now counts through the `_id` index. The rerun showed no collection scan:
+
+| Query | Plan after the change | Documents read, returned |
+|---|---|---|
+| Admin course list | `IXSCAN` on `deletedAt, createdAt, _id` | 20, 20 (was 500, 20) |
+| Admin test list (all courses) | `IXSCAN` on `deletedAt, createdAt, _id` | 1,894, one result document: the page and the total come from one pipeline |
+| Dashboard recent enrollments | `IXSCAN` on `enrolledAt, _id` | 5, 5 (was 30,000, 5) |
+| Dashboard recent submissions | `IXSCAN` on `status, submittedAt, _id` | 5, 5 (was 29,400, 5) |
+| Course, test and attempt totals | `COUNT_SCAN` | 0 documents, index keys only |
+
+The student lists, the course roster, the admin tests of one course and the lookups by id use an index. Several of them still sort in memory after the index lookup.
+
+`npm run db:indexes` never drops an index, so a database created before this change keeps the old `enrolledAt` and `submittedAt` indexes. They are harmless and can be dropped by hand.

@@ -60,5 +60,6 @@ const testSchema = new mongoose.Schema(
   { timestamps: true },
 );
 testSchema.index({ courseId: 1, status: 1 });
+testSchema.index({ deletedAt: 1, createdAt: -1, _id: -1 });
 
 export const Test = mongoose.model('Test', testSchema);
