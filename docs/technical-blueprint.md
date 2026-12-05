@@ -184,7 +184,7 @@ Type checking: none (JavaScript). API testing: Supertest, plus the Bruno desktop
 
 ### 4.7 Installation commands
 
-Create `package.json` (with `"workspaces": ["apps/*", "packages/*"]`, `"type": "module"`, `"private": true`), `apps/web/package.json` (`@elearn/web`), `apps/api/package.json` (`@elearn/api`) and `packages/shared/package.json` (`@elearn/shared`). Each uses `"type": "module"`. Add `"@elearn/shared": "*"` to the dependencies of web and api.
+Create `package.json` (with `"workspaces": ["client", "server", "packages/*"]`, `"type": "module"`, `"private": true`), `client/package.json` (`@elearn/web`), `server/package.json` (`@elearn/api`) and `packages/shared/package.json` (`@elearn/shared`). Each uses `"type": "module"`. Add `"@elearn/shared": "*"` to the dependencies of web and api.
 
 Add a root `.npmrc` before the first install:
 
@@ -204,21 +204,21 @@ npm install -w packages/shared zod@4
 Frontend:
 
 ```powershell
-npm install -w apps/web react@19 react-dom@19 react-router@8 "@tanstack/react-query@5" "@mantine/core@9" "@mantine/hooks@9" "@mantine/form@9" "@mantine/notifications@9" "@mantine/modals@9" "@tabler/icons-react@3" zod@4
+npm install -w client react@19 react-dom@19 react-router@8 "@tanstack/react-query@5" "@mantine/core@9" "@mantine/hooks@9" "@mantine/form@9" "@mantine/notifications@9" "@mantine/modals@9" "@tabler/icons-react@3" zod@4
 ```
 
 ```powershell
-npm install -w apps/web -D vite@8 "@vitejs/plugin-react@6" postcss@8 postcss-preset-mantine@1 vitest@5 "@vitest/coverage-v8@5" "@testing-library/react@16" "@testing-library/dom@10" "@testing-library/user-event@14" "@testing-library/jest-dom@8" jsdom@31 msw@3
+npm install -w client -D vite@8 "@vitejs/plugin-react@6" postcss@8 postcss-preset-mantine@1 vitest@5 "@vitest/coverage-v8@5" "@testing-library/react@16" "@testing-library/dom@10" "@testing-library/user-event@14" "@testing-library/jest-dom@8" jsdom@31 msw@3
 ```
 
 Backend:
 
 ```powershell
-npm install -w apps/api express@5 mongoose@9 zod@4 jose@6 argon2 cookie-parser helmet@8 express-rate-limit@8 multer@2 sharp pino@10 pino-http@11
+npm install -w server express@5 mongoose@9 zod@4 jose@6 argon2 cookie-parser helmet@8 express-rate-limit@8 multer@2 sharp pino@10 pino-http@11
 ```
 
 ```powershell
-npm install -w apps/api -D vitest@5 "@vitest/coverage-v8@5" supertest@7 pino-pretty@13 zod-openapi@6 "@scalar/express-api-reference"
+npm install -w server -D vitest@5 "@vitest/coverage-v8@5" supertest@7 pino-pretty@13 zod-openapi@6 "@scalar/express-api-reference"
 ```
 
 Root tools:
@@ -234,11 +234,11 @@ npx playwright install chromium
 Optional error tracking:
 
 ```powershell
-npm install -w apps/web "@sentry/react@11"
+npm install -w client "@sentry/react@11"
 ```
 
 ```powershell
-npm install -w apps/api "@sentry/node@11"
+npm install -w server "@sentry/node@11"
 ```
 
 ## 5. Database
@@ -443,40 +443,39 @@ Frontend: a route error boundary, per-query error and retry states, skeletons wh
 
 ```text
 elearning/
-├── apps/
-│   ├── web/
-│   │   ├── index.html
-│   │   ├── vite.config.js
-│   │   ├── postcss.config.cjs
-│   │   └── src/
-│   │       ├── main.jsx
-│   │       ├── app/            # providers, router, guards, layouts
-│   │       ├── features/
-│   │       │   ├── auth/       # api.js, pages/, components/
-│   │       │   ├── courses/
-│   │       │   ├── student/
-│   │       │   ├── tests/
-│   │       │   └── dashboard/
-│   │       ├── components/     # DataTable, PageHeader, StateBoundary, StatCard
-│   │       ├── lib/            # apiClient.js, queryClient.js, format.js
-│   │       └── test/           # setup, msw handlers
-│   └── api/
-│       ├── src/
-│       │   ├── server.js       # listen, shutdown
-│       │   ├── app.js          # middleware and routes (used by tests)
-│       │   ├── config/env.js
-│       │   ├── db/             # connect.js, syncIndexes.js, seed.js, migrations/
-│       │   ├── middleware/     # auth, role, validate, upload, rateLimit, error
-│       │   ├── modules/
-│       │   │   ├── auth/       # auth.routes.js, auth.service.js, *.model.js
-│       │   │   ├── courses/
-│       │   │   ├── enrollments/
-│       │   │   ├── tests/
-│       │   │   ├── attempts/
-│       │   │   └── dashboard/
-│       │   ├── lib/            # AppError, logger, jwt, pagination
-│       │   └── docs/openapi.js
-│       └── test/               # integration tests, factories
+├── client/
+│   ├── index.html
+│   ├── vite.config.js
+│   ├── postcss.config.cjs
+│   └── src/
+│       ├── main.jsx
+│       ├── app/            # providers, router, guards, layouts
+│       ├── features/
+│       │   ├── auth/       # api.js, pages/, components/
+│       │   ├── courses/
+│       │   ├── student/
+│       │   ├── tests/
+│       │   └── dashboard/
+│       ├── components/     # DataTable, PageHeader, StateBoundary, StatCard
+│       ├── lib/            # apiClient.js, queryClient.js, format.js
+│       └── test/           # setup, msw handlers
+├── server/
+│   ├── src/
+│   │   ├── server.js       # listen, shutdown
+│   │   ├── app.js          # middleware and routes (used by tests)
+│   │   ├── config/env.js
+│   │   ├── db/             # connect.js, syncIndexes.js, seed.js, migrations/
+│   │   ├── middleware/     # auth, role, validate, upload, rateLimit, error
+│   │   ├── modules/
+│   │   │   ├── auth/       # auth.routes.js, auth.service.js, *.model.js
+│   │   │   ├── courses/
+│   │   │   ├── enrollments/
+│   │   │   ├── tests/
+│   │   │   ├── attempts/
+│   │   │   └── dashboard/
+│   │   ├── lib/            # AppError, logger, jwt, pagination
+│   │   └── docs/openapi.js
+│   └── test/               # integration tests, factories
 ├── packages/shared/src/        # schemas/, constants.js, index.js
 ├── e2e/                        # Playwright specs
 ├── docs/

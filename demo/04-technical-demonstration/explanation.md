@@ -35,7 +35,7 @@ Shows developers and reviewers how the platform is built and how it is verified,
 
 ## Technical explanation
 
-- The OpenAPI document is built from the shared Zod schemas with zod-openapi (`apps/api/src/docs/openapi.js`); a unit test checks every example against its schema. It is served at `/api/docs` and `/api/openapi.json` outside production only.
+- The OpenAPI document is built from the shared Zod schemas with zod-openapi (`server/src/docs/openapi.js`); a unit test checks every example against its schema. It is served at `/api/docs` and `/api/openapi.json` outside production only.
 - Error responses always have the form `{ error: { code, message, details } }`; stack traces and database errors never reach the client.
 - The test summary in `reports/summary.html` comes from `npm run test:report`: 137 frontend, 241 backend and 206 HTTP API tests.
 - The Postman run in `reports/postman/newman-run.txt` was produced by Newman against a local API on a dedicated test database.

@@ -17,8 +17,8 @@ module.exports = {
     'Role-based navigation: each role sees only its own menu',
   ],
   technical: [
-    'React 19 single-page application (Vite, Mantine, TanStack Query, React Router) in `apps/web`.',
-    'Express 5 REST API under `/api/v1` in `apps/api`, with Mongoose models on MongoDB.',
+    'React 19 single-page application (Vite, Mantine, TanStack Query, React Router) in `client`.',
+    'Express 5 REST API under `/api/v1` in `server`, with Mongoose models on MongoDB.',
     'Zod schemas shared by the browser and the server in `packages/shared`.',
     'Authentication with a 15-minute JWT access token kept in memory and a rotating refresh token in an HttpOnly cookie.',
   ],

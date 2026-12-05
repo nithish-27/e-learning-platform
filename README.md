@@ -17,6 +17,7 @@ A web application where an administrator publishes courses and timed multiple-ch
 - [Demo videos](#demo-videos)
 - [API documentation and Swagger](#api-documentation-and-swagger)
 - [Production](#production)
+- [Git workflow](#git-workflow)
 - [Documentation index](#documentation-index)
 
 ## Key features
@@ -44,8 +45,8 @@ A web application where an administrator publishes courses and timed multiple-ch
 
 | Part                       | Technology                                                                                                                         |
 | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Frontend (`apps/web`)      | React 19, Vite, Mantine 9, TanStack Query 5, React Router                                                                          |
-| Backend (`apps/api`)       | Node.js 24, Express 5, Mongoose 9, Zod 4, jose (JWT), argon2id, multer and sharp (images), pino (logs), helmet, express-rate-limit |
+| Frontend (`client`)        | React 19, Vite, Mantine 9, TanStack Query 5, React Router                                                                          |
+| Backend (`server`)         | Node.js 24, Express 5, Mongoose 9, Zod 4, jose (JWT), argon2id, multer and sharp (images), pino (logs), helmet, express-rate-limit |
 | Database                   | MongoDB 8 as a replica set (transactions need one); a single node locally through Docker                                           |
 | Shared (`packages/shared`) | Zod schemas, constants and error codes used by both sides                                                                          |
 | API reference              | OpenAPI 3.1 built with zod-openapi from the shared schemas, shown by Scalar                                                        |
@@ -63,7 +64,7 @@ flowchart LR
 ```
 
 - A single-page React app talks to a JSON REST API under `/api/v1`. In development Vite serves the app on port 5173 and proxies `/api` and `/uploads` to the API on port 4000. In production the API also serves the built app, so both share one origin.
-- The API is a modular monolith: one folder per feature in `apps/api/src/modules` (auth, users, courses, enrollments, tests, attempts, dashboard), each with routes, services, a model and serializers. Role guards sit on the admin and student routers.
+- The API is a modular monolith: one folder per feature in `server/src/modules` (auth, users, courses, enrollments, tests, attempts, dashboard), each with routes, services, a model and serializers. Role guards sit on the admin and student routers.
 - Authentication uses a short-lived access token (JWT, 15 minutes) sent as a Bearer header, and a refresh token in an HttpOnly, Secure, SameSite=Strict cookie that rotates on every use. Reusing a rotated token revokes the session.
 - The same Zod schemas validate forms in the browser and requests on the server.
 
@@ -72,27 +73,26 @@ The full design is in [docs/system-architecture.md](docs/system-architecture.md)
 ## Folder structure
 
 ```text
-apps/
-  api/                 Express API (@elearn/api)
-    src/
-      app.js           Middleware and routers
-      server.js        Entry point: environment, database, HTTP server
-      config/          Environment validation (the only reader of process.env)
-      db/              Connection, index creation, admin seed
-      docs/            OpenAPI document and the API reference route
-      lib/             Errors, JWT, passwords, tokens, logging, pagination
-      middleware/      Auth and roles, validation, errors, rate limits, uploads
-      modules/         auth, users, courses, enrollments, tests, attempts, dashboard
-      routes/          Admin and student routers
-    test/              Backend tests (in-process, supertest)
-    api-tests/         API tests over HTTP against the running server
-  web/                 React app (@elearn/web)
-    src/
-      app/             Router, layouts, route guards, error pages
-      features/        auth, courses, tests, student, dashboard
-      components/      Shared UI components
-      hooks/, lib/     API client, formatting, error helpers
-      test/            Test setup, mock API and test data
+server/                Express API (@elearn/api)
+  src/
+    app.js             Middleware and routers
+    server.js          Entry point: environment, database, HTTP server
+    config/            Environment validation (the only reader of process.env)
+    db/                Connection, index creation, admin seed
+    docs/              OpenAPI document and the API reference route
+    lib/               Errors, JWT, passwords, tokens, logging, pagination
+    middleware/        Auth and roles, validation, errors, rate limits, uploads
+    modules/           auth, users, courses, enrollments, tests, attempts, dashboard
+    routes/            Admin and student routers
+  test/                Backend tests (in-process, supertest)
+  api-tests/           API tests over HTTP against the running server
+client/                React app (@elearn/web)
+  src/
+    app/               Router, layouts, route guards, error pages
+    features/          auth, courses, tests, student, dashboard
+    components/        Shared UI components
+    hooks/, lib/       API client, formatting, error helpers
+    test/              Test setup, mock API and test data
 packages/
   shared/              Zod schemas and constants (@elearn/shared)
 e2e/                   Playwright browser journeys
@@ -179,11 +179,11 @@ Open http://localhost:5173. Log in with the administrator account, or register a
 npm run dev:mock
 ```
 
-This serves the interface against an in-browser mock API, with no database. Its demo accounts exist only in the mock: `admin@example.test` / `demo-admin-pass` and `student@example.test` / `demo-student-pass` (defined in `apps/web/src/test/mockData.js`). The real API has no demo accounts; its administrator is whatever you set in `.env`.
+This serves the interface against an in-browser mock API, with no database. Its demo accounts exist only in the mock: `admin@example.test` / `demo-admin-pass` and `student@example.test` / `demo-student-pass` (defined in `client/src/test/mockData.js`). The real API has no demo accounts; its administrator is whatever you set in `.env`.
 
 ## Environment variables
 
-Read from `.env` at the repository root by the API scripts (`dev`, `start`, `db:indexes`, `db:seed`) and validated at startup by `apps/api/src/config/env.js`. Never commit `.env`.
+Read from `.env` at the repository root by the API scripts (`dev`, `start`, `db:indexes`, `db:seed`) and validated at startup by `server/src/config/env.js`. Never commit `.env`.
 
 | Variable                        | Required      | Default     | Description                                                                                                        |
 | ------------------------------- | ------------- | ----------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -206,7 +206,7 @@ An empty value counts as not set. If a variable is missing or invalid, the API p
 | ---------------------- | -------------------------------------------------------------------------------- |
 | `npm run dev`          | API and web app in watch mode                                                    |
 | `npm run dev:mock`     | Web app against the in-browser mock API                                          |
-| `npm run build`        | Production build of the web app (`apps/web/dist`)                                |
+| `npm run build`        | Production build of the web app (`client/dist`)                                  |
 | `npm start`            | Start the API without watching (serves the built app when `NODE_ENV=production`) |
 | `npm run db:indexes`   | Create the database indexes (never drops any)                                    |
 | `npm run db:seed`      | Create the administrator account                                                 |
@@ -263,7 +263,7 @@ Using the interactive reference:
 2. Open http://localhost:4000/api/docs. It is also reachable through the web dev server at http://localhost:5173/api/docs. The page loads its viewer script from `cdn.jsdelivr.net`, so the browser needs internet access.
 3. Call **E02 Log in**, copy `accessToken` from the response, choose **Bearer** under Authentication, and paste the token. Requests sent from the page then run against your local API.
 
-The document is built in `apps/api/src/docs/openapi.js` from the same Zod schemas the routes validate with, and `apps/api/test/openapi.test.js` checks every example in it against its schema. After changing an endpoint, update that file and run `npm run docs:openapi`.
+The document is built in `server/src/docs/openapi.js` from the same Zod schemas the routes validate with, and `server/test/openapi.test.js` checks every example in it against its schema. After changing an endpoint, update that file and run `npm run docs:openapi`.
 
 To use Postman, import the collection and environment from `postman/`, set `adminEmail` and `adminPassword`, and run the collection in order. [docs/postman-testing-guide.md](docs/postman-testing-guide.md) explains setup, authentication, the run order and running it from the command line.
 
@@ -280,6 +280,18 @@ NODE_ENV=production npm start
 ```
 
 In production the API serves the built frontend from the same origin, needs `UPLOAD_DIR` set to a persistent folder, skips automatic index creation (run `npm run db:indexes`), and must run behind HTTPS because the refresh cookie is `Secure`. The `Dockerfile` builds an image that does this; mount a volume at `/data/uploads` and set `UPLOAD_DIR` to it.
+
+## Git workflow
+
+`main` is the stable branch and holds only finalized code. Nothing is committed to it directly.
+
+1. Start from the latest `main`: `git switch main`, then `git pull --ff-only`.
+2. Create one branch per module: `feature/<module-name>`, in lowercase with hyphens, for example `feature/course-search`. Use `fix/<name>` for a defect that is not part of a module.
+3. Complete the module on that branch, with meaningful commit messages.
+4. Verify it: `npm run lint`, `npm run format:check`, `npm test`, `npm run build`.
+5. Push the branch and open a pull request into `main`.
+6. Merge only after the checks and the review pass and the pull request is approved.
+7. Update your local `main` before starting the next module.
 
 ## Documentation index
 

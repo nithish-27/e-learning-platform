@@ -67,7 +67,7 @@ module.exports = {
     'Postman collection run: 84 requests, 369 assertions, 0 failed',
   ],
   technical: [
-    'The OpenAPI document is built from the shared Zod schemas with zod-openapi (`apps/api/src/docs/openapi.js`); a unit test checks every example against its schema. It is served at `/api/docs` and `/api/openapi.json` outside production only.',
+    'The OpenAPI document is built from the shared Zod schemas with zod-openapi (`server/src/docs/openapi.js`); a unit test checks every example against its schema. It is served at `/api/docs` and `/api/openapi.json` outside production only.',
     'Error responses always have the form `{ error: { code, message, details } }`; stack traces and database errors never reach the client.',
     `The test summary in \`reports/summary.html\` comes from \`npm run test:report\`: ${T.frontend} frontend, ${T.backend} backend and ${T.http} HTTP API tests.`,
     'The Postman run in `reports/postman/newman-run.txt` was produced by Newman against a local API on a dedicated test database.',
@@ -206,8 +206,8 @@ module.exports = {
           card: {
             title: 'Architecture',
             rows: [
-              ['apps/web', 'React 19, Vite, Mantine, TanStack Query, React Router'],
-              ['apps/api', 'Express 5, Mongoose 9, Zod 4, jose (JWT), argon2'],
+              ['client', 'React 19, Vite, Mantine, TanStack Query, React Router'],
+              ['server', 'Express 5, Mongoose 9, Zod 4, jose (JWT), argon2'],
               ['packages/shared', 'Zod schemas, error codes and limits used by both'],
               ['MongoDB 8', 'Users, courses, tests, enrollments, attempts, refresh tokens'],
               ['e2e/', 'Playwright journeys through the real stack'],

@@ -1,5 +1,5 @@
 // Builds the Postman collection and environment in postman/ (npm run postman:build).
-// Every request matches a route in apps/api/src and an endpoint E01 to E31 of the contract.
+// Every request matches a route in server/src and an endpoint E01 to E31 of the contract.
 // No credentials or tokens are written: the admin login comes from the environment, the
 // student is registered with a generated email and password, and tokens are captured at run time.
 import { writeFileSync } from 'node:fs';

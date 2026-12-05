@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:report": "vitest run --coverage --reporter=default --reporter=junit --reporter=json --outputFile.junit=../../reports/web/junit.xml --outputFile.json=../../reports/web/results.json"
+    "test:report": "vitest run --coverage --reporter=default --reporter=junit --reporter=json --outputFile.junit=../reports/web/junit.xml --outputFile.json=../reports/web/results.json"
   },
   "dependencies": {
     "@elearn/shared": "*",

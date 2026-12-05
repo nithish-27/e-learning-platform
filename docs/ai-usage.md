@@ -109,3 +109,23 @@ Developer review: **pending**.
 Not verified: screen readers, real deployment (P1 tasks T-099 to T-103 not done), query plans on large data (T-094).
 
 Developer review: **pending**. Read the code before relying on it.
+
+## 2026-12-05: Move the workspaces to `client/` and `server/`, document the Git workflow
+
+| Field | Content |
+|---|---|
+| Tool and version | Claude Code, Claude Sonnet 5.5 |
+| Task | Rename `apps/web` to `client/` and `apps/api` to `server/`, update every reference, add the branch and pull request workflow to the README |
+| Prompt type | Developer instruction |
+| Workflow | `git mv`, fix relative paths, run `npm ci`, lint, format check, tests, HTTP API tests, build and a Docker smoke test on `feature/project-structure` |
+| Files changed | Folder moves, workspace and package paths, `Dockerfile`, ESLint config, path constants in server, client and scripts, documentation. Package names and API endpoints unchanged |
+
+| Problem | Correction | Validation |
+|---|---|---|
+| Folders are one level shallower, so relative paths pointed outside the repository | Updated every `../` path | Tests, build, container health check |
+| `npm run api:test:report` stops on Windows with `ERR_UNSUPPORTED_ESM_URL_SCHEME`; same code on `main` | Not changed here | Report paths checked with a temporary copy |
+| One course edit form test fails intermittently, on `main` too | Not changed here | Repeated runs on both |
+
+Not verified: `npm run dev`, end-to-end tests. Generated reports, demo videos and the PNG diagram still show the old paths.
+
+Developer review: **pending**.

@@ -11,7 +11,7 @@ import { createAuthRouter } from './modules/auth/auth.routes.js';
 import { createAdminRouter } from './routes/admin.router.js';
 import { createStudentRouter } from './routes/student.router.js';
 
-const webDist = path.resolve(import.meta.dirname, '../../web/dist');
+const webDist = path.resolve(import.meta.dirname, '../../client/dist');
 
 // Requests per 15 minutes per IP. Tests raise these.
 export const DEFAULT_RATE_LIMITS = { general: 300, auth: 10, register: 10, refresh: 60 };
