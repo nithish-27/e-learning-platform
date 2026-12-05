@@ -129,3 +129,17 @@ Developer review: **pending**. Read the code before relying on it.
 Not verified: `npm run dev`, end-to-end tests. Generated reports, demo videos and the PNG diagram still show the old paths.
 
 Developer review: **pending**.
+
+## 2026-12-05: Group the applications under `application/`
+
+| Field | Content |
+|---|---|
+| Tool and version | Claude Code, Claude Sonnet 5.5 |
+| Task | Move `client/` and `server/` into an `application/` folder |
+| Prompt type | Developer instruction |
+| Workflow | `git mv`, workspace glob `application/*`, relative paths, documentation, then `npm ci`, lint, format check, tests, build and a Docker smoke test |
+| Files changed | Folder moves and path references. Package names, `packages/shared` and API endpoints unchanged |
+
+Not verified: end-to-end tests. Generated reports, demo videos and the PNG diagram still show older paths.
+
+Developer review: **pending**.

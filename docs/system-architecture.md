@@ -231,7 +231,7 @@ sequenceDiagram
 ### 4.2 Folder structure
 
 ```text
-client/
+application/client/
 ├── index.html
 ├── vite.config.js              # proxy /api and /uploads to :4000
 ├── postcss.config.cjs
@@ -391,7 +391,7 @@ Request flow: middleware, then route handler reads `req.user` and `req.valid`, t
 ### 5.2 Folder structure
 
 ```text
-server/
+application/server/
 ├── package.json
 ├── src/
 │   ├── server.js               # load env, connect, listen, graceful shutdown
@@ -423,9 +423,9 @@ packages/shared/src/
 └── index.js
 ```
 
-Repository root: `client/`, `server/`, `packages/`, `e2e/`, `docs/`, `docker-compose.yml`, `Dockerfile`, `playwright.config.js`, `eslint.config.js`, `.prettierrc`, `.nvmrc`, `.npmrc`, `.env.example`, `.github/workflows/ci.yml`.
+Repository root: `application/`, `packages/`, `e2e/`, `docs/`, `docker-compose.yml`, `Dockerfile`, `playwright.config.js`, `eslint.config.js`, `.prettierrc`, `.nvmrc`, `.npmrc`, `.env.example`, `.github/workflows/ci.yml`.
 
-Unit tests sit next to the file (`scoring.test.js`). Integration tests sit in `server/test/`.
+Unit tests sit next to the file (`scoring.test.js`). Integration tests sit in `application/server/test/`.
 
 ### 5.3 Module responsibilities
 
@@ -2216,7 +2216,7 @@ Vitest 5, Supertest 7, Testing Library, user-event, jest-dom, jsdom, MSW, Playwr
 
 | Topic | Design |
 |---|---|
-| Folders | Unit and component tests beside source; API tests in `server/test/`; browser tests in `e2e/` |
+| Folders | Unit and component tests beside source; API tests in `application/server/test/`; browser tests in `e2e/` |
 | Test database | `elearn_test` on a replica set. Setup **refuses to clear a database whose name does not end in `_test`** |
 | Isolation | Clear all collections before each test; run API test files one at a time |
 | Mocking | No database mocks. MSW for the frontend. Inject `now` into time functions |
@@ -2609,7 +2609,7 @@ Requirement texts are in [implementation-plan.md](implementation-plan.md) sectio
 | FR-E5 | F-10 | A01, DataTable | dashboard | E19 | enrollments | SEC-12 | TC-DASH-03 |
 | FR-E6 | F-10 | A01, DataTable | dashboard | E19 | attempts | SEC-12 | TC-DASH-03 |
 | FR-E7 | F-10 | A01 | dashboard | E19 | none | SEC-07 | TC-DASH-05 |
-| TR-F1 | All | client | none | none | none | SEC-16 | TC-INT-01 |
+| TR-F1 | All | application/client | none | none | none | SEC-16 | TC-INT-01 |
 | TR-F2 | All | Layouts, components/ | none | none | none | none | TC-PLT-02 |
 | TR-F3 | All | Layouts, components/ | none | none | none | none | TC-PLT-02 |
 | TR-F4 | F-01, F-07, F-09 | Forms, shared schemas | packages/shared | Write endpoints | none | SEC-10 | TC-PLT-01 |
@@ -2674,8 +2674,8 @@ Submission deliverables and where they come from:
 
 | ID | Deliverable | Location |
 |---|---|---|
-| AD-1 | Frontend and backend source | `client/`, `server/` |
-| AD-2 | Database models | `server/src/modules/**/*.model.js` |
+| AD-1 | Frontend and backend source | `application/` |
+| AD-2 | Database models | `application/server/src/modules/**/*.model.js` |
 | AD-3 | API documentation | `docs/api/openapi.json`, from section 7 |
 | AD-4 | Postman collection | `docs/api/elearning.postman_collection.json` |
 | AD-5 | Test cases and results | `docs/test-report.md` |

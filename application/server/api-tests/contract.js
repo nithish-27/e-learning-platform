@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve(import.meta.dirname, '../..');
+const root = path.resolve(import.meta.dirname, '../../..');
 export const CONTRACT_FILE = 'docs/system-architecture.md';
 
 const ACCESS = { P: 'Public', U: 'Any logged-in user', A: 'Admin', S: 'Student' };
