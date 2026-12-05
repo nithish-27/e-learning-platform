@@ -389,13 +389,15 @@ Declared on the schemas and created by npm run db:indexes (which never drops an 
 | refreshtokens | { familyId: 1 } | | Revoking a family |
 | refreshtokens | { expiresAt: 1 } | TTL, expireAfterSeconds: 0 | Removing expired tokens |
 | courses | { status: 1, deletedAt: 1 } | | Catalogue |
+| courses | { deletedAt: 1, createdAt: -1, _id: -1 } | | Admin course list and count |
 | enrollments | { studentId: 1, courseId: 1 } | unique | No double enrollment; a student's courses |
 | enrollments | { courseId: 1 } | | Roster; enrollment counts |
-| enrollments | { enrolledAt: -1 } | | Recent enrollments on the admin dashboard |
+| enrollments | { enrolledAt: -1, _id: -1 } | | Recent enrollments on the admin dashboard |
 | tests | { courseId: 1, status: 1 } | | Tests of a course; available tests |
+| tests | { deletedAt: 1, createdAt: -1, _id: -1 } | | Admin test list and count |
 | attempts | { studentId: 1, testId: 1 } | unique | One attempt per test; a student's history |
 | attempts | { testId: 1 } | | Attempts of a test |
-| attempts | { submittedAt: -1 } | | Recent submissions on the admin dashboard |
+| attempts | { status: 1, submittedAt: -1, _id: -1 } | | Recent submissions on the admin dashboard |
 | attempts | { status: 1, deadlineAt: 1 } | | Finding overdue attempts |
 
 # Data integrity
